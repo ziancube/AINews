@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: post
 title: "ziancube news daily · 2026-12-14 (ZH)"
 date: 2026-12-14
 lang: zh

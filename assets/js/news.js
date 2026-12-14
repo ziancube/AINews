@@ -10,7 +10,9 @@
   function showLang(lang) {
     current = lang;
     feeds.forEach(function (feed) {
-      feed.hidden = feed.getAttribute("data-feed") !== lang;
+      var on = feed.getAttribute("data-feed") === lang;
+      feed.hidden = !on;
+      feed.style.display = on ? "" : "none";
     });
     buttons.forEach(function (button) {
       button.classList.toggle("is-on", button.getAttribute("data-lang") === lang);

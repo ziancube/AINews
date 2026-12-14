@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{{ page.lang | default: 'zh' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% assign brand = "ziancube news daily" %}
+  <title>{{ page.title }} · {{ brand }}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/news.css' | relative_url }}?v={{ site.data.digest.generated_at | date: '%Y%m%d%H' }}">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="logo">🌅</span>
+      <span class="brand-text">
+        <b>{{ brand }}</b>
+        <small>AI 新闻雷达 · 每日精选</small>
+      </span>
+    </a>
+    <div class="tools">
+      <a class="back" href="{{ '/' | relative_url }}">← 返回首页</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap post-wrap">
+  <article class="post">
+    {{ content }}
+  </article>
+</main>
+
+<footer class="wrap footer">
+  <p>
+    由 <a href="https://github.com/Thysrael/Horizon">Horizon</a> 生成
+    · <a href="{{ '/' | relative_url }}">返回首页</a>
+  </p>
+</footer>
+</body>
+</html>
