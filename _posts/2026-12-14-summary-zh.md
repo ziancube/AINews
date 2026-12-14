@@ -5,6 +5,10 @@ date: 2026-12-14
 lang: zh
 ---
 
+> ⚠️ **demo 模式**：模型层用本地桩替代，内容仅用于验证流水线与发布链路。
+
+
+
 {% raw %}
 > 从 13 条内容中筛选出 7 条重要资讯。
 
@@ -36,7 +40,7 @@ hackernews · ADevWithAnIdea · 12月13日 19:39 · [社区讨论](https://news.
 
 **「影响」** 版本发布类信息。关注三件事：有没有 breaking change、升级成本多大、以及生态里的工具是否已经跟上。
 
-**「社区讨论」** 「I was barely holding back from buying a new Mac, and this post is really tempting me.」；「I took a look and I think Gravity’s audio path is dramatically superior to Asahi’s.Asahi’s speakersafetyd is an out of bound monitor that reads sense…」
+**「社区讨论」** 「I took a look and I think Gravity’s audio path is dramatically superior to Asahi’s.Asahi’s speakersafetyd is an out of bound monitor that reads sense…」；「I was barely holding back from buying a new Mac, and this post is really tempting me.」
 
 **标签**: `#linux`, `#macs`, `#vulkan`
 
@@ -87,7 +91,7 @@ hackernews · david927 · 12月13日 19:58
 
 **「影响」** 讨论帖。原文信息量有限，真正的价值在评论区——那里通常有踩过坑的人给出反例和数字。
 
-**「社区讨论」** 「I&\#x27;m working on a framework and agent skills to promote quality controls in agentic software development as our velocity increases.https://brylie.githu…」；「I&\#x27;ve been working on Daria \(https://daria.gg\), a D&amp;D session assistant that I built with players in mind rather than the game master.The initial idea…」
+**「社区讨论」** 「Appraiso \(https://appraiso.app\). iOS app, photo in, real market price out, based on sold listings across 70+ marketplaces, not asking prices.…」；「I&\#x27;m working on World Watcher \(https://worldwatcher.live\). It&\#x27;s an interactive world map of live webcam streams from YouTube.The idea is to offer a hig…」
 
 **标签**: `#december`
 
@@ -121,7 +125,7 @@ hackernews · adriancooney · 12月13日 13:22
 
 **「影响」** 讨论帖。原文信息量有限，真正的价值在评论区——那里通常有踩过坑的人给出反例和数字。
 
-**「社区讨论」** 「Speaking as a long-time podcaster myself \(est. 2012\): Consider going to Apple Podcasts and/or wherever you subscribe to podcasts, and leave positive r…」；「For me:- Prof G Markets \(and I was sorry to hear Asia Decode got cancelled; I wish they&\#x27;d bring opposing views from time to time to break the echo cha…」
+**「社区讨论」** 「Ancient Greece Declassified」；「Speaking as a long-time podcaster myself \(est. 2012\): Consider going to Apple Podcasts and/or wherever you subscribe to podcasts, and leave positive r…」
 
 **标签**: `#best`, `#podcasts`
 

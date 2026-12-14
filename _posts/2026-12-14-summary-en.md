@@ -5,6 +5,10 @@ date: 2026-12-14
 lang: en
 ---
 
+> ⚠️ **demo 模式**：模型层用本地桩替代，内容仅用于验证流水线与发布链路。
+
+
+
 {% raw %}
 > From 13 items, 7 important content pieces were selected
 
@@ -36,7 +40,7 @@ hackernews · ADevWithAnIdea · Dec 13, 19:39 · [Discussion](https://news.ycomb
 
 **「Impact」** A release-style item. Check three things: breaking changes, migration cost, and whether the surrounding tooling has caught up.
 
-**「Discussion」** “I was barely holding back from buying a new Mac, and this post is really tempting me.” \| “I took a look and I think Gravity’s audio path is dramatically superior to Asahi’s.Asahi’s speakersafetyd is an out of bound monitor that reads sense…”
+**「Discussion」** “I took a look and I think Gravity’s audio path is dramatically superior to Asahi’s.Asahi’s speakersafetyd is an out of bound monitor that reads sense…” \| “I was barely holding back from buying a new Mac, and this post is really tempting me.”
 
 **Tags**: `#linux`, `#macs`, `#vulkan`
 
@@ -87,7 +91,7 @@ hackernews · david927 · Dec 13, 19:58
 
 **「Impact」** A discussion thread. The post itself says little; the value is in the comments, where people who hit the problem post counter-examples and numbers.
 
-**「Discussion」** “I&\#x27;m working on a framework and agent skills to promote quality controls in agentic software development as our velocity increases.https://brylie.githu…” \| “I&\#x27;ve been working on Daria \(https://daria.gg\), a D&amp;D session assistant that I built with players in mind rather than the game master.The initial idea…”
+**「Discussion」** “Appraiso \(https://appraiso.app\). iOS app, photo in, real market price out, based on sold listings across 70+ marketplaces, not asking prices.…” \| “I&\#x27;m working on World Watcher \(https://worldwatcher.live\). It&\#x27;s an interactive world map of live webcam streams from YouTube.The idea is to offer a hig…”
 
 **Tags**: `#december`
 
@@ -121,7 +125,7 @@ hackernews · adriancooney · Dec 13, 13:22
 
 **「Impact」** A discussion thread. The post itself says little; the value is in the comments, where people who hit the problem post counter-examples and numbers.
 
-**「Discussion」** “Speaking as a long-time podcaster myself \(est. 2012\): Consider going to Apple Podcasts and/or wherever you subscribe to podcasts, and leave positive r…” \| “For me:- Prof G Markets \(and I was sorry to hear Asia Decode got cancelled; I wish they&\#x27;d bring opposing views from time to time to break the echo cha…”
+**「Discussion」** “Ancient Greece Declassified” \| “Speaking as a long-time podcaster myself \(est. 2012\): Consider going to Apple Podcasts and/or wherever you subscribe to podcasts, and leave positive r…”
 
 **Tags**: `#best`, `#podcasts`
 
