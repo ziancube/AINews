@@ -62,7 +62,7 @@
             <span class="src">{{ item.source }}</span>
             {% if item.author != "" %}<span>{{ item.author }}</span>{% endif %}
             {% if item.published != "" %}<span>{{ item.published }}</span>{% endif %}
-            <a class="more" href="{{ latest_zh.url | relative_url }}#{{ item.id }}">详情 →</a>
+            <a class="more" href="{{ item.url }}" target="_blank" rel="noopener">详情 →</a>
           </div>
           {% if item.tags.size > 0 %}
           <div class="tags">
@@ -89,7 +89,7 @@
             <span class="src">{{ item.source }}</span>
             {% if item.author != "" %}<span>{{ item.author }}</span>{% endif %}
             {% if item.published != "" %}<span>{{ item.published }}</span>{% endif %}
-            <a class="more" href="{{ latest_en.url | relative_url }}#{{ item.id }}">Details →</a>
+            <a class="more" href="{{ item.url }}" target="_blank" rel="noopener">Details →</a>
           </div>
           {% if item.tags.size > 0 %}
           <div class="tags">
