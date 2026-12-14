@@ -5,146 +5,92 @@ date: 2026-12-14
 lang: en
 ---
 
-> ⚠️ **demo 模式**：模型层用本地桩替代，内容仅用于验证流水线与发布链路。
-
-
-
 {% raw %}
-> From 13 items, 7 important content pieces were selected
+> From 13 items, 3 important content pieces were selected
 
 ---
 
 **Technology News**
-1. [Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release](#item-tech-news-1) ⭐️ 8.6/10
-2. [Google Fi adds Verizon as a second 5G network](#item-tech-news-2) ⭐️ 8.2/10
-3. [shot-scraper video, to help agents make videos of their work \(Datasette Advent Day 13\)](#item-tech-news-3) ⭐️ 8.2/10
-4. [Ask HN: What are you working on? \(December 2026\)](#item-tech-news-4) ⭐️ 8.0/10
-5. [Native macOS on OnePlus Pad 2 Pro](#item-tech-news-5) ⭐️ 7.4/10
-6. [Ask HN: Best podcasts of 2026?](#item-tech-news-6) ⭐️ 7.3/10
-
-**Technology Blog**
-1. [Serving DeepSeek-V4.1-Flash on Atlas 950 SuperPoD with vLLM Ascend](#item-tech-blog-1) ⭐️ 6.9/10
+1. [Developer builds 144 km² hometown world via Echo Dot](#item-tech-news-1) ⭐️ 7.0/10
+2. [GitHub project shows native macOS running on OnePlus Pad 2 Pro](#item-tech-news-2) ⭐️ 7.0/10
+3. [Gravity Linux adds M4 Mac support with Vulkan 1.4](#item-tech-news-3) ⭐️ 7.0/10
 
 ---
 
 ## Technology News
 
 <a id="item-tech-news-1"></a>
-### [Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release](https://gravitylinux.org/blog/m4-release/) ⭐️ 8.6/10
+### [Developer builds 144 km² hometown world via Echo Dot](https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/) ⭐️ 7.0/10
 
-Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release \(this source ships no article body; see the discussion below\)
+A developer has published an account of building a 144 km² open-world 3D representation of their hometown by talking to an old Echo Dot and using AI models to generate the environment. The post presents this as a personal project; the available material does not name the models or versions used, give build times, or confirm that the world is publicly playable.
 
-hackernews · ADevWithAnIdea · Dec 13, 19:39 · [Discussion](https://news.ycombinator.com/item?id=50880229)
+hackernews · kotrys\_bartas · Dec 13, 14:14 · [Discussion](https://news.ycombinator.com/item?id=50876644)
 
-**「Background」** Written by ADevWithAnIdea on hackernews \(2026-12-13\), filed under “linux”. The original provides no further body text.
+**「Background」** The project is not a hand-modeled map: the developer&\#x27;s own write-up names Python, OpenStreetMap, Blender and Three.js as the stack behind the 144 km² browser build, a combination in which existing map data supplies the geometry instead of manual modeling. Secondary coverage describes the work as roughly three weeks of effort by a developer from Kudowa-Zdrój, Poland.
 
-**「Impact」** A release-style item. Check three things: breaking changes, migration cost, and whether the surrounding tooling has caught up.
+**「Impact」** For developers considering similar voice-driven world generation, one commenter&\#x27;s comparable hometown project puts the practical constraint at asset cost—about $0.50 per building with Sonnet and up to $10 per building with Opus—so model choice and budget planning matter before scaling a city.
 
-**「Discussion」** “I took a look and I think Gravity’s audio path is dramatically superior to Asahi’s.Asahi’s speakersafetyd is an out of bound monitor that reads sense…” \| “I was barely holding back from buying a new Mac, and this post is really tempting me.”
+**「Community Discussion」** Commenters were divided between enthusiasm and quality skepticism: zellyn called the project fantastic, noted that real neighbors had enjoyed it, and asked whether others could contribute, while warning that open contributions would require moderation against griefing; yellow\_lead said they have still not seen a good &quot;vibe coded&quot; game. post-it reported a much more expensive similar project, estimating about $0.50 per building with Sonnet and up to $10 with Opus, and questioned how the original kept costs so low.
 
-**Tags**: `#linux`, `#macs`, `#vulkan`
+<details><summary>References</summary>
+<ul>
+<li>I turned my hometown into a 144 km² open world by talking to an old Echo Dot - Quesma Blog</li>
+<li>A developer turned my hometown into a 144 km² open world | Tech Bytes</li>
+
+</ul>
+</details>
+
+**Tags**: `#LLM applications`, `#AI-generated 3D`, `#game development`, `#voice assistants`, `#open-world games`
 
 ---
 
 <a id="item-tech-news-2"></a>
-### [Google Fi adds Verizon as a second 5G network](https://blog.google/products-and-platforms/products/google-fi-wireless/super-network/) ⭐️ 8.2/10
+### [GitHub project shows native macOS running on OnePlus Pad 2 Pro](https://github.com/yzddmr6/onepluspad-2pro-macos/blob/main/README.en.md) ⭐️ 7.0/10
 
-Google Fi adds Verizon as a second 5G network \(this source ships no article body; see the discussion below\)
+A GitHub project, onepluspad-2pro-macos, documents running native macOS on a OnePlus Pad 2 Pro, a non-Apple tablet. The available description does not specify the macOS version, installation requirements, hardware limitations, or whether the setup is reproducible beyond the project’s own README, so it is unclear whether this is a usable port or a one-off demonstration.
 
-hackernews · pcvetkovski · Dec 13, 18:56 · [Discussion](https://news.ycombinator.com/item?id=50879762)
+hackernews · subtlemuffins · Dec 13, 21:00 · [Discussion](https://news.ycombinator.com/item?id=50881180)
 
-**「Background」** Written by pcvetkovski on hackernews \(2026-12-13\), filed under “google”. The original provides no further body text.
+**「Context」** macOS is Apple&\#x27;s operating system, normally confined to Apple&\#x27;s own Mac hardware, so running it on a non-Apple Arm tablet is an independent bring-up effort rather than a supported configuration. According to the project&\#x27;s documentation, the OnePlus Pad 2 Pro \(Snapdragon 8 Elite\) boots macOS directly rather than inside a virtual machine, with working touch, pressure-sensitive stylus and magnetic keyboard support.
 
-**「Impact」** Industry news. Note it down and wait for official detail or third-party verification before spending time.
+**「Replication depends on scarce hardware」** Reproducing the build requires the specific OnePlus Pad 2 Pro, and a commenter reported being unable to find the tablet on sale in the US at all, so the project is a device-specific demonstration rather than a general route to macOS on tablets. For owners of the same hardware, the submitter points to a separate community Linux distribution \(erhai-distro\), making the tablet a target for at least two non-native OS bring-ups.
 
-**「Discussion」** “Google&\#x27;s clearly not allowed to say who the new network is, but a quick look at the updated coverage map confirms that it&\#x27;s Verizon.When Google Fi fir…” \| “Used FI for many years and was a huge fan, but that all changed a year or two ago after suddenly lost service and their customer Support burned all go…”
+**「Community Discussion」** Commenters questioned how an AI agent could autonomously test hardware during an OS bring-up, and one called the README’s agent-prompt install snippet a sign of the times. The project author added in the thread that Linux can also run on the tablet via the erhai-distro project.
 
-**Tags**: `#google`, `#verizon`, `#network`
+<details><summary>References</summary>
+<ul>
+<li><a href="https://github.com/yzddmr6/onepluspad-2pro-macos/blob/main/README.en.md">onepluspad - 2 pro - macos /README.en.md at main...</a></li>
+<li><a href="https://vk.ru/wall-240944168_11134">macOS запустили на планшете OnePlus Pad 2 Pro Автор...</a></li>
+
+</ul>
+</details>
+
+**Tags**: `#macOS`, `#OS porting`, `#hardware hacking`, `#tablet computing`, `#systems engineering`
 
 ---
 
 <a id="item-tech-news-3"></a>
-### [shot-scraper video, to help agents make videos of their work \(Datasette Advent Day 13\)](https://simonwillison.net/2026/Dec/13/shot-scraper-video/) ⭐️ 8.2/10
+### [Gravity Linux adds M4 Mac support with Vulkan 1.4](https://gravitylinux.org/blog/m4-release/) ⭐️ 7.0/10
 
-shot-scraper video, to help agents make videos of their work \(Datasette Advent Day 13\) Earlier this year I added the shot-scraper video command to my shot-scraper CLI tool for taking screenshots and interacting with web pages from the terminal. shot-scraper video uses a YAML format to describe a sequence of actions to
+Gravity Linux announced Linux support for Apple M4 Macs with Vulkan 1.4, according to its release post. The announcement is a vendor claim about the platform; the supplied material includes no device compatibility list, installation requirements, or independent performance results. For M4 Mac owners, it adds another open-source option beyond Asahi Linux, though the practical scope of supported hardware remains unstated.
 
-rss · Simon Willison · Dec 13, 23:45
+hackernews · ADevWithAnIdea · Dec 13, 19:39 · [Discussion](https://news.ycombinator.com/item?id=50880229)
 
-**「Background」** From the article: be taken against a website while recording a video. The format is designed to be easy for agents to write, after first reading the shot-scraper video --help output to learn the syntax. Tags: youtube , shot-scraper , coding-agents
+**「Background」** Gravity Linux describes itself as a Linux distribution for modern Apple Silicon Macs, and its release notes list “Support for M4 Class Macs with Vulkan 1.4” alongside “Significant M5 Progress.” The notes say the M4 result came from extensive work, notably adding Vulkan 1.4 and D3D12 to the project’s GPU driver.
 
-**「Impact」** Industry news. Note it down and wait for official detail or third-party verification before spending time.
+**「Impact」** M4 Mac users who want to run Linux now have a vendor announcement to evaluate, but the release post as supplied does not identify which M4 models or peripherals are supported. They should confirm their exact configuration before installing.
 
-**「Discussion」** “No tool results are available to these blocks.”
+**「Community Discussion」** Commenters focused on audio architecture: amluto argued Gravity&\#x27;s beatdropd is an inline DSP that processes samples and sense data, which they called safer and less limiting than Asahi&\#x27;s out-of-band speakersafetyd monitor. cavoirom responded to criticism of Asahi by noting that Asahi upstreams its patches and that other Linux distributions rely on that work.
 
-**Tags**: `#shot-scraper`, `#video`, `#help`
+<details><summary>References</summary>
+<ul>
+<li>Gravity Linux — Linux for modern Apple Silicon Macs</li>
+<li>Support for M4 Class Macs with Vulkan 1.4; Significant M5 Progress; Release/Progress Update — Gravity Linux</li>
 
----
+</ul>
+</details>
 
-<a id="item-tech-news-4"></a>
-### [Ask HN: What are you working on? \(December 2026\)](https://news.ycombinator.com/item?id=50880426) ⭐️ 8.0/10
-
-What are you working on? What have you been curious about lately?
-
-hackernews · david927 · Dec 13, 19:58
-
-**「Background」** Written by david927 on hackernews \(2026-12-13\), filed under “december”. The original provides no further body text.
-
-**「Impact」** A discussion thread. The post itself says little; the value is in the comments, where people who hit the problem post counter-examples and numbers.
-
-**「Discussion」** “Appraiso \(https://appraiso.app\). iOS app, photo in, real market price out, based on sold listings across 70+ marketplaces, not asking prices.…” \| “I&\#x27;m working on World Watcher \(https://worldwatcher.live\). It&\#x27;s an interactive world map of live webcam streams from YouTube.The idea is to offer a hig…”
-
-**Tags**: `#december`
-
----
-
-<a id="item-tech-news-5"></a>
-### [Native macOS on OnePlus Pad 2 Pro](https://github.com/yzddmr6/onepluspad-2pro-macos/blob/main/README.en.md) ⭐️ 7.4/10
-
-Native macOS on OnePlus Pad 2 Pro \(this source ships no article body; see the discussion below\)
-
-hackernews · subtlemuffins · Dec 13, 21:00 · [Discussion](https://news.ycombinator.com/item?id=50881180)
-
-**「Background」** Written by subtlemuffins on hackernews \(2026-12-13\), filed under “native”. The original provides no further body text.
-
-**「Impact」** Industry news. Note it down and wait for official detail or third-party verification before spending time.
-
-**「Discussion」** “In this golden age of software-runs-anywhere, I don&\#x27;t know where to look. Back when I had the time to experiment, I wouldn&\#x27;t have left my desk playing…” \| “What does the AI harness setup look like for something like this? Obviously you want the agent to be able to autonomously test stuff on the target har…”
-
-**Tags**: `#native`, `#macos`, `#oneplus`
-
----
-
-<a id="item-tech-news-6"></a>
-### [Ask HN: Best podcasts of 2026?](https://news.ycombinator.com/item?id=50876124) ⭐️ 7.3/10
-
-For me: - TBPN - World War II with Tom Hanks - Bear Hunt - Prof G Markets - Philosphize This\! - Stratechery - Sean Carroll’s Mindscape - Cheeky Pint
-
-hackernews · adriancooney · Dec 13, 13:22
-
-**「Background」** Written by adriancooney on hackernews \(2026-12-13\), filed under “best”. The original provides no further body text.
-
-**「Impact」** A discussion thread. The post itself says little; the value is in the comments, where people who hit the problem post counter-examples and numbers.
-
-**「Discussion」** “Ancient Greece Declassified” \| “Speaking as a long-time podcaster myself \(est. 2012\): Consider going to Apple Podcasts and/or wherever you subscribe to podcasts, and leave positive r…”
-
-**Tags**: `#best`, `#podcasts`
-
----
-
-## Technology Blog
-
-<a id="item-tech-blog-1"></a>
-### [Serving DeepSeek-V4.1-Flash on Atlas 950 SuperPoD with vLLM Ascend](https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash) ⭐️ 6.9/10
-
-rss · vLLM Blog · Dec 14, 00:00
-
-**「Background」** Written by The Ascend Team on vLLM on rss \(2026-12-14\), filed under “serving”. The original provides no further body text.
-
-**「Approach」** The original does not spell out a reproducible approach.
-
-**「Takeaway」** Compare with your own implementation and judge whether one part is worth adopting.
-
-**Tags**: `#serving`, `#deepseek-v4.1-flash`, `#atlas`
+**Tags**: `#Linux on Apple Silicon`, `#M4 Macs`, `#Vulkan 1.4`, `#Gravity Linux`, `#Asahi Linux`
 
 ---
 {% endraw %}
