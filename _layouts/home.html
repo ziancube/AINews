@@ -49,7 +49,7 @@
 </div>
 {% endif %}
 
-<main class="wrap layout">
+<main class="wrap feed-wrap">
   <section class="feed" data-feed="zh">
     {% if latest_zh %}
       {% for item in latest_zh.items %}
@@ -64,7 +64,7 @@
             <span class="src">{{ item.source }}</span>
             {% if item.author != "" %}<span>{{ item.author }}</span>{% endif %}
             {% if item.published != "" %}<span>{{ item.published }}</span>{% endif %}
-            {% if item.discussion != "" %}<a href="{{ item.discussion }}" target="_blank" rel="noopener">社区讨论</a>{% endif %}
+            <a class="more" href="{{ latest_zh.url | relative_url }}#{{ item.id }}">详情 →</a>
           </div>
           {% if item.tags.size > 0 %}
           <div class="tags">
@@ -72,7 +72,6 @@
           </div>
           {% endif %}
         </div>
-        <a class="more" href="{{ latest_zh.url | relative_url }}#{{ item.id }}" aria-label="在简报中查看">详情 →</a>
       </article>
       {% endfor %}
     {% else %}
@@ -94,7 +93,7 @@
             <span class="src">{{ item.source }}</span>
             {% if item.author != "" %}<span>{{ item.author }}</span>{% endif %}
             {% if item.published != "" %}<span>{{ item.published }}</span>{% endif %}
-            {% if item.discussion != "" %}<a href="{{ item.discussion }}" target="_blank" rel="noopener">Discussion</a>{% endif %}
+            <a class="more" href="{{ latest_en.url | relative_url }}#{{ item.id }}">Details →</a>
           </div>
           {% if item.tags.size > 0 %}
           <div class="tags">
@@ -102,7 +101,6 @@
           </div>
           {% endif %}
         </div>
-        <a class="more" href="{{ latest_en.url | relative_url }}#{{ item.id }}" aria-label="Open digest">Details →</a>
       </article>
       {% endfor %}
     {% else %}
@@ -110,47 +108,22 @@
     {% endif %}
   </section>
 
-  <aside class="side">
-    {% if latest_zh %}
-    <div class="panel">
-      <h3>本期来源</h3>
-      <ul class="bars">
-        {% for row in latest_zh.source_counts %}
-        <li>
-          <span class="name">{{ row.name }}</span>
-          <span class="bar" style="--w: {{ row.count | times: 100 | divided_by: latest_zh.selected }}%"></span>
-          <span class="num">{{ row.count }}</span>
-        </li>
-        {% endfor %}
-      </ul>
-    </div>
-    {% endif %}
-
-    <div class="panel">
-      <h3>往期</h3>
-      <ul class="archive">
-        {% for day in zh limit: 14 %}
-        <li>
-          <a href="{{ day.url | relative_url }}">{{ day.date }}</a>
-          <span>{{ day.selected }} 条</span>
-        </li>
-        {% endfor %}
-      </ul>
-    </div>
-
-    <div class="panel">
-      <h3>订阅</h3>
-      <p class="hint">用阅读器订阅，或在 <a href="{{ '/feed-zh.xml' | relative_url }}">RSS</a> 里看历史。</p>
-      <div class="feedlinks">
-        <a href="{{ '/feed-zh.xml' | relative_url }}">中文 RSS</a>
-        <a href="{{ '/feed-en.xml' | relative_url }}">English RSS</a>
-      </div>
-    </div>
-  </aside>
+  {% if zh.size > 1 %}
+  <nav class="archive-strip" aria-label="往期">
+    <span class="label">往期</span>
+    {% for day in zh limit: 12 %}
+    <a href="{{ day.url | relative_url }}">{{ day.date }}<em>{{ day.selected }}</em></a>
+    {% endfor %}
+  </nav>
+  {% endif %}
 </main>
 
 <footer class="wrap footer">
-  <p>由 <a href="https://github.com/Thysrael/Horizon">Horizon</a> 生成 · 站点数据更新于 {{ site.data.digest.generated_at | date: "%Y-%m-%d %H:%M UTC" }}</p>
+  <p>
+    由 <a href="https://github.com/Thysrael/Horizon">Horizon</a> 生成 · 数据更新于 {{ site.data.digest.generated_at | date: "%Y-%m-%d %H:%M UTC" }}
+    · <a href="{{ '/feed-zh.xml' | relative_url }}">RSS</a>
+    · <a href="{{ '/feed-en.xml' | relative_url }}">EN RSS</a>
+  </p>
 </footer>
 
 <script src="{{ '/assets/js/news.js' | relative_url }}" defer></script>
