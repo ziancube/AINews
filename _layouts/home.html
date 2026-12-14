@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site.title }} · 每日精选</title>
-  <meta name="description" content="{{ site.description }}">
+  {% assign brand = "ziancube news daily" %}
+  {% assign tagline = "AI 新闻雷达 · 每日精选" %}
+  <title>{{ brand }} · 每日精选</title>
+  <meta name="description" content="{{ tagline }}">
   <link rel="stylesheet" href="{{ '/assets/css/news.css' | relative_url }}">
   <link rel="alternate" type="application/rss+xml" title="Horizon 中文" href="{{ '/feed-zh.xml' | relative_url }}">
   <link rel="alternate" type="application/rss+xml" title="Horizon English" href="{{ '/feed-en.xml' | relative_url }}">
@@ -21,8 +23,8 @@
     <a class="brand" href="{{ '/' | relative_url }}">
       <span class="logo">🌅</span>
       <span class="brand-text">
-        <b>Horizon Daily</b>
-        <small>AI 新闻雷达 · 每日精选</small>
+        <b>{{ brand }}</b>
+        <small>{{ tagline }}</small>
       </span>
     </a>
     <div class="tools">

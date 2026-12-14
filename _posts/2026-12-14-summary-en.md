@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Horizon Summary: 2026-12-14 (EN)"
+title: "ziancube news daily · 2026-12-14 (EN)"
 date: 2026-12-14
 lang: en
 ---
