@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }} · 每日精选</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="stylesheet" href="{{ '/assets/css/news.css' | relative_url }}">
+  <link rel="alternate" type="application/rss+xml" title="Horizon 中文" href="{{ '/feed-zh.xml' | relative_url }}">
+  <link rel="alternate" type="application/rss+xml" title="Horizon English" href="{{ '/feed-en.xml' | relative_url }}">
+</head>
+<body>
+{% assign days = site.data.digest.days %}
+{% assign zh = days | where: "lang", "zh" | sort: "date" | reverse %}
+{% assign en = days | where: "lang", "en" | sort: "date" | reverse %}
+{% assign latest_zh = zh[0] %}
+{% assign latest_en = en[0] %}
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="logo">🌅</span>
+      <span class="brand-text">
+        <b>Horizon Daily</b>
+        <small>AI 新闻雷达 · 每日精选</small>
+      </span>
+    </a>
+    <div class="tools">
+      <div class="seg" role="tablist" aria-label="语言">
+        <button class="seg-btn is-on" data-lang="zh" type="button">中文</button>
+        <button class="seg-btn" data-lang="en" type="button">EN</button>
+      </div>
+      <label class="searchbox">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+        <input id="search" type="search" placeholder="搜索标题 / 摘要 / 标签" autocomplete="off">
+      </label>
+    </div>
+  </div>
+</header>
+
+{% if latest_zh %}
+<div class="wrap statbar">
+  <span class="pill">最新一期 {{ latest_zh.date }}</span>
+  <span>从 {{ latest_zh.total | default: "—" }} 条抓取中精选 <b>{{ latest_zh.selected }}</b> 条</span>
+  <span class="sep">·</span>
+  <span id="visible-count">{{ latest_zh.selected }} 条可见</span>
+</div>
+{% endif %}
+
+<main class="wrap layout">
+  <section class="feed" data-feed="zh">
+    {% if latest_zh %}
+      {% for item in latest_zh.items %}
+      <article class="card" data-search="{{ item.title | escape }} {{ item.summary | escape }} {{ item.tags | join: ' ' | escape }}">
+        <div class="score{% if item.score >= 7 %} hi{% elsif item.score >= 6 %} mid{% endif %}">{{ item.score }}</div>
+        <div class="card-body">
+          <h2 class="card-title">
+            <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a>
+          </h2>
+          {% if item.summary != "" %}<p class="card-summary">{{ item.summary | strip_html | truncate: 150 }}</p>{% endif %}
+          <div class="card-meta">
+            <span class="src">{{ item.source }}</span>
+            {% if item.author != "" %}<span>{{ item.author }}</span>{% endif %}
+            {% if item.published != "" %}<span>{{ item.published }}</span>{% endif %}
+            {% if item.discussion != "" %}<a href="{{ item.discussion }}" target="_blank" rel="noopener">社区讨论</a>{% endif %}
+          </div>
+          {% if item.tags.size > 0 %}
+          <div class="tags">
+            {% for tag in item.tags limit: 4 %}<span>#{{ tag }}</span>{% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        <a class="more" href="{{ latest_zh.url | relative_url }}#{{ item.id }}" aria-label="在简报中查看">详情 →</a>
+      </article>
+      {% endfor %}
+    {% else %}
+      <p class="empty">还没有生成任何简报。</p>
+    {% endif %}
+  </section>
+
+  <section class="feed" data-feed="en" hidden>
+    {% if latest_en %}
+      {% for item in latest_en.items %}
+      <article class="card" data-search="{{ item.title | escape }} {{ item.summary | escape }} {{ item.tags | join: ' ' | escape }}">
+        <div class="score{% if item.score >= 7 %} hi{% elsif item.score >= 6 %} mid{% endif %}">{{ item.score }}</div>
+        <div class="card-body">
+          <h2 class="card-title">
+            <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a>
+          </h2>
+          {% if item.summary != "" %}<p class="card-summary">{{ item.summary | strip_html | truncate: 150 }}</p>{% endif %}
+          <div class="card-meta">
+            <span class="src">{{ item.source }}</span>
+            {% if item.author != "" %}<span>{{ item.author }}</span>{% endif %}
+            {% if item.published != "" %}<span>{{ item.published }}</span>{% endif %}
+            {% if item.discussion != "" %}<a href="{{ item.discussion }}" target="_blank" rel="noopener">Discussion</a>{% endif %}
+          </div>
+          {% if item.tags.size > 0 %}
+          <div class="tags">
+            {% for tag in item.tags limit: 4 %}<span>#{{ tag }}</span>{% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        <a class="more" href="{{ latest_en.url | relative_url }}#{{ item.id }}" aria-label="Open digest">Details →</a>
+      </article>
+      {% endfor %}
+    {% else %}
+      <p class="empty">No digest yet.</p>
+    {% endif %}
+  </section>
+
+  <aside class="side">
+    {% if latest_zh %}
+    <div class="panel">
+      <h3>本期来源</h3>
+      <ul class="bars">
+        {% for row in latest_zh.source_counts %}
+        <li>
+          <span class="name">{{ row.name }}</span>
+          <span class="bar" style="--w: {{ row.count | times: 100 | divided_by: latest_zh.selected }}%"></span>
+          <span class="num">{{ row.count }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <div class="panel">
+      <h3>往期</h3>
+      <ul class="archive">
+        {% for day in zh limit: 14 %}
+        <li>
+          <a href="{{ day.url | relative_url }}">{{ day.date }}</a>
+          <span>{{ day.selected }} 条</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3>订阅</h3>
+      <p class="hint">用阅读器订阅，或在 <a href="{{ '/feed-zh.xml' | relative_url }}">RSS</a> 里看历史。</p>
+      <div class="feedlinks">
+        <a href="{{ '/feed-zh.xml' | relative_url }}">中文 RSS</a>
+        <a href="{{ '/feed-en.xml' | relative_url }}">English RSS</a>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer class="wrap footer">
+  <p>由 <a href="https://github.com/Thysrael/Horizon">Horizon</a> 生成 · 站点数据更新于 {{ site.data.digest.generated_at | date: "%Y-%m-%d %H:%M UTC" }}</p>
+</footer>
+
+<script src="{{ '/assets/js/news.js' | relative_url }}" defer></script>
+</body>
+</html>
