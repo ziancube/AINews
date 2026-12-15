@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="{{ page.day_lang | default: 'zh' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% assign brand = "ziancube news daily" %}
+  {% assign day = site.data.digest.days | where: "date", page.day_date | where: "lang", page.day_lang | first %}
+  <title>{{ page.day_date }} 简讯 · {{ brand }}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/news.css' | relative_url }}?v={{ site.data.digest.generated_at | date: '%Y%m%d%H' }}">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="logo">🌅</span>
+      <span class="brand-text"><b>{{ brand }}</b><small>AI 新闻雷达 · 每日精选</small></span>
+    </a>
+    <div class="tools"><a class="back" href="{{ '/' | relative_url }}">← 返回最新一期</a></div>
+  </div>
+</header>
+
+{% if day %}
+<div class="wrap statbar">
+  <span class="pill">{{ day.date }}</span>
+  <span>从 {{ day.total | default: "—" }} 条抓取中精选 <b>{{ day.selected }}</b> 条</span>
+</div>
+
+<main class="wrap feed-wrap">
+  <section class="feed">
+    {% for item in day.items %}
+      {% include card.html item=item day=day lang=day.lang %}
+    {% endfor %}
+  </section>
+
+  {% assign same_lang_days = site.data.digest.days | where: "lang", day.lang | sort: "date" | reverse %}
+  {% if same_lang_days.size > 1 %}
+  <nav class="archive-strip" aria-label="往期">
+    <span class="label">往期</span>
+    {% for other in same_lang_days limit: 14 %}
+      {% assign day_url = '/p/' | append: other.date | append: '/' | append: other.lang | append: '/' | relative_url %}
+      <a href="{{ day_url }}"{% if other.date == day.date %} class="is-current"{% endif %}>{{ other.date }}<em>{{ other.selected }}</em></a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+</main>
+{% else %}
+<main class="wrap feed-wrap"><p class="empty">这一期不存在。</p></main>
+{% endif %}
+
+<footer class="wrap footer">
+  <p>
+    由 <a href="https://github.com/Thysrael/Horizon">Horizon</a> 生成
+    · <a href="{{ '/' | relative_url }}">返回首页</a>
+  </p>
+</footer>
+</body>
+</html>

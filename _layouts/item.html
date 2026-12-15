@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="{{ page.item_lang | default: 'zh' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% assign brand = "ziancube news daily" %}
+  {% assign day = site.data.digest.days | where: "date", page.item_date | where: "lang", page.item_lang | first %}
+  {% assign item = day.items | where: "id", page.item_id | first %}
+  {% assign other_lang = 'en' %}{% if page.item_lang == 'en' %}{% assign other_lang = 'zh' %}{% endif %}
+  {% assign other_day = site.data.digest.days | where: "date", page.item_date | where: "lang", other_lang | first %}
+  {% assign other_item = other_day.items | where: "id", page.item_id | first %}
+  <title>{% if item %}{{ item.title }}{% else %}详情{% endif %} · {{ brand }}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/news.css' | relative_url }}?v={{ site.data.digest.generated_at | date: '%Y%m%d%H' }}">
+</head>
+<body>
+{% assign day_url = '/p/' | append: page.item_date | append: '/' | append: page.item_lang | append: '/' | relative_url %}
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="logo">🌅</span>
+      <span class="brand-text"><b>{{ brand }}</b><small>AI 新闻雷达 · 每日精选</small></span>
+    </a>
+    <div class="tools">
+      {% if other_item %}
+        {% assign other_url = '/p/' | append: page.item_date | append: '/' | append: other_lang | append: '/' | append: page.item_id | append: '.html' | relative_url %}
+        <a class="back" href="{{ other_url }}">{% if other_lang == 'en' %}English{% else %}中文{% endif %}</a>
+      {% endif %}
+      <a class="back" href="{{ day_url }}">← {{ page.item_date }} 简讯</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap post-wrap">
+{% if item %}
+  <article class="post">
+    <h1 class="item-title">{{ item.title }}</h1>
+
+    <div class="item-head">
+      <span class="score{% if item.score >= 7 %} hi{% elsif item.score >= 6 %} mid{% endif %}">{{ item.score }}</span>
+      <div class="item-meta">
+        <span class="src">{{ item.source }}</span>
+        {% if item.author != "" %}<span>{{ item.author }}</span>{% endif %}
+        {% if item.published != "" %}<span>{{ item.published }}</span>{% endif %}
+        <a href="{{ day_url }}">本期 {{ page.item_date }}</a>
+      </div>
+    </div>
+
+    {% if item.summary != "" %}<p class="item-summary">{{ item.summary }}</p>{% endif %}
+
+    {% for block in item.blocks %}
+      <section class="block">
+        <h3>{{ block.title }}</h3>
+        <p>{{ block.content }}</p>
+      </section>
+    {% endfor %}
+
+    {% if item.refs.size > 0 %}
+    <section class="refs">
+      <h3>参考来源</h3>
+      <ul>
+        {% for ref in item.refs %}
+          <li>
+            {% if ref.url != "" %}<a href="{{ ref.url }}" target="_blank" rel="noopener">{{ ref.title }}</a>
+            {% else %}{{ ref.title }}{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if item.tags.size > 0 %}
+    <div class="item-tags">
+      {% for tag in item.tags %}<span>#{{ tag }}</span>{% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="item-actions">
+      <a class="btn primary" href="{{ item.url }}" target="_blank" rel="noopener">阅读原文 ↗</a>
+      <a class="btn" href="{{ day_url }}">返回本期简讯</a>
+    </div>
+  </article>
+{% else %}
+  <p class="empty">这一条不存在。</p>
+{% endif %}
+</main>
+
+<footer class="wrap footer">
+  <p>
+    由 <a href="https://github.com/Thysrael/Horizon">Horizon</a> 生成
+    · <a href="{{ '/' | relative_url }}">返回首页</a>
+  </p>
+</footer>
+</body>
+</html>

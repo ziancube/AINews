@@ -1,0 +1,22 @@
+<article class="card" data-search="{{ include.item.title | escape }} {{ include.item.summary | escape }} {{ include.item.tags | join: ' ' | escape }}">
+  <div class="score{% if include.item.score >= 7 %} hi{% elsif include.item.score >= 6 %} mid{% endif %}">{{ include.item.score }}</div>
+  <div class="card-body">
+    <h2 class="card-title">{{ include.item.title }}</h2>
+    {% if include.item.summary != "" %}<p class="card-summary">{{ include.item.summary | strip_html | truncate: 150 }}</p>{% endif %}
+    <div class="card-meta">
+      <span class="src">{{ include.item.source }}</span>
+      {% if include.item.author != "" %}<span>{{ include.item.author }}</span>{% endif %}
+      {% if include.item.published != "" %}<span>{{ include.item.published }}</span>{% endif %}
+      <span class="actions">
+        <a class="plain" href="{{ include.item.url }}" target="_blank" rel="noopener">原文 ↗</a>
+        {% assign detail_url = '/p/' | append: include.day.date | append: '/' | append: include.lang | append: '/' | append: include.item.id | append: '.html' | relative_url %}
+        <a class="more" href="{{ detail_url }}">详情 →</a>
+      </span>
+    </div>
+    {% if include.item.tags.size > 0 %}
+    <div class="tags">
+      {% for tag in include.item.tags limit: 4 %}<span>#{{ tag }}</span>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</article>

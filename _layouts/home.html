@@ -53,24 +53,7 @@
   <section class="feed" data-feed="zh">
     {% if latest_zh %}
       {% for item in latest_zh.items %}
-      <article class="card" data-search="{{ item.title | escape }} {{ item.summary | escape }} {{ item.tags | join: ' ' | escape }}">
-        <div class="score{% if item.score >= 7 %} hi{% elsif item.score >= 6 %} mid{% endif %}">{{ item.score }}</div>
-        <div class="card-body">
-          <h2 class="card-title">{{ item.title }}</h2>
-          {% if item.summary != "" %}<p class="card-summary">{{ item.summary | strip_html | truncate: 150 }}</p>{% endif %}
-          <div class="card-meta">
-            <span class="src">{{ item.source }}</span>
-            {% if item.author != "" %}<span>{{ item.author }}</span>{% endif %}
-            {% if item.published != "" %}<span>{{ item.published }}</span>{% endif %}
-            <a class="more" href="{{ item.url }}" target="_blank" rel="noopener">详情 →</a>
-          </div>
-          {% if item.tags.size > 0 %}
-          <div class="tags">
-            {% for tag in item.tags limit: 4 %}<span>#{{ tag }}</span>{% endfor %}
-          </div>
-          {% endif %}
-        </div>
-      </article>
+        {% include card.html item=item day=latest_zh lang="zh" %}
       {% endfor %}
     {% else %}
       <p class="empty">还没有生成任何简报。</p>
@@ -80,24 +63,7 @@
   <section class="feed" data-feed="en" hidden style="display:none">
     {% if latest_en %}
       {% for item in latest_en.items %}
-      <article class="card" data-search="{{ item.title | escape }} {{ item.summary | escape }} {{ item.tags | join: ' ' | escape }}">
-        <div class="score{% if item.score >= 7 %} hi{% elsif item.score >= 6 %} mid{% endif %}">{{ item.score }}</div>
-        <div class="card-body">
-          <h2 class="card-title">{{ item.title }}</h2>
-          {% if item.summary != "" %}<p class="card-summary">{{ item.summary | strip_html | truncate: 150 }}</p>{% endif %}
-          <div class="card-meta">
-            <span class="src">{{ item.source }}</span>
-            {% if item.author != "" %}<span>{{ item.author }}</span>{% endif %}
-            {% if item.published != "" %}<span>{{ item.published }}</span>{% endif %}
-            <a class="more" href="{{ item.url }}" target="_blank" rel="noopener">Details →</a>
-          </div>
-          {% if item.tags.size > 0 %}
-          <div class="tags">
-            {% for tag in item.tags limit: 4 %}<span>#{{ tag }}</span>{% endfor %}
-          </div>
-          {% endif %}
-        </div>
-      </article>
+        {% include card.html item=item day=latest_en lang="en" %}
       {% endfor %}
     {% else %}
       <p class="empty">No digest yet.</p>
@@ -107,8 +73,11 @@
   {% if zh.size > 1 %}
   <nav class="archive-strip" aria-label="往期">
     <span class="label">往期</span>
-    {% for day in zh limit: 12 %}
-    <a href="{{ day.url | relative_url }}">{{ day.date }}<em>{{ day.selected }}</em></a>
+    {% for day in zh limit: 14 %}
+      {% unless forloop.first %}
+        {% assign day_url = '/p/' | append: day.date | append: '/' | append: day.lang | append: '/' | relative_url %}
+        <a href="{{ day_url }}">{{ day.date }}<em>{{ day.selected }}</em></a>
+      {% endunless %}
     {% endfor %}
   </nav>
   {% endif %}
