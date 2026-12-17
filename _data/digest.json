@@ -1,6 +1,1632 @@
 {
- "generated_at": "2026-12-16T03:02:40+00:00",
+ "generated_at": "2026-12-17T02:52:24+00:00",
  "days": [
+  {
+   "date": "2026-12-17",
+   "lang": "zh",
+   "url": "/2026/12/17/summary-zh.html",
+   "total": 115,
+   "selected": 18,
+   "items": [
+    {
+     "id": "item-tech-news-1",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 8.0,
+     "title": "Linux 内核 v4.20 起曝本地提权漏洞，尚无修复版本",
+     "url": "https://seclists.org/oss-sec/2026/q4/1214",
+     "summary": "安全邮件列表帖子报告称，Linux 内核从 v4.20 起存在本地提权漏洞，相关讨论称已有可开箱运行的 PoC，但尚无包含修复的内核版本发布。帖子未给出 CVE 编号、受影响的具体子系统或利用路径，实际影响范围仍需厂商确认。讨论还称 Android 通常未启用 kTLS，BSD 系统的情况更复杂，因此这些平台是否受影响尚不明确。",
+     "source": "hackernews",
+     "author": "MarcScott",
+     "published": "12月17日 00:04",
+     "discussion": "https://news.ycombinator.com/item?id=50928210",
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "该漏洞被追踪为 CVE-2026-145930，代号 “Dirty Wrap”，据 oss-security 邮件列表披露，问题出在 kTLS，即内核中替程序处理 TLS 加密的那部分代码。其攻击路径是：任何非特权用户都能覆盖自己仅有读取权限的任意文件的页缓存，从而提权至 root；据 The Hacker News 报道，研究者还在特定条件下利用它从 Docker 容器逃逸到宿主机。kTLS 此前已在 2026 年 9 月的一份内核漏洞排查清单中与 ebtables SNAT、AF_ALG 并列出现，被建议纳入资产盘点范围（该清单涉及的是另外几个 CVE）。"
+      },
+      {
+       "title": "本地提权后果",
+       "content": "按报告，v4.20 以来的内核均受影响；在这些系统上，任何可登录的普通本地用户都可能利用 kTLS 缺陷覆盖自己仅有读权限的文件页缓存并取得 root，公开 PoC 已可用。应优先升级到发行版提供的修复内核，并在完成升级前限制不受信任的本地账户和交互式访问。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "评论者认为多数此类漏洞经由网络栈触发，并质疑为何 TLS 模块能获得修改只读页缓存写权限的能力；也有评论强调 PoC 开箱即用且尚无内核修复版本，并称 Android 通常不启用 kTLS。另有观点认为，拥有普通用户账户本身应被视为一种需要信任的权限。"
+      }
+     ],
+     "tags": [
+      "linux-kernel",
+      "privilege-escalation",
+      "vulnerability",
+      "exploit",
+      "security"
+     ],
+     "refs": [
+      {
+       "title": "oss - sec : CVE- 2026 -145930 \"Dirty Wrap\": Linux privilege escalation ...",
+       "url": "https://seclists.org/oss-sec/2026/q4/1214"
+      },
+      {
+       "title": "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root...",
+       "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html"
+      },
+      {
+       "title": "Linux Kernel KEV Trio: kTLS , ebtables, AF_ALG... - CyberExperts.com",
+       "url": "https://cyberexperts.com/2026-09-21-linux-kernel-kev/"
+      },
+      {
+       "title": "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root...",
+       "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html"
+      },
+      {
+       "title": "oss-sec: CVE - 2026 -145930 \"Dirty Wrap\": Linux privilege escalation ...",
+       "url": "https://seclists.org/oss-sec/2026/q4/1214"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-2",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 8.0,
+     "title": "Google 发布网络安全模型 Gemini Titanium",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+     "summary": "Google 宣布推出前沿网络安全模型 Gemini Titanium，称其在网络防御任务上具备业界领先性能。该模型不面向公众发布，而是通过 Fairwind Program 新增的 Fairwind Beacon 层级，仅向经过额外审查的获批合作伙伴开放。Google 表示，Titanium 已在部分内部团队部署，并正与 Wiz、Mandiant 及 Google 安全运营团队开展测试；在早期测试中，五组安全研究人员于 48 小时内使用该模型发现并报告了 100 多个零日漏洞，相关发现正按负责任披露流程处理。上述性能与漏洞发现均为 Google 的厂商说法，目前未提供独立验证或具体技术细节。",
+     "source": "telegram",
+     "author": "Google AI Blog",
+     "published": "12月17日 01:38",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "Google 早在 2026 年 9 月就推出了 Fairwind Program，这是一个面向政府和受信任伙伴的限量访问计划，把专用的 Gemini 网络模型交给关键基础设施运营方、医疗机构等防守方使用（tool-2-2、tool-2-1）。Gemini Titanium 正是通过该计划新增的 Fairwind Beacon 层级开放：按 Google 的说法，这一层级需要额外审查，并配套公司最强的安全管控（tool-2-3）。因此 Titanium 的看点不只是模型本身，还在于 Google 在既有受限分发框架内又加了一道准入门槛。"
+      },
+      {
+       "title": "影响",
+       "content": "按现有信息，该模型只通过 Fairwind Beacon 层级向获批合作伙伴开放，Google 未说明更广泛开放的申请途径或时间表，因此多数企业安全团队短期内无法直接使用；已获批的合作伙伴则需应对更集中的零日漏洞验证、修补与披露协调工作。"
+      }
+     ],
+     "tags": [
+      "cybersecurity",
+      "Google Gemini",
+      "AI models",
+      "vulnerability discovery",
+      "responsible disclosure"
+     ],
+     "refs": [
+      {
+       "title": "The Fairwind Program: Gemini Cyber Models for Defenders ...",
+       "url": "https://deepmind.google/fairwind-program/"
+      },
+      {
+       "title": "Google’s Fairwind Program: Cyber defense tools for trusted ...",
+       "url": "https://blog.google/innovation-and-ai/technology/safety-security/fairwind-program/"
+      },
+      {
+       "title": "Google on X: \"Introducing Gemini Titanium, our frontier ...",
+       "url": "https://x.com/Google/status/2133231118652473750"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-3",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 8.0,
+     "title": "Oracle 修复 Oracle24Shell 预认证远程命令执行漏洞",
+     "url": "https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html",
+     "summary": "Oracle 在 12 月关键补丁更新中修复了数据库漏洞 CVE-2026-127507（代号 Oracle24Shell），该漏洞位于 Oracle XML DB，CVSS 评分为 9.8，允许未登录攻击者通过网络在数据库服务器上执行系统命令。其成因是解析 HTTP 认证头时发生整数下溢，导致越界写；除常规 Web 接口外，还可经默认 1521 端口监听器触发，且不会留下常规登录失败审计记录。受影响版本包括 19.3 至 19.32、21.3 至 21.24 和 23.4.0 至 23.26.3（含 Free 版）；安全团队指出，19c 需升至 19.33，23ai 需升至 23.26.4 及以上，21c 需安装 12 月补丁。目前尚无明确在野利用得到确认，但已有技术分析和第三方利用代码流出，且 9.2、10.2 等已停止支持版本存在同源底层缺陷、官方不再提供常规补丁。",
+     "source": "telegram",
+     "author": "zaihuapd",
+     "published": "12月16日 16:25",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "Oracle XML DB 是 Oracle Database 内置的 XML 存储与 HTTP/HTTPS 访问组件，相关服务可经数据库监听器对网络暴露；本次缺陷位于其 HTTP 认证头解析路径，因而在通过账号认证之前就可能被触发。相同底层缺陷还存在于 9.2、10.2 等已停止支持的旧版本，这也是该问题被认为潜伏多年的原因。"
+      },
+      {
+       "title": "实际影响与处置",
+       "content": "对外暴露 1521 监听端口且启用了 Oracle XML DB 的实例风险最高，攻击者无需凭据即可触发越界写，且不会在常规登录失败审计中留下记录。第三方漏洞库已汇总 5 份公开利用代码，其中一份针对 Oracle Database Free 23.26.3（x86-64 Linux）的 PoC 直接利用了 qmhParseAuth 中的 16 位长度下溢，说明复现门槛已明显降低。管理员应将 19c 升至 19.33、23ai 升至 23.26.4 以上，21c 安装 12 月补丁，同时限制 1521 端口的可访问来源；已停止支持的 9.2、10.2 等版本无常规补丁，只能通过升级或网络隔离降低暴露面。"
+      }
+     ],
+     "tags": [
+      "Oracle",
+      "database security",
+      "remote code execution",
+      "CVE-2026-127507",
+      "patching"
+     ],
+     "refs": [
+      {
+       "title": "CVE - 2026 - 127507 | Tenable",
+       "url": "https://www.tenable.com/cve/CVE-2026-127507"
+      },
+      {
+       "title": "CVE - 2026 - 127507 | Tenable",
+       "url": "https://www.tenable.com/cve/CVE-2026-127507"
+      },
+      {
+       "title": "GitHub - dinosn/ CVE - 2026 - 127507 : CVE - 2026 - 127507 Oracle 24 Shell ...",
+       "url": "https://github.com/dinosn/CVE-2026-127507"
+      },
+      {
+       "title": "5 known exploits for CVE - 2026 - 127507",
+       "url": "https://sploitus.com/cve/CVE-2026-127507"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-4",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 8.0,
+     "title": "中国团队在高压富氢化合物中实现 270K 以上超导",
+     "url": "https://www.xinhuanet.com/20261217/2eee38d54bd64f7abce21375099ad03b/c.html?hl=zh-CN",
+     "summary": "吉林大学物理学院刘广韬团队与黄晓丽团队分别在高压富氢化合物中独立观测到 270K 及以上超导转变，刷新此前纪录，两篇论文同期发表于《自然》。刘广韬团队基于马琰铭院士的设计思路和刘寒雨教授的理论预测，制备出笼型富氢化合物 LaSc₂H₂₄，并在十余组样品中重复观测到该转变；黄晓丽团队则在立方结构 La-Sc-H 体系中证实 270K 及以上超导。黄晓丽团队还通过氢氘同位素替换使转变温度降低约 72K，验证了氢原子振动的关键作用；目前这些结果均在高压条件下获得。",
+     "source": "telegram",
+     "author": "zaihuapd",
+     "published": "12月17日 00:46",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景：氢基超导与高压条件",
+       "content": "超导转变温度是材料进入零电阻和完全抗磁状态的临界温度。高压氢基超导材料的设计思路，是利用氢原子较轻、振动频率较高的特点来增强电子-声子耦合，从而提升超导转变温度；这类材料通常需要高压条件才能形成并保持稳定。"
+      },
+      {
+       "title": "应用仍受高压限制",
+       "content": "对后续研究而言，这些结果的实际约束在于压力：LaSc₂H₂₄ 的超导转变是在 195–268 GPa 的极端静水压下测得的，样品只能存在于金刚石压砧等高压装置中的微米级体积内，因此短期内无法直接转化为器件、电网或磁体应用。可复现的下一步工作是寻找在更低压力甚至常压下保持高转变温度的材料，或在同等压力下进一步验证该体系的磁性与比热等体效应证据。"
+      }
+     ],
+     "tags": [
+      "superconductivity",
+      "hydrogen-rich compounds",
+      "materials science",
+      "high-pressure physics",
+      "Nature papers"
+     ],
+     "refs": [
+      {
+       "title": "Evidence for superconductivity above 270 K in pressurized ...",
+       "url": "https://www.nature.com/articles/s41586-026-11438-y"
+      },
+      {
+       "title": "LaSc₂H₂₄ Superconducts Above 270 K Under Extreme Pressure",
+       "url": "https://timesofinnovation.com/articles/superconductivity-crosses-270-k-in-pressurized-lanthanum-scandium-hydride"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-5",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "llama.cpp v1.2.0 发布：新增服务模式与多款模型支持",
+     "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+     "summary": "llama.cpp 发布 v1.2.0，为 llama-server 加入服务模式：可通过 --service-sock 指定 .sock 控制端点，并提供 llama service 命令与 /service/* 路由；还新增 /models/unload?wait=1，使服务模式遵循 --models-max 与 --models-memory-margin。该版本新增 clef-2 决策模型、Cohere Transcribe 2.0 编码器-解码器 ASR 模型、NVIDIA Nemotron 3.5 Decision 8B BF16（经 /v1/systemone 处理选择、布尔与序数问题）以及 Spark 2.5 的 DSpark 草稿支持，并将 Kolibri 更名为 Bienenelfe（仍接受 LLM_ARCH_KOLIBRI1）。核心改动集中在 MoE 缓存：小 ubatch 在图内完成缓存查找与填充、解码时复用预填充的大 scratch 空间、引入流水线直读 I/O 与 iOS/macOS 直接 I/O，并让草稿上下文与其目标模型共享计算缓冲区。接口层面新增 llama_model_n_layer_swa()，llama_detokenize() 在结果溢出 int32_t 时改为返回 INT32_MIN；服务端弃用并忽略 --ui-agent，/embeddings 与 /v1/embeddings 拒绝 RANK pooling，新增 --chat-input-special/--no-chat-input-special，多模态图像解码迁移至 Wuffs，同时把 ggml 升级到 v1.3.0。",
+     "source": "github",
+     "author": "github-actions[bot]",
+     "published": "12月16日 10:52",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "llama.cpp 是基于 ggml 张量库的 C/C++ 大模型推理运行时，对外提供 `llama.h` 的 C API 和 mtmd 多模态接口，并附带 `llama-server` 这一兼容 OpenAI 风格请求的本地服务；许多下游语言绑定和桌面、移动端应用直接依赖这些接口，因此发布说明中的 API 增改往往需要调用方同步适配。面向 MoE 模型，llama.cpp 会把专家权重放在内存或磁盘，并依靠专家缓存减少解码时的读取开销，本次发布中的缓存、直接 I/O 与预填充暂存区复用都属于这一机制。"
+      },
+      {
+       "title": "升级影响",
+       "content": "服务端运维需处理几处兼容性变化：--ui-agent 现在被忽略，浏览器工具与 MCP 在任何 llama-server 上均可用，依赖该开关的启动脚本应清理；使用 RANK pooling 调用 /embeddings 或 /v1/embeddings 的客户端会被拒绝，需改用其他池化方式；直接调用 llama_detokenize() 的代码要按新的 INT32_MIN 溢出哨兵判断，避免把溢出结果当作正常长度处理。由于同步升级到 ggml v1.3.0，从源码构建的下游项目需要重新编译对齐。"
+      }
+     ],
+     "tags": [
+      "llama.cpp",
+      "LLM inference",
+      "open source",
+      "release notes",
+      "API changes"
+     ],
+     "refs": []
+    },
+    {
+     "id": "item-tech-news-6",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "llama.cpp 服务器 b13372 加入持久化磁盘提示缓存",
+     "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13372",
+     "summary": "llama.cpp 发布 b13372，为其 server 加入持久化磁盘缓存，用于复用提示与状态。实现包含缓存文件校验、按草稿上下文隔离条目、保存成功后才淘汰旧条目、锁定失败时跳过操作，以及目录变化后在未命中时刷新缓存；同时新增 llama_state_seq_compat_id 用于序列状态兼容性校验。调度器的 has_better() 现在会比较已知磁盘条目而不再读取文件，只有磁盘条目比当前槽位或内存缓存多出超过 --cache-disk-min-tokens 个 token 时才读取文件。该版本会跳过短提示并限制磁盘缓存中的检查点数量，同时提供 macOS、Linux、Windows、Android 等多平台预编译包。",
+     "source": "github",
+     "author": "github-actions[bot]",
+     "published": "12月16日 12:39",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "llama.cpp 的 server 一直依赖 slot 在内存中保存已处理过的 prompt/状态（即源码中所说的 RAM states），当相同或相似前缀再次出现时直接复用，跳过重复的 prefill；这些状态随进程结束而消失，重启后只能重新计算。本次 b13372 把复用范围扩展到磁盘，并为此新增 llama_state_seq_compat_id，用来校验磁盘上的状态文件是否与当前模型和上下文兼容；同时引入 --cache-disk-min-tokens 阈值，只有磁盘条目比 slot 或 RAM 缓存多出足够多的匹配 token 时才真正读取文件，避免为多匹配几个 token 就读入一个很大的状态。"
+      },
+      {
+       "title": "影响",
+       "content": "对反复提交相同或相似长提示的 server 用户，磁盘缓存可在服务器重启后恢复提示状态，减少重复预填充；--cache-disk-min-tokens 用于避免为少量额外匹配 token 读取大型状态文件。若缓存目录无法锁定或文件校验失败，服务器会跳过磁盘缓存操作，因此部署时需确保缓存目录可写且能持久保留。"
+      }
+     ],
+     "tags": [
+      "llama.cpp",
+      "LLM inference",
+      "caching",
+      "open source",
+      "server"
+     ],
+     "refs": []
+    },
+    {
+     "id": "item-tech-news-7",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "iOS 相机权限绕过漏洞：点“不允许”后应用仍可访问相机",
+     "url": "https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/",
+     "summary": "一份技术报告披露了编号 CVE-2026-86990 的 iOS 相机权限绕过问题：用户在权限弹窗中点按“不允许”后，应用仍能访问摄像头。评论者 jrmg 引用文章原文指出，Apple 已于 2026 年 10 月 26 日在 iOS/iPadOS 27.2、26.7.2 和 18.7.11，macOS 27.2 和 26.7.2，以及 visionOS 27.2 中修复该漏洞。目前可获得的材料未说明漏洞的具体触发条件、影响的应用范围或利用前提，因此实际风险边界仍需以原报告为准。",
+     "source": "hackernews",
+     "author": "MrFinch",
+     "published": "12月16日 19:19",
+     "discussion": "https://news.ycombinator.com/item?id=50924548",
+     "blocks": [
+      {
+       "title": "背景：相机权限本应由系统弹窗把关",
+       "content": "iOS 等 Apple 系统一直通过系统级权限弹窗把摄像头访问权交给用户决定，用户点“不允许”后，应用就不应再能调用相机。CVE-2026-86990 正是这道关卡失效的案例：Apple 的漏洞记录称，恶意应用可能在未获用户许可的情况下访问摄像头，影响 iOS、iPadOS、macOS 与 visionOS，修复随后在 2026 年 10 月下旬的更新中下发。"
+      },
+      {
+       "title": "升级是唯一的缓解手段",
+       "content": "受影响用户的实际风险取决于是否已打补丁：评论中引述的修复清单显示，Apple 于 2026 年 10 月 26 日在 iOS/iPadOS 27.2、26.7.2 和 18.7.11，macOS 27.2 与 26.7.2，以及 visionOS 27.2 中修复了该漏洞，因此仍停留在更早版本、且已对某些应用点击过“不允许”的设备需要升级后才能重新依赖权限提示来阻断摄像头访问。第三方漏洞库给出的 CVSS 评分为 5.1、EPSS 低于 1%，且未列入 CISA 的 KEV 目录，说明目前没有证据显示该漏洞被在野利用，升级优先级可按常规安全更新处理，而不必视为紧急事件。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "一位自称曾在 Apple FaceTime 团队工作的评论者（neuralkoi）称，右上角绿点指示器由正在使用相机的进程自身控制，拥有相应权限的进程即便绿点未亮也能访问相机，但他也强调这是当时的情况。另有评论者（hnburnsy）对相机指示器并非硬件驱动表示意外，并援引 Apple 安全博客称目前只有 iPhone 18 和 Duo 通过安全隔区强制执行；jrmg 则认为修复版本信息应当更醒目地放在文章开头。"
+      }
+     ],
+     "tags": [
+      "iOS security",
+      "camera permissions",
+      "CVE-2026-86990",
+      "privacy",
+      "Apple"
+     ],
+     "refs": [
+      {
+       "title": "CVE - 2026 - 86990 - vulnerability database | Vulners.com",
+       "url": "https://vulners.com/cve/CVE-2026-86990"
+      },
+      {
+       "title": "CVE - 2026 - 86990 | Apple | Valters IT Hub",
+       "url": "https://zima.valtersit.com/cve/CVE-2026-86990"
+      },
+      {
+       "title": "CVE-2026-86990 - Vulnerability Details - OpenCVE",
+       "url": "https://app.opencve.io/cve/CVE-2026-86990"
+      },
+      {
+       "title": "CVE-2026-86990 in iOS - vuldb.com",
+       "url": "https://vuldb.com/cve/CVE-2026-86990"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-8",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "Anna's Archive 据报停止服务，社区关注镜像与保存",
+     "url": "https://annas-archive.gl/",
+     "summary": "据 Hacker News 讨论，Anna's Archive 似乎已结束服务，但现有材料没有官方公告、关闭原因或独立确认，相关说法仍属未经证实的停止服务迹象。对该站所服务的研究者和普通读者而言，最直接的问题是原有访问入口是否还能使用，以及 Sci-Hub、Z-Library、LibGen 等馆藏副本能否靠镜像和 BitTorrent 做种长期留存。评论中有人称已自建服务器保存并做种部分内容，也有人推荐 Open Slum 作为替代入口。",
+     "source": "hackernews",
+     "author": "Lobsters",
+     "published": "12月16日 18:58",
+     "discussion": "https://news.ycombinator.com/item?id=50924202",
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "Anna's Archive 并非单一藏书库，而是从聚合 Z-Library 和 Library Genesis 的搜索结果起步的影子图书馆检索入口，后来才扩展到自建馆藏与种子分发。2026 年 12 月 16 日，该站宣布关停，运营者称自己被锁在服务器和大部分捐款之外，外界报道将其描述为一次疑似执法行动的结果。"
+      },
+      {
+       "title": "影响",
+       "content": "对依赖该站获取论文和图书的研究者与普通读者来说，最直接的后果是原有访问渠道中断；后续能否恢复，取决于志愿者手中的备份和种子，以及团队表示将用剩余资金推进的长期保存工作，短期内完整性与可检索性难以保证。由于目前没有公布迁移或接续方案，用户只能转向其他镜像或替代库，而可用范围与覆盖面可能不同。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "评论者大多表达惋惜，并把讨论集中在保存是否可行：有人批评该站的 torrent 分类不足，导致自己不愿做种；另一位评论者称花约 1.1 万欧元购买二手服务器，下载并做种 Sci-Hub、Z-Library 和 LibGen 的部分资料。还有评论者质疑为何没有备份、镜像或联邦化托管，并推荐 Open Slum 作为可用替代。"
+      }
+     ],
+     "tags": [
+      "digital preservation",
+      "shadow libraries",
+      "copyright",
+      "open access",
+      "community discussion"
+     ],
+     "refs": [
+      {
+       "title": "Anna ' s Archive - Wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Anna&#x27;s_Archive"
+      },
+      {
+       "title": "Anna ' s Archive Shuts Down Following Apparent... * TorrentFreak",
+       "url": "https://torrentfreak.com/annas-archive-shuts-down-following-apparent-enforcement-action/"
+      },
+      {
+       "title": "Anna’s Archive shuts down following suspected enforcement ...",
+       "url": "https://cyberinsider.com/annas-archive-shuts-down-following-suspected-enforcement-action/"
+      },
+      {
+       "title": "Anna's Archive announces shutdown after enforcement action ...",
+       "url": "https://news.lavx.hu/article/anna-s-archive-announces-shutdown-after-enforcement-action-locks-out-servers"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-9",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "fast.ai 文章讨论 AI 与问题发现，引发争议",
+     "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
+     "summary": "fast.ai 发表的一篇文章在 Hacker News 上引发讨论，主题是 AI 与数十年来关于有效问题解决和“发现问题”的研究之间的关系。文章没有发布新模型或新评测，而是引用一项设计研究展开讨论；评论中引述的实验设置是学生用 1 小时、从 27 个物体中选择并作画。讨论焦点之一是原文标题：评论者 gavmor 认为“AI 削弱研究”的标题与文章论点相反，文章实际是在说当前 AI 的构建和使用忽视了这些研究。",
+     "source": "hackernews",
+     "author": "eigenBasis",
+     "published": "12月16日 16:23",
+     "discussion": "https://news.ycombinator.com/item?id=50921804",
+     "blocks": [
+      {
+       "title": "问题发现与问题求解",
+       "content": "这篇 fast.ai 文章建立在「问题发现」（problem finding）与「问题求解」（problem solving）的区分之上：过去 50 多年里，生物学、艺术和工业设计等领域的研究者持续考察人们如何识别、界定并重新表述待解决的问题，而不只是如何求解一个已经被给定的问题。文章的核心论点是，这套强调探索、反复试错与重构问题的研究传统，与当前 AI 模型的训练和使用方式相冲突，理解这一区分是理解其后续论证的前提。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "评论者对标题与结论存在分歧：gavmor 认为标题把文章说反了，文章实际批评的是 AI 忽视问题解决研究；iainmerrick 则主张，只要人类继续负责识别正确问题，AI 仍是检查假设和验证概念的强大工具。另有评论者用特斯拉与 Rivian 的自动驾驶路线对比，讨论“自动化”与“协作”两种人机分工。"
+      }
+     ],
+     "tags": [
+      "AI problem solving",
+      "problem finding",
+      "human-AI collaboration",
+      "design research",
+      "AI limitations"
+     ],
+     "refs": [
+      {
+       "title": "AI Undermines Decades of Research on Effective Problem Solving ...",
+       "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-10",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "加拿大通过 Bill C-22，VPN 商 Windscribe 宣布退出",
+     "url": "https://news.ycombinator.com/item?id=50927980",
+     "summary": "一篇 Hacker News 帖子称，加拿大已通过 Bill C-22。据 Canadian Civil Liberties Association 的说法，该法允许政府在没有司法授权的情况下，命令任何数字服务，包括消息应用、智能家居设备、笔记本电脑或手机，在其产品中构建监控工具；该法还可强制这些服务记录用户位置、互动对象和使用过的应用，保留最多 6 个月，且相关义务可秘密施加。加拿大 VPN 提供商 Windscribe 表示不会遵守，并宣布撤出加拿大。该帖称该法案遭到加拿大立法机构中所有反对党的反对；上述核心指控来自倡导组织提供的链接材料，而非独立技术分析。",
+     "source": "hackernews",
+     "author": "slopinthebag",
+     "published": "12月16日 23:44",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "立法进程与业界反弹",
+       "content": "C-22 并非突然出现：据 Windscribe 的 Yegor 在讨论中所述，该法案于 2026 年 3 月提交，随后在媒体和公众几乎无声的情况下走完众议院与参议院程序。ID Times 的报道显示，该法案在通过众议院、送交参议院期间，公民自由团体已公开呼吁民众反对其中的监控条款。HyperSinc 的报道还称，在 48 小时内 Signal、Windscribe 与 NordVPN 先后公开威胁因后门要求而离开加拿大，其中 Windscribe 若要迁出，需要搬迁的是公司注册地而非单纯切换服务器。"
+      },
+      {
+       "title": "对加密服务与 VPN 可用性的影响",
+       "content": "对加拿大用户而言，直接后果是本地可用的隐私工具可能减少：Windscribe 已表示不会遵守 C-22 并撤出加拿大，Signal 和 Meta 则警告该法案会使端到端加密在技术上无法实现，若这些公司跟进，用户将失去部分加密通信或 VPN 选项。继续在加拿大提供服务的公司还需评估是否会被秘密要求建立数据收集与访问能力，这会直接影响产品架构和合规成本。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "Windscribe 的 Yegor 在评论中称，C-22 于 2026 年 3 月提出，在媒体和公众几乎未关注的情况下走完众议院和参议院程序，并呼吁公众尽早关注立法。评论者还以美国 CALEA 系统被 Salt Typhoon 利用为例，认为强制访问机制本身会形成攻击面，并预计法案最严厉部分可能面临《权利与自由宪章》第 8 条挑战；也有用户担心，若 Signal 退出加拿大，将缺少替代品。"
+      }
+     ],
+     "tags": [
+      "privacy",
+      "surveillance",
+      "canada",
+      "tech-policy",
+      "vpn"
+     ],
+     "refs": [
+      {
+       "title": "Canadians Are Running Out Of Time To Oppose Bill C - 22 - ID Times",
+       "url": "https://id-times.com/news/canadians-are-running-out-of-time-to-oppose-bill-c-22/"
+      },
+      {
+       "title": "Canada 's Tech Exodus: VPN Giants Join Signal in... — HyperSinc",
+       "url": "https://hypersinc.com/article/canadas-tech-exodus-vpn-giants-join-signal-in-threatening-to-leave-1779447689375"
+      },
+      {
+       "title": "Canada 's Tech Exodus: VPN Giants Join Signal in... — HyperSinc",
+       "url": "https://hypersinc.com/article/canadas-tech-exodus-vpn-giants-join-signal-in-threatening-to-leave-1779447689375"
+      },
+      {
+       "title": "Meta warns it may pull encrypted services from Canada ... | TechRadar",
+       "url": "https://www.techradar.com/vpn/vpn-privacy-security/meta-warns-it-may-pull-encrypted-services-from-canada-over-controversial-bill-c-22"
+      },
+      {
+       "title": "Yanik Guillemette: Bill C - 22 Could Trigger A Canadian Tech Exodus...",
+       "url": "https://menafn.com/1111131735/Yanik-Guillemette-Bill-C-22-Could-Trigger-A-Canadian-Tech-Exodus-As-AI-Cloud-And-Cybersecurity-Companies-Reevaluate-Canada"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-11",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "PHP 预告严重安全更新，受影响版本未说明",
+     "url": "https://www.php.net/archive/2026.php",
+     "summary": "PHP 项目预告将发布一次被标为“严重”（critical）的安全更新，使用 PHP 运行时的站点和自托管服务需要关注，但现有材料没有给出受影响版本、漏洞编号或具体发布时间。该更新尚未发布，因此目前只是安全预警，还不是已经落地的补丁说明。评论者 wnevets 引述称，被评为 CRITICAL 的问题需要非默认配置或较少见的环境才能触发，这一范围判断仍应以 PHP 正式公告为准。",
+     "source": "hackernews",
+     "author": "xd",
+     "published": "12月16日 19:56",
+     "discussion": "https://news.ycombinator.com/item?id=50925121",
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "PHP 官网的发布说明称，该安全版本修复 CVE-2026-109618 和 CVE-2026-109619 两个可导致未认证远程代码执行的严重漏洞，并点名 PHP 8.5 用户应立即更新，称没有完整缓解措施、更新是唯一安全选择。所给条目本身只称发布“即将到来”，未提供确切日期、受影响分支或漏洞细节，因此上述技术信息来自 PHP 站点，而非条目正文。"
+      },
+      {
+       "title": "运维影响",
+       "content": "对依赖发行版仓库或容器镜像的自托管团队来说，实际动作是提前核对 PHP 版本，并在补丁发布后尽快安排升级与回归验证；评论者报告 Ubuntu 推送较慢、Nextcloud 官方 Docker 镜像的修复说明不清，说明不能假定上游发布后所有部署渠道会同步就绪。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "mort96 表示已难以承受需要每月处理运行时严重安全更新的自托管维护，并点名 Ubuntu 更新较慢和 Nextcloud 官方 Docker 镜像沟通不足；GrayHerring 则认为技术债只能推迟、无法逃避。上述均为评论者个人经验和判断，不构成对此次更新影响范围的独立确认。"
+      }
+     ],
+     "tags": [
+      "PHP",
+      "security",
+      "vulnerability",
+      "open source",
+      "runtime"
+     ],
+     "refs": [
+      {
+       "title": "PHP",
+       "url": "https://www.php.net/"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-12",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "Google 发布 Gemini Live 1 与 Gemini Live Duplex 1",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+     "summary": "Google 发布 Gemini Live 1 和 Gemini Live Duplex 1，分别面向生产环境的实时语音代理和实验性实时双工代理。开发者可在 Google AI Studio 试用，或通过基于 WebRTC/WebSocket 的 Live Interactions API 构建，对应模型标识为 gemini-live-1 和 gemini-live-duplex-1。公告称 Duplex 1 支持异步工具调用和 Google Search grounding，并提供开发者文档、模型对比指南与定价信息；Live 1 则用于升级 AI Studio 和 Gemini API 中的生产语音代理。",
+     "source": "hackernews",
+     "author": "acossta",
+     "published": "12月16日 20:07",
+     "discussion": "https://news.ycombinator.com/item?id=50925298",
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "全双工指模型不必等用户说完再回应，而是可以同时听、看和说，并在对话中插话或对屏幕内容作出反应；Google 的模型卡称 Gemini Live Duplex 1 是其首个全双工音视频模型，主要基于 Gemini 3 Pro，并借助 Gemini 4 Hydrogen 扩展能力，且主要针对英语优化、支持 2000 多种声音。Horizon 12 月 15 日日报曾报道，Gemini 应用中的代理功能已包含 Gemini Live；此次发布则把相关实时语音能力以面向生产的 Gemini Live 1 和实验性的 Gemini Live Duplex 1 模型及 API 形式提供给开发者。"
+      },
+      {
+       "title": "对开发者的影响",
+       "content": "Google 将 Gemini Live Duplex 1 定位为以英语为主要优化对象，非英语场景的语音质量和一致性可能波动；因此，面向多语言用户的团队需要在上线前单独进行语音质量与一致性测试。模型卡还提示，启用扩展能力时可能消耗更多 token，开发者应把这一点纳入成本评估。"
+      },
+      {
+       "title": "社区试用反馈",
+       "content": "有评论者报告，在 AI Studio 使用 gemini-live-duplex-1 对话几分钟后音频开始滞后，屏幕转录比实际听到的内容快几句，并希望这是 AI Studio 的界面问题而不是模型问题。另有人用麦克风和扬声器外放测试 Live 1 时，模型无法隔离自己的声音，出现自问自答；也有评论称初步试用感觉良好。"
+      }
+     ],
+     "tags": [
+      "Gemini",
+      "voice agents",
+      "real-time AI",
+      "developer APIs",
+      "Google"
+     ],
+     "refs": [
+      {
+       "title": "2026-12-15 — Google rolls out Gemini agent with persistent, proactive chats in four countries",
+       "url": "https://9to5google.com/2026/12/14/gemini-app-agent/"
+      },
+      {
+       "title": "Gemini Live 1 and Gemini Live Duplex 1",
+       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+      },
+      {
+       "title": "Gemini Live Duplex 1 - Model Card — Google DeepMind",
+       "url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/"
+      },
+      {
+       "title": "Gemini Live 1 and Gemini Live Duplex 1",
+       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+      },
+      {
+       "title": "Gemini Live Duplex 1 - Model Card — Google DeepMind",
+       "url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-13",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "Alpöge–Anon–Claude 41 条定理出现后续合集",
+     "url": "https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html",
+     "summary": "一个标题为“Further theorems beyond the 41 dropped by Alpöge–Anon–Claude”的页面已发布，定位是在 Alpöge–Anon–Claude 的 41 条定理之外收录更多定理。给定材料没有提供这些定理的清单、证明或形式化验证状态，因此无法独立确认其数量、内容和新颖性。Hacker News 讨论中，一名评论者称 Neon（xhigh）在前一天预测了其中数条，并附上截图和预测列表，但这是评论者的说法，不是已验证的事实。对关注 AI 辅助数学发现的研究者来说，目前能确认的只是出现了这样一个后续页面，而不是这些结果已被验证或已被学界接受。",
+     "source": "hackernews",
+     "author": "throwway262515",
+     "published": "12月16日 19:15",
+     "discussion": "https://news.ycombinator.com/item?id=50924467",
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "此前一轮工作的核心是 Alpöge 发布的 41 个 Lean 文件；相关验证页逐项列出这些文件所证明的陈述（tool-2-1）。这次页面收集的是那 41 条之外的补充定理，讨论帖援引仓库 README 称其中列出了 62 个不在已发布陈述中的定理（tool-2-3）。"
+      },
+      {
+       "title": "影响",
+       "content": "评估这类“模型预测定理”说法时，实际核验至少需要对照正式定理陈述、证明来源和页面公开时间；仅凭截图、gist 列表或标题，无法判断预测是否发生在公开之前，也无法判断定理是否已被机器验证。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "一名评论者称 Neon（xhigh）提前预测了其中数条，并给出截图和列表；其他评论者则争论“猜中结论”是否等于理解证明，并追问这些系统能否提出新猜想，而不只是解决已有问题。另有评论以 T_4(64^300) 这样的大数为例，指出巨大数字在纯数学证明中并不罕见。"
+      }
+     ],
+     "tags": [
+      "AI for mathematics",
+      "theorem proving",
+      "LLMs",
+      "research",
+      "mathematical discovery"
+     ],
+     "refs": [
+      {
+       "title": "Verification of the Alpöge – Anonymous – Claude Lean proofs",
+       "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html"
+      },
+      {
+       "title": "Further theorems beyond the 41 dropped by Alpöge – Anon – Claude",
+       "url": "https://news.ycombinator.com/item?id=50924467"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-14",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "Opensky：OpenAI Skydive 的开源本地推理替代方案",
+     "url": "https://github.com/saadkamal/opensky",
+     "summary": "Opensky 是作为 OpenAI Skydive 的开源替代项目出现的，支持使用本地模型，面向希望避免把设备数据交给 OpenAI 等供应商的语音识别与无障碍工作流用户。Hacker News 评论者注意到，该项目在约两天内积累了 356 个提交，来自多名贡献者，而且并非全是琐碎改动。不过，也有人指出演示视频被加速（文档称 73 秒，视频为 33 秒）且 AI 配音是后期添加的，并质疑其毫秒级“延迟”只适用于转写、完整步骤仍然串行；现有材料没有提供代码内容或独立测试，因此代码质量、真实端到端延迟和竞争能力仍不确定。",
+     "source": "hackernews",
+     "author": "alfanick",
+     "published": "12月16日 15:19",
+     "discussion": "https://news.ycombinator.com/item?id=50920909",
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "Skydive 是 OpenAI 为 ChatGPT 提供的 macOS 电脑控制功能，可让用户用文字或语音指令让它实时查看并操作 Mac。Horizon 12 月 15 日日报曾报道，OpenAI 当时开始推送 Skydive，并称其基于 GPT-6.1 Terra、比旧能力快 17 倍，在 OSWorld 2.1 上完成任务约需 2 分钟，而旧方法约需 11 分钟。Opensky 以开源替代方案出现；社区讨论中，有评论者把本地推理视为主要动机，担心 Skydive 这类方案需要让模型提供商访问设备上的数据。"
+      },
+      {
+       "title": "对采用者的实际影响",
+       "content": "对不愿把设备数据交给云端大模型的使用者，Opensky 提供的实际选项是在 macOS、Windows 和 Linux 上通过 Ollama 与 Whisper 完全离线运行，或改用 ChatGPT、Gemini Live 走云端。开发者若据此评估采用，需要自行实测端到端延迟：社区指出演示视频被加速（文档记录 73 秒、视频仅 33 秒），且语音转写之后的步骤仍是串行执行，因此毫秒级延迟数字不能直接视为完整语音控制流程的体验指标。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "评论者一方面称赞项目在极短时间内出现大量来自多名贡献者的提交，并认为本地模型对不愿把设备数据交给大模型供应商的语音与无障碍用户有价值；另一方面有人质疑演示被加速、配音为后期制作，以及毫秒级延迟只覆盖转写而非完整串行流程。"
+      }
+     ],
+     "tags": [
+      "open-source",
+      "speech-recognition",
+      "local-inference",
+      "AI-tools",
+      "accessibility"
+     ],
+     "refs": [
+      {
+       "title": "Meet Skydive | OpenAI",
+       "url": "https://openai.com/index/meet-skydive/"
+      },
+      {
+       "title": "Releases · saadkamal/opensky · GitHub",
+       "url": "https://github.com/saadkamal/opensky/releases"
+      },
+      {
+       "title": "opensky by saadkamal - GitHub Repository Analysis",
+       "url": "https://gitdiscover.org/repositories/saadkamal/opensky"
+      },
+      {
+       "title": "2026-12-15 — OpenAI claims Skydive makes ChatGPT macOS computer control 17x faster",
+       "url": "https://openai.com/index/meet-skydive/"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-15",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "Redis 确认开发系统入侵：26 个客户数据库备份被窃",
+     "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+     "summary": "Redis 已确认其开发系统发生安全事件，26 个客户数据库的备份被取走，合计 8.4 MB。Redis 通过官方博客披露了这一范围，但现有材料未说明攻击入口、备份中具体包含哪些数据，以及是否已通知所有受影响客户。",
+     "source": "hackernews",
+     "author": "wondersky",
+     "published": "12月16日 18:45",
+     "discussion": "https://news.ycombinator.com/item?id=50923985",
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "Redis 的开发系统在 12 月 14 日发生安全事件；据事故说明，攻击者利用窃取的 GitHub 令牌进入相关系统，Redis 随后轮换 APT 签名密钥。GitHub 令牌是访问代码仓库和自动化流程的凭证，泄露后可用于读取或修改开发环境中的资源。"
+      },
+      {
+       "title": "用户需采取的行动",
+       "content": "使用 Redis 官方 APT 仓库的运维人员需要更新 Redis 轮换后的签名密钥，否则后续通过 apt 获取更新可能因密钥不匹配而失败；Redis 表示已核查软件发布环节。对于备份被窃取的 26 个数据库客户而言，这些备份中的数据应被视为已泄露，因为攻击者是通过窃取的 GitHub 令牌取得它们的。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "评论者 koolba 提出，访问令牌除读写范围和时间限制外，还应按预计读取的数据量设限，避免为小范围读取签发的临时令牌能够下载全部历史数据。Lucasoato 则称赞 Redis 的披露清晰透明，并点名 HashiCorp（或 IBM）应当效仿。"
+      }
+     ],
+     "tags": [
+      "redis",
+      "security-incident",
+      "data-breach",
+      "cloud-security",
+      "open-source"
+     ],
+     "refs": [
+      {
+       "title": "Security Incident: Redis development systems | Redis",
+       "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/"
+      },
+      {
+       "title": "Redis Security Incident: Stolen GitHub Tokens, 26 Exposed ...",
+       "url": "https://vinish.dev/redis-security-incident-github-tokens-26-backups-apt-key"
+      },
+      {
+       "title": "Security Incident: Redis development systems | Redis",
+       "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/"
+      },
+      {
+       "title": "Redis Security Incident: Stolen GitHub Tokens, 26 Exposed ...",
+       "url": "https://vinish.dev/redis-security-incident-github-tokens-26-backups-apt-key"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-16",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "Cloudflare Workers 推出 OIDC 凭证绑定，令牌不进 Worker 代码",
+     "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
+     "summary": "Cloudflare 在 Workers 运行时以开放测试（open beta）形式推出两个新绑定：federated_credentials 和 oidc_tokens。前者向 Worker 暴露一个受限的 fetch() 接口，由运行时自动完成鉴权，目前内置支持 AWS、Google Cloud、Anthropic 和 OpenAI，后续还会增加更多服务商；后者通过 getToken() 返回原始签名的 OIDC JWT，供自定义服务商和内部 API 使用。Cloudflare 称，OIDC 令牌与外部服务返回的短期凭证都不会进入 Worker 代码，因此无法被 Worker 泄露。文中示例使用 compatibilityDate 2026-12-07，Worker 首次部署会获得固定 WORKER_ID，改名不变，删除后重建则会改变。",
+     "source": "rss",
+     "author": "Cloudflare Blog",
+     "published": "12月16日 14:00",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "OIDC 工作负载身份的核心，是让平台签发一个短期的、带签名的 JWT，应用再用它向外部服务换取临时凭证，从而替代长期有效的静态密钥；但按文章的说法，执行这次交换的代码（无论是在应用里还是在出口代理里）内存中仍会同时持有这个 JWT 和换回来的临时凭证。Cloudflare Workers 此前已有的 capability bindings 让 Worker 绑定 KV、D1 等服务时根本拿不到 API key，因此也无从泄露；文章称这一保证此前止步于 Worker 访问外部云或推理服务之时，而这次的两个新绑定正是把同一思路延伸到跨云边界。"
+      },
+      {
+       "title": "接入影响",
+       "content": "采用 federated_credentials 时，需要在 AWS 等云平台把 Cloudflare 的 /federated 签发者注册为 IAM OIDC 身份提供方，并将角色信任策略的 sub 固定为 worker:<WORKER_ID>；由于删除并重建 Worker 会更换 ID，同名的重建实例无法接管原角色。该功能仍处于开放测试阶段，生产使用前需要评估其可用性与稳定性。"
+      }
+     ],
+     "tags": [
+      "Cloudflare Workers",
+      "OIDC",
+      "security",
+      "secrets management",
+      "serverless"
+     ],
+     "refs": []
+    },
+    {
+     "id": "item-tech-news-17",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "苹果与美光达成 85 亿美元协议，2028 年起在美生产调制解调器内存",
+     "url": "https://www.macrumors.com/2026/12/16/apple-strikes-us-memory-deal/",
+     "summary": "苹果与美光宣布达成 85 亿美元协议：美光将从 2028 年起在弗吉尼亚州马纳萨斯工厂为苹果生产 LPDDR5X 内存，用于苹果未来自研 5G 调制解调器，生产预计延续至下个十年。该工厂将成为美国首家采用 1-alpha 工艺生产 LPDDR5X 的设施。美光还将额外投入至少 10 亿美元扩建该厂，使其在弗吉尼亚州的投资总额超过 35 亿美元，项目预计支持逾 3100 个岗位。",
+     "source": "telegram",
+     "author": "zaihuapd",
+     "published": "12月16日 15:15",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "LPDDR5X 是面向移动设备的低功耗内存标准，在手机中通常与基带/调制解调器紧密配合工作；1-alpha（1α）则是 DRAM 制造的一代工艺节点代号，决定同一晶圆上能产出多少内存芯片。由于这些内存是按苹果自研蜂窝调制解调器的规格定制的，供货条款把工艺代际、生产地点和配套用途绑定在同一份协议中。"
+      },
+      {
+       "title": "影响",
+       "content": "对苹果而言，这项协议为其未来自研 5G 调制解调器增加了一个美国本土内存供应来源，但相关内存要到 2028 年才投产，短期内不影响现有调制解调器内存供应。对美光而言，马纳萨斯工厂需要实际实现 1-alpha 工艺 LPDDR5X 生产并完成至少 10 亿美元扩建，协议中的产能与岗位目标才会落地。"
+      }
+     ],
+     "tags": [
+      "Apple",
+      "Micron",
+      "semiconductor manufacturing",
+      "LPDDR5X",
+      "supply chain"
+     ],
+     "refs": []
+    },
+    {
+     "id": "item-tech-news-18",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "美国四州起诉多家中美 AI 公司，寻求强制独立安全监管",
+     "url": "https://www.cnbc.com/2026/12/16/four-states-sue-anthropic-openai-meta-spacex-over-safety-concerns.html",
+     "summary": "罗德岛、肯塔基、新墨西哥和新罕布什尔四州总检察长在罗德岛联邦地区法院起诉 Anthropic、OpenAI、Meta、SpaceX、Alphabet，以及阿里巴巴、DeepSeek、月之暗面、智谱，指控这些公司竞相开发更先进模型却未妥善处理既有安全问题。四州请求法院强制实施独立安全监管、认定公司须为模型造成的损害担责，并保护举报人。他们还申请初步禁令，要求在美国公司证明其系统足够安全之前，禁止其训练或发布前沿模型。所给材料仅来自 Telegram 聚合频道对 CNBC 报道的转述，未附诉状或法院文件，具体诉求和被告范围尚待独立核实。",
+     "source": "telegram",
+     "author": "zaihuapd",
+     "published": "12月16日 15:33",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "诉讼背景",
+       "content": "这起诉讼由罗德岛、肯塔基、新墨西哥和新罕布什尔四州总检察长在罗德岛联邦地区法院提起，被告既包括美国 AI 公司，也包括 DeepSeek、阿里巴巴等中国公司。四州并未寻求金钱赔偿，而是主要请求法院发布初步禁令并建立独立安全监督；Axios 报道称，起诉材料还引用了 16 名举报人和专家关于未发布模型的指控。"
+      },
+      {
+       "title": "潜在影响",
+       "content": "若法院批准初步禁令，被告中的美国公司在诉讼期间可能被迫暂停前沿模型的训练或发布，使用这些模型更新产品或部署应用的开发者和企业需为发布节奏中断做准备；中国被告是否受同样限制，材料未说明。"
+      }
+     ],
+     "tags": [
+      "AI 监管",
+      "AI 安全",
+      "诉讼",
+      "AI 政策",
+      "前沿模型"
+     ],
+     "refs": [
+      {
+       "title": "Four states sue US and Chinese AI giants in demand for safety ...",
+       "url": "https://www.theguardian.com/us-news/2026/dec/16/states-lawsuit-ai-child-safety"
+      },
+      {
+       "title": "States sue OpenAI , Anthropic , other top companies to halt frontier AI",
+       "url": "https://www.axios.com/2026/12/16/state-lawsuit-openai-anthropic-ai"
+      }
+     ]
+    }
+   ],
+   "source_counts": [
+    {
+     "name": "hackernews",
+     "count": 10
+    },
+    {
+     "name": "telegram",
+     "count": 5
+    },
+    {
+     "name": "github",
+     "count": 2
+    },
+    {
+     "name": "rss",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "lang": "en",
+   "url": "/2026/12/17/summary-en.html",
+   "total": null,
+   "selected": 18,
+   "items": [
+    {
+     "id": "item-tech-news-1",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 8.0,
+     "title": "Reported Linux privilege-escalation flaw affects kernels from v4.20 onward",
+     "url": "https://seclists.org/oss-sec/2026/q4/1214",
+     "summary": "A reported Linux local privilege-escalation vulnerability affects users of kernels from v4.20 onward, according to the oss-sec posting. Community discussion says a proof-of-concept works out of the box, no fixed kernel release is available yet, and virtually every recent Linux system is affected; Android is said not to be affected because it does not typically enable kTLS. The supplied item does not include a CVE identifier, root-cause details, or an upstream fix timeline, so the full scope remains unconfirmed.",
+     "source": "hackernews",
+     "author": "MarcScott",
+     "published": "Dec 17, 00:04",
+     "discussion": "https://news.ycombinator.com/item?id=50928210",
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "kTLS is the Linux kernel subsystem that handles TLS encryption for programs, allowing encrypted socket traffic to be processed in kernel space rather than entirely in user space. The reported flaw, tracked as CVE-2026-145930 and nicknamed “Dirty Wrap,” lets an unprivileged local user overwrite the page cache—the kernel’s in-memory copy of file data—for files they can otherwise only read; corrupting that cache is what turns a read-only file into a path to root."
+      },
+      {
+       "title": "Exposure and remediation",
+       "content": "Any unprivileged local account on an affected kernel can become root by using kTLS to overwrite the page cache of a file it can read, so operators should apply updated kernels as soon as their distribution provides them and, until then, treat local shell access as equivalent to root. The oss-sec advisory names CVE-2026-145930; one report says fixes have reached supported stable kernels, while the supplied discussion says no fixed kernel release was available yet."
+      },
+      {
+       "title": "Community discussion",
+       "content": "Commenters debated why so many exploits originate in the network stack, with one arguing that components such as kTLS should not be able to change write permissions on read-only page cache and another noting that Android does not typically enable kTLS. One commenter called the credit timeline odd and stressed that a working proof-of-concept exists with no kernel release yet, while another said a reboot would both \"fix su\" and destroy evidence because \"nothing touches disk.\""
+      }
+     ],
+     "tags": [
+      "linux-kernel",
+      "privilege-escalation",
+      "vulnerability",
+      "exploit",
+      "security"
+     ],
+     "refs": [
+      {
+       "title": "oss - sec : CVE- 2026 -145930 \"Dirty Wrap\": Linux privilege escalation ...",
+       "url": "https://seclists.org/oss-sec/2026/q4/1214"
+      },
+      {
+       "title": "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root...",
+       "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html"
+      },
+      {
+       "title": "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root...",
+       "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html"
+      },
+      {
+       "title": "oss-sec: CVE - 2026 -145930 \"Dirty Wrap\": Linux privilege escalation ...",
+       "url": "https://seclists.org/oss-sec/2026/q4/1214"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-2",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 8.0,
+     "title": "Google launches Gemini Titanium cybersecurity model for vetted partners",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+     "summary": "Google announced Gemini Titanium, a frontier cybersecurity model it says delivers state-of-the-art defensive performance, and is limiting it to vetted partners through a new Fairwind Beacon tier in the Fairwind Program. The model is already being deployed to some internal teams and tested with Wiz, Mandiant, and Google's security operations teams. In early testing, Google says five groups of security researchers used it to find and report more than 100 zero-day vulnerabilities within 48 hours, and the findings are being handled through responsible disclosure.",
+     "source": "telegram",
+     "author": "Google AI Blog",
+     "published": "Dec 17, 01:38",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Gemini Titanium is offered through Google's Fairwind Program, which Google describes as a limited-access initiative for governments and trusted partners to use its cyber-defense tools. Google says the program is aimed at high-priority defenders such as critical-infrastructure operators, healthcare providers, and allied security teams, who receive access before new threats arrive."
+      },
+      {
+       "title": "Impact",
+       "content": "Access is gated by additional review: only approved partners can use Gemini Titanium, so organizations outside that set have no announced route to the model yet. Because the early zero-days are in responsible disclosure, affected vendors may receive reports before public details, while defenders outside the program cannot independently test the claimed performance."
+      }
+     ],
+     "tags": [
+      "cybersecurity",
+      "Google Gemini",
+      "AI models",
+      "vulnerability discovery",
+      "responsible disclosure"
+     ],
+     "refs": [
+      {
+       "title": "The Fairwind Program: Gemini Cyber Models for Defenders ...",
+       "url": "https://deepmind.google/fairwind-program/"
+      },
+      {
+       "title": "Google’s Fairwind Program: Cyber defense tools for trusted ...",
+       "url": "https://blog.google/innovation-and-ai/technology/safety-security/fairwind-program/"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-3",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 8.0,
+     "title": "Oracle patches 24-year-old Oracle24Shell XML DB flaw enabling pre-auth RCE",
+     "url": "https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html",
+     "summary": "Oracle fixed CVE-2026-127507, a CVSS 9.8 vulnerability nicknamed Oracle24Shell in its XML DB component, in the December Critical Patch Update. The source says the flaw went unnoticed for about 24 years and allows unauthenticated remote command execution via an integer underflow and out-of-bounds write when HTTP authentication headers are parsed; it can be triggered through the default port 1521 database listener and may leave no normal failed-login audit record. Affected releases are 19.3 through 19.32, 21.3 through 21.24, and 23.4.0 through 23.26.3, including Free; security teams cited in the report say 19c and 23ai should move to 19.33 and 23.26.4 or later, while 21c requires the December patch. No in-the-wild exploitation has been confirmed, but technical analysis and third-party exploit code are circulating, and unsupported old versions such as 9.2 and 10.2 share the underlying defect without regular patches.",
+     "source": "telegram",
+     "author": "zaihuapd",
+     "published": "Dec 16, 16:25",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Oracle XML DB is the Oracle Database component that handles XML content and HTTP/HTTPS access; CVE-2026-127507 lies in its parsing of HTTP authentication headers, so an unauthenticated network request can reach the database through that component. Oracle fixed the flaw in its monthly security update, the December Critical Patch Update, which is the supported channel for patching current database releases."
+      },
+      {
+       "title": "Patch and network exposure both matter",
+       "content": "Administrators running 19c, 21c, or 23ai need to reach the fixed levels — 19.33 or later, 23.26.4 or later, or the December patch for 21c — and restrict who can reach the 1521 listener, since the flaw can be triggered through the database listener as well as the web interface. Working exploit code is already circulating: a public proof-of-concept targets Oracle Database Free 23.26.3 on x86-64 Linux, exercising a 16-bit length underflow in the `qmhParseAuth` Authorization parser that yields a single-byte NUL out-of-bounds write, and one exploit index lists five known exploits for the CVE. Tenable classifies the flaw as easily exploitable by an unauthenticated attacker with network access via HTTPS, so exposed systems should be treated as urgent rather than waiting for evidence of in-the-wild use."
+      }
+     ],
+     "tags": [
+      "Oracle",
+      "database security",
+      "remote code execution",
+      "CVE-2026-127507",
+      "patching"
+     ],
+     "refs": [
+      {
+       "title": "CVE - 2026 - 127507 | Tenable",
+       "url": "https://www.tenable.com/cve/CVE-2026-127507"
+      },
+      {
+       "title": "24-Year-Old Oracle 24 Shell Database Flaw Lets Attackers Run Server...",
+       "url": "https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html"
+      },
+      {
+       "title": "CVE - 2026 - 127507 | Tenable",
+       "url": "https://www.tenable.com/cve/CVE-2026-127507"
+      },
+      {
+       "title": "GitHub - dinosn/ CVE - 2026 - 127507 : CVE - 2026 - 127507 Oracle 24 Shell ...",
+       "url": "https://github.com/dinosn/CVE-2026-127507"
+      },
+      {
+       "title": "5 known exploits for CVE - 2026 - 127507",
+       "url": "https://sploitus.com/cve/CVE-2026-127507"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-4",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 8.0,
+     "title": "Jilin University teams report 270 K superconductivity in high-pressure hydrides",
+     "url": "https://www.xinhuanet.com/20261217/2eee38d54bd64f7abce21375099ad03b/c.html?hl=zh-CN",
+     "summary": "Two independent teams at Jilin University's School of Physics have observed superconductivity at 270 K and above in high-pressure hydrogen-rich compounds, a new transition-temperature record, with both papers published simultaneously in Nature. Liu Guangtao's team prepared cage-like LaSc₂H₂₄ under high pressure and repeatedly observed the above-270 K transition across more than ten samples; Huang Xiaoli's team confirmed 270 K-and-above superconductivity in a cubic La-Sc-H system. Huang's team also reported that substituting deuterium for hydrogen lowered the transition temperature by about 72 K, supporting the role of hydrogen vibrations; the results remain high-pressure observations, not a demonstration of ambient-pressure superconductivity.",
+     "source": "telegram",
+     "author": "zaihuapd",
+     "published": "Dec 17, 00:46",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Superconductivity is a state in which a material conducts electricity with zero resistance below a transition temperature; raising that temperature is a central goal because it could reduce the cooling required for superconducting applications. Hydrogen-rich compounds are studied under high pressure because hydrogen's light mass and vibrations are closely tied to their superconducting behavior, a link probed here through hydrogen-deuterium substitution."
+      },
+      {
+       "title": "Pressure remains the binding constraint",
+       "content": "The 270 K transition in LaSc₂H₂₄ was measured only at pressures of 195–268 GPa, so anyone attempting to build on the result must reproduce the samples inside high-pressure apparatus rather than treat it as an ambient-pressure room-temperature superconductor. Groups planning follow-up experiments or applications should therefore budget for diamond-anvil-cell-scale equipment and sample volumes, since the reported critical temperature is tied to those extreme conditions."
+      }
+     ],
+     "tags": [
+      "superconductivity",
+      "hydrogen-rich compounds",
+      "materials science",
+      "high-pressure physics",
+      "Nature papers"
+     ],
+     "refs": [
+      {
+       "title": "Evidence for superconductivity above 270 K in pressurized ...",
+       "url": "https://www.nature.com/articles/s41586-026-11438-y"
+      },
+      {
+       "title": "LaSc₂H₂₄ Superconducts Above 270 K Under Extreme Pressure",
+       "url": "https://timesofinnovation.com/articles/superconductivity-crosses-270-k-in-pressurized-lanthanum-scandium-hydride"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-5",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "llama.cpp v1.2.0 adds service mode, new models, and API changes",
+     "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+     "summary": "llama.cpp v1.2.0 has been released with llama-server service mode controlled through `--service-sock`, the `llama service` commands, and `/service/*` routes, plus `/models/unload?wait=1`. The release adds model support for clef-2, Cohere Transcribe 2.0, NVIDIA Nemotron 3.5 Decision 8B BF16, and DSpark drafts for Spark 2.5, renames Kolibri to Bienenelfe, and updates ggml to v1.3.0. It also expands MoE caching with in-graph expert lookup, pipelined direct I/O, and reuse of prefill scratch space during decode, and moves multi-modal image decoding to Wuffs. API changes include `llama_model_n_layer_swa()`, `llama_detokenize()` returning `INT32_MIN` on overflow, and deprecation of `--ui-agent`.",
+     "source": "github",
+     "author": "github-actions[bot]",
+     "published": "Dec 16, 10:52",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "llama.cpp ships its inference engine alongside `llama-server`, which exposes model APIs such as `/v1/responses`, `/embeddings`, and an Anthropic-compatible endpoint. This release also bumps the project's underlying `ggml` tensor library to v1.3.0."
+      },
+      {
+       "title": "Impact",
+       "content": "Server operators gain a Unix-socket control path and a wait-capable model unload endpoint, while code calling `llama_detokenize()` must now treat `INT32_MIN` as an overflow signal. Existing `--ui-agent` configurations are ignored because browser tools and MCP work on any llama-server."
+      }
+     ],
+     "tags": [
+      "llama.cpp",
+      "LLM inference",
+      "open source",
+      "release notes",
+      "API changes"
+     ],
+     "refs": []
+    },
+    {
+     "id": "item-tech-news-6",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "llama.cpp b13372 adds persistent disk prompt cache to server",
+     "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13372",
+     "summary": "llama.cpp release b13372 implements a persistent disk cache in its server for prompt and state reuse. The cache validates stored files, skips short prompts, limits checkpoints, separates entries by draft context, and evicts entries only after a successful save; disk-cache operations are skipped when locking fails. The slot scheduler now checks known disk entries alongside RAM states and reads a cache file only when it gains more than --cache-disk-min-tokens tokens over the slot or RAM cache. The patch also adds llama_state_seq_compat_id and keeps the last user checkpoint across tool calls.",
+     "source": "github",
+     "author": "github-actions[bot]",
+     "published": "Dec 16, 12:39",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Existing server cache",
+       "content": "llama.cpp's server already reused prompt state through in-memory slot caches, with the scheduler comparing candidate slots by similarity before deciding whether to recompute. This release adds a disk-backed layer for prompt and state checkpoints and extends the scheduler's lookup beyond RAM; a disk entry is read only when it saves more than --cache-disk-min-tokens tokens over the slot or RAM cache."
+      },
+      {
+       "title": "Impact",
+       "content": "For repeated requests with shared prompt prefixes, the server can reuse saved state from disk across server runs instead of reprocessing those tokens. The --cache-disk-min-tokens threshold prevents a new chat from reading a large cached state for only a few additional matching tokens, and cache operations may be skipped when locking fails."
+      }
+     ],
+     "tags": [
+      "llama.cpp",
+      "LLM inference",
+      "caching",
+      "open source",
+      "server"
+     ],
+     "refs": []
+    },
+    {
+     "id": "item-tech-news-7",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "iOS camera permission bypass CVE-2026-86990 patched in iOS 27.2, 26.7.2, 18.7.11",
+     "url": "https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/",
+     "summary": "A technical report describes CVE-2026-86990, an iOS camera-permission bypass in which tapping \"Don't Allow\" did not reliably stop an app from accessing the camera. According to a commenter quoting the article, Apple fixed the issue on 26 October 2026 in iOS and iPadOS 27.2, 26.7.2 and 18.7.11, macOS 27.2 and 26.7.2, and visionOS 27.2. The report itself was not supplied here, so the affected app, the exploit mechanism, and the conditions required to trigger the bypass remain unverified.",
+     "source": "hackernews",
+     "author": "MrFinch",
+     "published": "Dec 16, 19:19",
+     "discussion": "https://news.ycombinator.com/item?id=50924548",
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Apple's camera permission prompt is intended to stop apps without authorization from invoking camera capture APIs. The CVE record for CVE-2026-86990, reported by Apple on 26 October 2026, describes the impact as a malicious app being able to access the camera without user permission on iOS, iPadOS, macOS, and visionOS."
+      },
+      {
+       "title": "Update to patched versions",
+       "content": "Anyone running iOS, iPadOS, macOS, or visionOS builds earlier than the fixed releases carries a camera component that third-party apps can reach while bypassing the normal permission prompt, so installing the 26 October 2026 updates (iOS/iPadOS 27.2, 26.7.2, 18.7.11; macOS 27.2 and 26.7.2; visionOS 27.2) is the concrete mitigation. The flaw carries a CVSS score of 5.1, an EPSS score below 1%, and is not listed in CISA's KEV catalog, so it has not been treated as an actively exploited, emergency-patch issue."
+      },
+      {
+       "title": "Community discussion",
+       "content": "A commenter who says they worked on Apple's FaceTime team claims the green camera indicator was controlled by the privileged process using the camera rather than enforced in hardware, which they suggest could explain how camera access escaped a visible warning; another commenter says the indicator only became hardware-enforced on iPhone 18 and Duo. Other commenters report unrelated-looking permission surprises, including apps appearing to know their location despite no location access and the Amazon app opening after they tapped \"Don't Allow.\""
+      }
+     ],
+     "tags": [
+      "iOS security",
+      "camera permissions",
+      "CVE-2026-86990",
+      "privacy",
+      "Apple"
+     ],
+     "refs": [
+      {
+       "title": "CVE - 2026 - 86990 - vulnerability database | Vulners.com",
+       "url": "https://vulners.com/cve/CVE-2026-86990"
+      },
+      {
+       "title": "CVE-2026-86990 - Vulnerability Details - OpenCVE",
+       "url": "https://app.opencve.io/cve/CVE-2026-86990"
+      },
+      {
+       "title": "CVE-2026-86990 in iOS - vuldb.com",
+       "url": "https://vuldb.com/cve/CVE-2026-86990"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-8",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Anna's Archive Appears to End, Prompting Preservation Debate",
+     "url": "https://annas-archive.gl/",
+     "summary": "Anna's Archive, the shadow-library service used for access to large book and research collections, appeared to be at its end in a Hacker News post that drew 2,442 points and 588 comments. The item supplied no official statement or primary source content, so the scope and permanence of the closure remain unconfirmed. Discussion focused on whether the collections survive through torrents and mirrors, with one commenter reporting an approximately €11,000 server setup with 18 22TB drives used to download and seed archives.",
+     "source": "hackernews",
+     "author": "Lobsters",
+     "published": "Dec 16, 18:58",
+     "discussion": "https://news.ycombinator.com/item?id=50924202",
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Anna's Archive did not start as an original book collection: it launched as a search engine that surfaced results from established shadow libraries, initially Z-Library and Library Genesis, and positioned itself as a unified index over their holdings. That aggregator role explains why its disappearance affects access to material that individual libraries had assembled separately."
+      },
+      {
+       "title": "Access and preservation",
+       "content": "Users and researchers who depended on Anna's Archive's centralized search and download service must now rely on volunteer-held torrent backups, which the team says contain most of the collection, and on alternative shadow libraries. The reported loss of server and data access leaves the team focused on long-term preservation rather than operating the service."
+      },
+      {
+       "title": "Community discussion",
+       "content": "Commenters debated whether informal access systems are an inevitable response to exclusion, with one invoking David Graeber, while others concentrated on preservation: one said too few people seed the torrents and that poor categorization discouraged participation, and another reported spending about €11,000 on server hardware to host copies. A separate commenter questioned why backups and mirrors were not available and recommended Open Slum as an alternative for Z-Library and LibGen material."
+      }
+     ],
+     "tags": [
+      "digital preservation",
+      "shadow libraries",
+      "copyright",
+      "open access",
+      "community discussion"
+     ],
+     "refs": [
+      {
+       "title": "Anna ' s Archive - Wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Anna&#x27;s_Archive"
+      },
+      {
+       "title": "Anna’s Archive shuts down following suspected enforcement ...",
+       "url": "https://cyberinsider.com/annas-archive-shuts-down-following-suspected-enforcement-action/"
+      },
+      {
+       "title": "Anna's Archive announces shutdown after enforcement action ...",
+       "url": "https://news.lavx.hu/article/anna-s-archive-announces-shutdown-after-enforcement-action-locks-out-servers"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-9",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Fast.ai essay on AI and problem finding draws debate",
+     "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
+     "summary": "A fast.ai essay on problem finding—how people identify which problems to solve—has sparked Hacker News debate about whether AI complements or undermines decades of research on effective problem solving. No new product, policy, or measured capability was announced; the piece is an argument about human guidance and AI's role. Commenters dispute the framing, with one arguing the essay's title reverses its actual claim that AI neglects this research rather than eroding it.",
+     "source": "hackernews",
+     "author": "eigenBasis",
+     "published": "Dec 16, 16:23",
+     "discussion": "https://news.ycombinator.com/item?id=50921804",
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "The essay draws on more than 50 years of research into problem solving in biology, art and industrial design, including a design study in which students had one hour and 27 objects to produce a sketch. Its framing turns on problem finding—identifying which problem is worth solving—rather than only executing a task already defined, which the essay argues is at odds with how current AI models are trained and used."
+      },
+      {
+       "title": "Community Discussion",
+       "content": "gavmor argues the essay actually claims AI neglects, rather than erodes, decades of problem-solving research, while iainmerrick contends AI still needs human guidance to identify the right problem but is a strong tool once that work is done. raincole highlights the essay's design study, in which students given an hour and 27 objects split between quick arrangement and much longer exploration, including up to 50 minutes of switching and restarting."
+      }
+     ],
+     "tags": [
+      "AI problem solving",
+      "problem finding",
+      "human-AI collaboration",
+      "design research",
+      "AI limitations"
+     ],
+     "refs": [
+      {
+       "title": "AI Undermines Decades of Research on Effective Problem Solving ...",
+       "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-10",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Canada's Bill C-22 prompts Windscribe exit over surveillance powers",
+     "url": "https://news.ycombinator.com/item?id=50927980",
+     "summary": "According to a Hacker News post citing the Canadian Civil Liberties Association, Canada has passed Bill C-22, which would let the government order any digital service—messaging apps, smart-home devices, laptops, or phones—to build surveillance capabilities into its products without judicial authorization. The alleged obligations could require companies to track every person’s location, contacts, and app usage and retain the data for up to six months, and they could be imposed in secret. The post says all opposition parties opposed the bill, while Canadian VPN provider Windscribe announced it will not comply and is pulling out of Canada. The item is an advocacy post that relies on CCLA and Windscribe claims and does not independently verify the bill’s text, scope, or enactment status.",
+     "source": "hackernews",
+     "author": "slopinthebag",
+     "published": "Dec 16, 23:44",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Legislative context",
+       "content": "Bill C-22 was tabled in March 2026 and, according to ID Times, had passed the House of Commons and was awaiting Senate action — a stage the Hacker News post describes as already \"passed,\" so the exact status at the time of writing is not fully settled in the supplied material. HyperSinc reports that Signal, Windscribe and NordVPN all warned within 48 hours that they would leave Canada over the bill's backdoor requirements, and notes that Windscribe's move is more than a server relocation because a Canadian-domiciled firm must change its legal domicile. The surveillance obligations themselves are set out in the Canadian Civil Liberties Association alert linked from the post, which alleges that orders could be imposed in secret and without judicial authorization."
+      },
+      {
+       "title": "Impact",
+       "content": "Windscribe's departure is more than a gesture: because a Canada-domiciled VPN cannot simply relocate a server, it must move its legal domicile, so its Canadian users should expect changes to service terms and to which jurisdiction their data falls under. The same obligations have already drawn Senate testimony from Meta that Bill C-22 would make end-to-end encryption technically impossible, alongside warnings from Signal and Tailscale, so users of encrypted messaging and VPN products in Canada face losing access to those services rather than seeing them shipped with weakened encryption. Windscribe has also warned that the bill could force providers to collect identifying user logs."
+      },
+      {
+       "title": "Community discussion",
+       "content": "In comments, Windscribe’s Yegor said C-22 was tabled in March and moved through the House and Senate with little media or public attention, urging readers to follow legislation early. Other commenters argued that mandated access systems create an attack surface, citing a claim that Salt Typhoon entered AT&T and Verizon through CALEA wiretap systems, and predicted that the worst parts of the bill will face Charter challenges under Section 8; one said they contacted their MP and received no response."
+      }
+     ],
+     "tags": [
+      "privacy",
+      "surveillance",
+      "canada",
+      "tech-policy",
+      "vpn"
+     ],
+     "refs": [
+      {
+       "title": "Canadians Are Running Out Of Time To Oppose Bill C - 22 - ID Times",
+       "url": "https://id-times.com/news/canadians-are-running-out-of-time-to-oppose-bill-c-22/"
+      },
+      {
+       "title": "Canada 's Tech Exodus: VPN Giants Join Signal in... — HyperSinc",
+       "url": "https://hypersinc.com/article/canadas-tech-exodus-vpn-giants-join-signal-in-threatening-to-leave-1779447689375"
+      },
+      {
+       "title": "Canada 's Tech Exodus: VPN Giants Join Signal in... — HyperSinc",
+       "url": "https://hypersinc.com/article/canadas-tech-exodus-vpn-giants-join-signal-in-threatening-to-leave-1779447689375"
+      },
+      {
+       "title": "Meta warns it may pull encrypted services from Canada ... | TechRadar",
+       "url": "https://www.techradar.com/vpn/vpn-privacy-security/meta-warns-it-may-pull-encrypted-services-from-canada-over-controversial-bill-c-22"
+      },
+      {
+       "title": "Yanik Guillemette: Bill C - 22 Could Trigger A Canadian Tech Exodus...",
+       "url": "https://menafn.com/1111131735/Yanik-Guillemette-Bill-C-22-Could-Trigger-A-Canadian-Tech-Exodus-As-AI-Cloud-And-Cybersecurity-Companies-Reevaluate-Canada"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-11",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "PHP prepares critical security release with few details",
+     "url": "https://www.php.net/archive/2026.php",
+     "summary": "A critical PHP security release is upcoming, according to the PHP.net archive listing. The supplied item does not name affected PHP versions, describe the vulnerabilities, or specify the release version. The warning is aimed at teams running PHP-based services, who may need to schedule patching around the release.",
+     "source": "hackernews",
+     "author": "xd",
+     "published": "Dec 16, 19:56",
+     "discussion": "https://news.ycombinator.com/item?id=50925121",
+     "blocks": [
+      {
+       "title": "Why a PHP security release cascades",
+       "content": "PHP ships security fixes as point releases of the runtime itself, so a critical advisory means replacing PHP on each affected host rather than patching a single application dependency; the advisory for this cycle names CVE-2026-109618 and CVE-2026-109619, unauthenticated remote code execution flaws affecting PHP 8.5, and states that no complete mitigations exist, making an update the only safe option. A cPanel advisory records an earlier critical PHP security release on 18 November 2026, roughly a month before this one, which is the cadence behind complaints about repeated emergency upgrades and slow downstream packaging."
+      },
+      {
+       "title": "Impact",
+       "content": "Operators may need to reconcile the upstream PHP fix with distribution packages and container images, since those channels can publish at different times. A commenter reports slow Ubuntu security updates and unclear communication from Nextcloud's official Docker image about when PHP fixes arrive."
+      },
+      {
+       "title": "Community discussion",
+       "content": "mort96 describes self-hosting fatigue from repeated critical PHP releases, citing slow Ubuntu security updates and unclear timing for Nextcloud's Docker image. wnevets notes that issues rated critical require non-default configuration or uncommon setups, while GrayHerring asks how many organizations failed to mitigate the previous critical release."
+      }
+     ],
+     "tags": [
+      "PHP",
+      "security",
+      "vulnerability",
+      "open source",
+      "runtime"
+     ],
+     "refs": [
+      {
+       "title": "PHP",
+       "url": "https://www.php.net/"
+      },
+      {
+       "title": "CVE- 2026 -137702 - Vulnerability GCVE-25- 2026 -11-82...",
+       "url": "https://support.cpanel.net/hc/en-us/articles/45318707938455-CVE-2026-137702-Vulnerability-GCVE-25-2026-11-82-1-Out-of-bounds-write-in-Exim-message-header-decoding"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-12",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Google announces Gemini Live 1 and Gemini Live Duplex 1 voice models",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+     "summary": "Google announced Gemini Live 1 for production voice agents and Gemini Live Duplex 1 for experimental real-time duplex agents, with access through Google AI Studio and the Gemini API. Gemini Live 1 (gemini-live-1) is positioned for upgrading production voice agents, while Gemini Live Duplex 1 (gemini-live-duplex-1) can be built over WebRTC and WebSocket via the Live Interactions API and includes async tool calling and Google Search grounding. Google also pointed developers to comparison documentation and pricing; the supplied material does not include independent performance results.",
+     "source": "hackernews",
+     "author": "acossta",
+     "published": "Dec 16, 20:07",
+     "discussion": "https://news.ycombinator.com/item?id=50925298",
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Gemini Live Duplex 1 is Google's full-duplex audio-visual model: it is built to listen, see, and speak at the same time rather than wait for a turn, is primarily optimized for English, and supports 2,000+ voices; a Google DeepMind model card lists Gemini 3 Pro as its primary base with extended capabilities from Gemini 4 Hydrogen. Horizon's December 15 digest had reported that Gemini Live was part of a consumer Gemini agent rollout with persistent, proactive chats in Australia, Canada, South Korea, and the United States. The new release moves that live-voice capability into developer-facing APIs, with gemini-live-1 positioned for production voice agents and gemini-live-duplex-1 for experimental real-time duplex agents."
+      },
+      {
+       "title": "Upgrade and language caveats",
+       "content": "Teams moving production voice agents from Gemini 4 Live or Gemini 3.8 Live to Gemini Live 1 are following a recommended upgrade path, but should test non-English flows before switching: Duplex 1 is primarily optimized for English, and its model card warns that performance, consistency, and voice quality may vary in other languages. Extended-capability use may also consume more tokens, so cost testing is needed."
+      },
+      {
+       "title": "Community discussion",
+       "content": "Commenters reported mixed early experiences: one said audio in the Duplex model lagged behind the on-screen transcript after a couple of minutes and speculated it was an AI Studio UI problem, while another demonstrated Gemini Live 1 talking to itself when used with speakers and a microphone. A separate commenter said a short trial of Gemini Live 1 seemed good."
+      }
+     ],
+     "tags": [
+      "Gemini",
+      "voice agents",
+      "real-time AI",
+      "developer APIs",
+      "Google"
+     ],
+     "refs": [
+      {
+       "title": "2026-12-15 — Google rolls out Gemini agent with persistent, proactive chats in four countries",
+       "url": "https://9to5google.com/2026/12/14/gemini-app-agent/"
+      },
+      {
+       "title": "Gemini Live Duplex 1 - Model Card — Google DeepMind",
+       "url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/"
+      },
+      {
+       "title": "Gemini Live 1 and Gemini Live Duplex 1",
+       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+      },
+      {
+       "title": "Gemini Live Duplex 1 - Model Card — Google DeepMind",
+       "url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/"
+      },
+      {
+       "title": "Gemini Live 1 | AI Model | There's An AI For That",
+       "url": "https://theresanaiforthat.com/model/gemini-live-1/"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-13",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Further theorems beyond Alpöge–Anon–Claude's 41 draw LLM debate",
+     "url": "https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html",
+     "summary": "A follow-up page hosted at MIT lists further theorems beyond the 41 associated with Alpöge–Anon–Claude. The supplied item contains no theorem text, proof details, authorship information, or verification status, so it does not establish whether the additions are new results or how they were produced. Readers tracking AI-assisted mathematics therefore have a pointer to additional claims, not a self-contained technical report.",
+     "source": "hackernews",
+     "author": "throwway262515",
+     "published": "Dec 16, 19:15",
+     "discussion": "https://news.ycombinator.com/item?id=50924467",
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Horizon's earlier digest reported that the Alpöge–Anon–Claude project was released as 41 Lean files, and that a verification page said Sutherland's checks passed for all 41 statements. That verified set is the baseline against which the follow-up page presents additional theorems outside the original 41."
+      },
+      {
+       "title": "Impact",
+       "content": "For readers comparing this follow-up with the original 41, the count of additional theorems is not usable evidence on its own; proof text and verification details would be needed before the results can be assessed."
+      },
+      {
+       "title": "Community discussion",
+       "content": "Commenters debated whether LLMs are predicting results or only solving existing problems: one claimed a model had anticipated several of the follow-up theorems, while another relayed Terence Tao's analogy that a machine-produced punchline still requires understanding the setup. Others noted that enormous constants are common in pure-mathematics proofs and that computational verification is central to such workflows."
+      }
+     ],
+     "tags": [
+      "AI for mathematics",
+      "theorem proving",
+      "LLMs",
+      "research",
+      "mathematical discovery"
+     ],
+     "refs": [
+      {
+       "title": "Verification of the Alpöge – Anonymous – Claude Lean proofs",
+       "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html"
+      },
+      {
+       "title": "Alpöge 's abc and Vojta Lean proofs pass... — sysnote",
+       "url": "https://sysnote.net/news/alpoge-s-abc-and-vojta-lean-proofs-pass-sutherland-s-checks-for-all-41-statement"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-14",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Opensky, an open-source OpenAI Skydive alternative, debated",
+     "url": "https://github.com/saadkamal/opensky",
+     "summary": "Opensky is a GitHub project presented as an open-source alternative to OpenAI Skydive, with commenters pointing to local speech-recognition and accessibility workflows as its main appeal. One commenter said the repository had 356 commits in about two days from multiple contributors, while also questioning whether the code quality would hold up. Another commenter said the demo was sped up: the documentation described a 73-second run, but the video was 33 seconds and the voice was dubbed in later. Commenters also noted that millisecond latency figures apply to transcription, while the workflow steps remain sequential, so real performance is not established by the supplied evidence.",
+     "source": "hackernews",
+     "author": "alfanick",
+     "published": "Dec 16, 15:19",
+     "discussion": "https://news.ycombinator.com/item?id=50920909",
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "OpenAI's Skydive lets ChatGPT see and operate a Mac in real time, accepting typed or voice instructions while the user guides it. Horizon's Dec. 15 digest reported that OpenAI was rolling out Skydive with claims of a 17x speedup on GPT-6.1 Terra and OSWorld 2.1 tasks taking about 2 minutes versus 11 minutes previously; those are vendor claims, not independently measured results."
+      },
+      {
+       "title": "Local inference trade-off",
+       "content": "Users who object to handing device data to a cloud provider can use the offline path the repository describes — running with Ollama and Whisper instead of ChatGPT or Gemini Live — with builds listed for macOS, Windows, and Linux. That option shifts the setup burden onto the user, who must configure local models rather than relying on a hosted provider. Commenters also caution that millisecond transcription figures do not make the pipeline parallel, so end-to-end responsiveness in real use may lag what the sped-up demos suggest."
+      },
+      {
+       "title": "Community Discussion",
+       "content": "Commenters saw value in a local-inference option because Skydive-style tools can require giving an LLM provider access to device data, but they did not agree on how much the rapid commit pace proves. The most concrete criticism was that the demo was sped up and that latency claims cover transcription rather than the sequential steps."
+      }
+     ],
+     "tags": [
+      "open-source",
+      "speech-recognition",
+      "local-inference",
+      "AI-tools",
+      "accessibility"
+     ],
+     "refs": [
+      {
+       "title": "Meet Skydive | OpenAI",
+       "url": "https://openai.com/index/meet-skydive/"
+      },
+      {
+       "title": "Releases · saadkamal/opensky · GitHub",
+       "url": "https://github.com/saadkamal/opensky/releases"
+      },
+      {
+       "title": "opensky by saadkamal - GitHub Repository Analysis",
+       "url": "https://gitdiscover.org/repositories/saadkamal/opensky"
+      },
+      {
+       "title": "2026-12-15 — OpenAI claims Skydive makes ChatGPT macOS computer control 17x faster",
+       "url": "https://openai.com/index/meet-skydive/"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-15",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Redis confirms 8.4 MB backup breach across 26 customer databases",
+     "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+     "summary": "Redis has confirmed that 8.4 MB of backups from 26 customer databases were taken in a breach of its development systems, establishing a concrete scope for the incident. The disclosure appears in an official Redis blog post, but the supplied material does not identify the customers involved, say whether the backups have been recovered, or describe how the systems were accessed.",
+     "source": "hackernews",
+     "author": "wondersky",
+     "published": "Dec 16, 18:45",
+     "discussion": "https://news.ycombinator.com/item?id=50923985",
+     "blocks": [
+      {
+       "title": "What the disclosure covers",
+       "content": "Redis's own write-up frames the event as a December 14 incident affecting its development systems, and sets out what the company says it verified about software releases along with guidance for customers. A third-party summary of the same disclosure reports that attackers used stolen GitHub tokens and that Redis is rotating its APT signing key, which places the exposed material in the repository and release-signing path rather than in customer production deployments."
+      },
+      {
+       "title": "Impact",
+       "content": "Because the intrusion involved stolen GitHub tokens and 8.4 MB of backups from 26 customer databases, affected customers should treat any data and credentials in those backups as exposed, and operators using Redis's APT repository should verify the rotated signing key before their next package update."
+      },
+      {
+       "title": "Community Discussion",
+       "content": "Commenters focused on limiting blast radius, with one proposing data-volume scoping for access tokens so a short-lived token intended for a small read cannot download an entire history. Another praised the clarity of Redis's disclosure and contrasted it with HashiCorp/IBM, while one commenter thought the MB figure was a typo and another asked why users do not simply self-host Redis."
+      }
+     ],
+     "tags": [
+      "redis",
+      "security-incident",
+      "data-breach",
+      "cloud-security",
+      "open-source"
+     ],
+     "refs": [
+      {
+       "title": "Security Incident: Redis development systems | Redis",
+       "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/"
+      },
+      {
+       "title": "Redis Security Incident: Stolen GitHub Tokens, 26 Exposed ...",
+       "url": "https://vinish.dev/redis-security-incident-github-tokens-26-backups-apt-key"
+      },
+      {
+       "title": "Redis Security Incident: Stolen GitHub Tokens, 26 Exposed ...",
+       "url": "https://vinish.dev/redis-security-incident-github-tokens-26-backups-apt-key"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-16",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Cloudflare releases OIDC bindings that keep tokens out of Workers",
+     "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
+     "summary": "Cloudflare has released two new bindings in open beta for the Workers runtime: `federated_credentials`, which exposes a scoped `fetch()` API with built-in support for AWS, Google Cloud, Anthropic, and OpenAI, and `oidc_tokens`, which returns a signed OIDC JWT through `getToken()` for custom providers and internal APIs. Cloudflare says the runtime handles the token exchange and request signing, so Worker code never receives either the OIDC token or the short-lived provider credential. For AWS, the federated binding signs requests with SigV4, and the IAM role trust policy is pinned to a Worker ID that stays stable across renames but changes if the Worker is deleted and recreated.",
+     "source": "rss",
+     "author": "Cloudflare Blog",
+     "published": "Dec 16, 14:00",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Prior context: capability bindings and the egress-proxy workaround",
+       "content": "Cloudflare Workers already used \"capability bindings\" for its own services: binding a Worker to a KV namespace or D1 database gives the Worker a runtime-mediated object to call, so no API key ever exists in code and therefore none can leak. Per the post, that guarantee stopped at Cloudflare's boundary — teams reaching external clouds or inference providers, including those sandboxing AI agents, instead relied on credential-injecting egress proxies or standard OIDC workload-identity exchanges. Both approaches leave the signed OIDC JWT and the short-lived provider credential in userland memory, which the post says exposes them to accidental logging, SSRF and redirect replay, and supply-chain or prompt-injection exfiltration."
+      },
+      {
+       "title": "Impact",
+       "content": "Developers using `federated_credentials` must configure the external provider's OIDC trust before calls succeed; for AWS, that means registering Cloudflare's `/federated` issuer as an IAM OIDC identity provider and pinning the role to the Worker's subject. Once configured, the Worker can call supported services through the binding without storing long-lived provider API keys as secrets."
+      }
+     ],
+     "tags": [
+      "Cloudflare Workers",
+      "OIDC",
+      "security",
+      "secrets management",
+      "serverless"
+     ],
+     "refs": []
+    },
+    {
+     "id": "item-tech-news-17",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Apple and Micron agree $8.5B U.S. LPDDR5X modem memory deal",
+     "url": "https://www.macrumors.com/2026/12/16/apple-strikes-us-memory-deal/",
+     "summary": "Apple and Micron announced an $8.5 billion agreement for Micron to produce LPDDR5X memory for future Apple 5G modems at its Manassas, Virginia, facility starting in 2028, with production expected to continue into the next decade. The memory will be designed for Apple's in-house cellular modems, and the companies said the plant would be the first U.S. facility to make LPDDR5X using the 1-alpha process. Micron will invest at least $1 billion more to expand the site, bringing total Virginia investment above $3.5 billion, and the project is expected to support more than 3,100 jobs.",
+     "source": "telegram",
+     "author": "zaihuapd",
+     "published": "Dec 16, 15:15",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Context: Apple's modem silicon and U.S. DRAM",
+       "content": "Apple has been developing its own cellular modem silicon rather than relying entirely on outside suppliers, and the Micron deal ties memory production specifically to those in-house 5G modems. LPDDR5X is the low-power DRAM used in mobile devices; Micron's 1-alpha node is an advanced DRAM process generation, and the Manassas, Virginia site would be the first U.S. facility to produce LPDDR5X on it, with output running from 2028 into the next decade."
+      },
+      {
+       "title": "Impact",
+       "content": "The timeline means the U.S.-made modem memory is not scheduled to enter production until 2028, so any benefit to Apple's modem supply chain is prospective rather than immediate."
+      }
+     ],
+     "tags": [
+      "Apple",
+      "Micron",
+      "semiconductor manufacturing",
+      "LPDDR5X",
+      "supply chain"
+     ],
+     "refs": []
+    },
+    {
+     "id": "item-tech-news-18",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Four US states sue AI firms, seeking mandatory safety oversight",
+     "url": "https://www.cnbc.com/2026/12/16/four-states-sue-anthropic-openai-meta-spacex-over-safety-concerns.html",
+     "summary": "Attorneys general from Rhode Island, Kentucky, New Mexico and New Hampshire filed suit Wednesday in Rhode Island federal court against Anthropic, OpenAI, Meta, SpaceX, Alphabet, Alibaba, DeepSeek, Moonshot AI and Zhipu. The complaint asks the court to impose independent safety oversight, hold the companies liable for harms caused by their models, and protect whistleblowers. The states also requested a preliminary injunction barring the US defendants from training or releasing frontier models until they prove their systems are safe enough. No ruling granting that request was reported.",
+     "source": "telegram",
+     "author": "zaihuapd",
+     "published": "Dec 16, 15:33",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Procedural context",
+       "content": "The four attorneys general filed jointly in Rhode Island District Court, and according to The Guardian they are not seeking monetary damages. Axios reports that the filing draws on allegations from 16 whistleblowers and experts about unreleased models, which helps explain why the states are pursuing prospective court-ordered safety oversight rather than compensation."
+      },
+      {
+       "title": "Impact",
+       "content": "If granted, the requested injunction would pause frontier-model training and releases at the named US companies, including Anthropic, OpenAI, Meta, SpaceX and Alphabet, until they meet a court-ordered safety showing. The complaint itself does not yet impose that requirement."
+      }
+     ],
+     "tags": [
+      "AI 监管",
+      "AI 安全",
+      "诉讼",
+      "AI 政策",
+      "前沿模型"
+     ],
+     "refs": [
+      {
+       "title": "Four states sue US and Chinese AI giants in demand for safety ...",
+       "url": "https://www.theguardian.com/us-news/2026/dec/16/states-lawsuit-ai-child-safety"
+      },
+      {
+       "title": "States sue OpenAI , Anthropic , other top companies to halt frontier AI",
+       "url": "https://www.axios.com/2026/12/16/state-lawsuit-openai-anthropic-ai"
+      }
+     ]
+    }
+   ],
+   "source_counts": [
+    {
+     "name": "hackernews",
+     "count": 10
+    },
+    {
+     "name": "telegram",
+     "count": 5
+    },
+    {
+     "name": "github",
+     "count": 2
+    },
+    {
+     "name": "rss",
+     "count": 1
+    }
+   ]
+  },
   {
    "date": "2026-12-16",
    "lang": "zh",
