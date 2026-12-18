@@ -1,6 +1,1574 @@
 {
- "generated_at": "2026-12-17T03:33:07+00:00",
+ "generated_at": "2026-12-18T03:27:58+00:00",
  "days": [
+  {
+   "date": "2026-12-18",
+   "lang": "zh",
+   "url": "/2026/12/18/summary-zh.html",
+   "total": 113,
+   "selected": 18,
+   "items": [
+    {
+     "id": "item-tech-news-1",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 8.0,
+     "title": "Mistral 发布 Mistral 5 Nano 与 Flash",
+     "url": "https://mistral.ai/news/mistral-5/",
+     "summary": "Mistral 推出 Mistral 5 系列中的 Nano 与 Flash 两款模型，但本次条目未附官方公告正文，具体参数规模、定价与可用性只能依据社区讨论中的描述，尚无法核实。Hacker News 评论称 Nano 在 AA 网络安全指数上得分 64，与 Kimi K3.1 持平，并可在 DGX Spark 或 Strix Halo 这类相对普通的硬件上以 5 至 6 bit 量化加长上下文本地运行；Flash 则被一位评论者称在其数据分析测试中 43 题答对 41 题。多位评论者把这一代与 Mistral Large 4 对比，认为进步幅度明显，其中参数效率被视为主要亮点。上述性能数字均为社区自测或引用第三方评测，并非来自厂商公布的完整规格。",
+     "source": "hackernews",
+     "author": "terramex",
+     "published": "12月17日 18:33",
+     "discussion": "https://news.ycombinator.com/item?id=50940325",
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "在本次发布前，Mistral 的上一代模型在第三方评测中的位置被视为落后：一位 Hacker News 评论者说，在其团队的数据分析测验中，Mistral Large 4 只得到相当于“C”的成绩，而本次 Mistral 5 Flash 拿到 43 题中的 41 题。同一位评论者把 Haiku 5.5、DeepSeek V4.1 Flash 等列为 Flash 同价位的对照对象，这正是本次发布被衡量时所处的基线。需要说明，这些分数来自社区自建测验，既非 Mistral 官方数据，也非独立基准机构的结论。"
+      },
+      {
+       "title": "影响",
+       "content": "对于希望自托管，或在每次提交时运行检查的团队，Mistral 5 Nano 与 Flash 以开放权重预览形式发布，因此这类部署现在可以进入评估阶段：Artificial Analysis 测得 Flash（max）的智能指数为 40、Nano 为 36，其中 Flash 比 Mistral Large 4 高 14 分；社区用户表示，Nano 可在 DGX Spark 或 Strix Halo 上以 5–6 bit 量化运行，适合持续安全扫描。实际采用前应自行复现基准，尤其是网络安全等任务上的表现，因为相关优势目前主要来自厂商与社区说法。"
+      },
+      {
+       "title": "社区争论",
+       "content": "讨论的焦点是 Mistral 距离竞争前沿还有多远：有评论者认为其参数效率取得实质性突破，但引用 Artificial Analysis 数据指出，gpt-6.2-sol 完成同一套基准所需输出 token 少约 65%，虽然单输出 token 价格是 Flash 的 16.7 倍，最高推理强度下每个基准的总成本却只高约 22%。也有评论者对厂商基准能否反映真实使用表示怀疑，希望实际表现与宣传一致。"
+      }
+     ],
+     "tags": [
+      "Mistral",
+      "LLM releases",
+      "model efficiency",
+      "benchmarks",
+      "AI industry"
+     ],
+     "refs": [
+      {
+       "title": "Mistral 5 Flash scores 40 on the Intelligence Index, the ...",
+       "url": "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano"
+      },
+      {
+       "title": "Mistral 5. Nano and Flash",
+       "url": "https://mistral.ai/news/mistral-5/"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-2",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 8.0,
+     "title": "Claude Conjectures：AI 生成生物学猜想与研究资助争议",
+     "url": "https://www.anthropic.com/conjectures",
+     "summary": "Anthropic 的 Claude Conjectures 将 Claude 生成的生物学猜想呈现为科学家可进一步实验的研究想法，而不只是文本生成演示。评论中引用的项目条款称，每个猜想配套 12 万美元现金和 10 万美元 Claude 额度，面向能够开展实验验证的学术研究者。现有材料没有提供这些猜想已被独立实验证实的结果，也未交代具体数量与成功率，因此应把它看作待验证的合作提案和资助计划，而不是已经兑现的科学突破。",
+     "source": "hackernews",
+     "author": "acossta",
+     "published": "12月17日 17:05",
+     "discussion": "https://news.ycombinator.com/item?id=50938868",
+     "blocks": [
+      {
+       "title": "项目背景",
+       "content": "Claude Conjectures 是 Anthropic 将自家模型生成的生物学猜想整理成公开目录的一项计划，它同时向愿意在湿实验室里验证这些猜想的研究者提供资助：每个被采纳的猜想对应 12 万美元现金（其中最多 2 万美元可用于间接成本）与 10 万美元 Claude 使用额度，整体资助规模约 1 亿美元，评审从 1 月第一周开始。换言之，这套机制把“大模型能否提出值得做的科学假设”这一问题，从模型能力评测变成了需要实验数据来回答的开放问题。"
+      },
+      {
+       "title": "验证端的经费约束",
+       "content": "对打算跟进这些猜想的研究者而言，真正的瓶颈在实验验证：Anthropic 为整个计划承诺最高 1 亿美元资助，而有评论者引用资助条款指出，单条猜想对应 12 万美元现金加 10 万美元 Claude 额度，其中额度无法支付湿实验耗材，因此团队需要另行筹措实验预算，才有条件把猜想推进到可复现的结果。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "评论者一方面认为这些猜想值得实验，另一方面指出数据中心无法替代湿实验，真正的瓶颈在外部实验室；有湿实验经验的评论者还质疑每个猜想 12 万美元现金加 10 万美元额度的资助是否够覆盖耗材。另有评论担心，Anthropic 对能“验证”其模型生成能力的学术项目投入 1 亿美元，可能让资助变成由学术界背书的展示，而不是中立的科学验证。"
+      }
+     ],
+     "tags": [
+      "AI for science",
+      "LLM research",
+      "scientific discovery",
+      "Anthropic",
+      "AI-generated hypotheses"
+     ],
+     "refs": [
+      {
+       "title": "Introducing Claude Conjectures \\ Anthropic",
+       "url": "https://www.anthropic.com/conjectures"
+      },
+      {
+       "title": "Anthropic Releases a Trove of Hypotheses in Biology ...",
+       "url": "https://www.nytimes.com/2026/12/17/science/anthropic-conjectures-biology-ai.html"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-3",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 8.0,
+     "title": "Keycloak 曝认证绕过与账号接管漏洞",
+     "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227",
+     "summary": "使用 Keycloak 作为身份提供方的组织正关注一个认证绕过/账号接管漏洞（CVE-2026-127227），但当前条目所附公告内容不完整，尚无法据此确认受影响版本、利用条件或修复版本。社区讨论把根因指向会话对象中可变的 authNotes 状态，并称问题可能同时涉及通行密钥（passkeys）与联合登录。",
+     "source": "hackernews",
+     "author": "mahmoudimus",
+     "published": "12月17日 20:44",
+     "discussion": "https://news.ycombinator.com/item?id=50942394",
+     "blocks": [
+      {
+       "title": "背景：身份代理与可复用的登录完成状态",
+       "content": "Keycloak 的 identity brokering（身份代理）让它把用户登录委托给外部身份提供方；外部 IdP 返回成功后，Keycloak 会在认证会话的可变 authNotes 映射中写入一个带 PBL_AUTH_STATE_PREFIX 前缀的标记，表示“代理后登录”流程已完成（这是评论者对实现机制的描述）。Red Hat 对该编号 CVE-2026-127227 的说明是“identity brokering 中可复用的 post-broker 登录完成状态导致账户接管”，归类为 CWE-841（行为流程执行不当），Keycloak 的 GitHub 议题则显示它在 2026 年 12 月 15 日被标为 critical。第三方分析称，攻击者可借此在没有目标本地用户密码或多重认证的情况下以其身份登录，并给出了受影响的社区版本与修复版本。"
+      },
+      {
+       "title": "影响",
+       "content": "在受影响版本尚未由完整公告确认前，管理员应先核对自身 Keycloak 版本并准备升级；社区报告还提示，从较旧版本升级时若 EVENT_ENTITY 表过大，新增索引可能耗时很久并锁住数据库，需提前清理事件表或设置过期策略。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "评论者从两方面补充了技术背景：有评论者批评可变会话对象和自由格式 authNotes 造成类型安全不足，另有评论者报告旧版本升级时 EVENT_ENTITY 表过大可能拖垮数据库。也有用户称该漏洞可用于切换用户并影响通行密钥和联合登录，但这些说法尚未在现有公告材料中得到独立确认。"
+      }
+     ],
+     "tags": [
+      "Keycloak",
+      "security vulnerability",
+      "authentication bypass",
+      "account takeover",
+      "open source identity"
+     ],
+     "refs": [
+      {
+       "title": "CVE - 2026 - 127227 - Red Hat Customer Portal",
+       "url": "https://access.redhat.com/security/cve/cve-2026-127227"
+      },
+      {
+       "title": "Keycloak Identity Brokering Account Takeover ( CVE - 2026 - 127227 )",
+       "url": "https://blog.ostorlab.co/keycloak-broker-account-takeover-cve-2026-127227.html"
+      },
+      {
+       "title": "[ CVE - 2026 - 127227 ] Account takeover in 26.8.2: post-broker login flag...",
+       "url": "https://github.com/keycloak/keycloak/issues/56244"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-4",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "uv 0.14.0 默认启用内容寻址缓存",
+     "url": "https://github.com/astral-sh/uv/releases/tag/0.14.0",
+     "summary": "uv 0.14.0 于 2026 年 12 月 17 日发布，默认启用内容寻址缓存：同一 wheel 即使来自不同索引也只按内容存一份，支持硬链接的文件系统还能跨 wheel 共享相同文件，升级后无需清空旧缓存。该版本还把 macOS 和 Windows 的 TLS 根证书默认来源改为系统证书库（Linux 仍默认使用内置 Mozilla 根证书），并开始把包索引或 uv.lock 中声明的文件大小作为 wheel 与源码包下载的上限。`uv pip install`、`uv pip sync` 和 `uv pip compile` 现在也遵守 `UV_NO_BUILD`、`UV_NO_BINARY` 及对应按包变量，且命令行、环境变量与配置中的按包构建限制会合并而不是互相覆盖。上述改动多被标记为破坏性变更，但发布说明称多数用户可直接升级；要把锁文件 revision 降级，现在必须使用 `--refresh`。",
+     "source": "github",
+     "author": "astral-releases-bot[bot]",
+     "published": "12月17日 22:59",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "uv 的内容寻址缓存此前是预览特性：缓存条目按 wheel 的内容而非下载来源区分，因此同一 wheel 从不同索引安装时可以复用同一份数据。发布说明称 uv 0.13.0 已于 2026 年 10 月发布；本次 0.14.0 将该机制设为默认，并保留与旧版本共享缓存的兼容性。同时，macOS 和 Windows 上的默认证书来源从 uv 内置的 Mozilla 根证书改为系统证书库。"
+      },
+      {
+       "title": "影响",
+       "content": "若依赖的 wheel 包含多个指向同一输出路径的条目，uv 0.14.0 会拒绝该 wheel；发布者需删除或重命名冲突条目后重建，受影响用户只能临时设置 `UV_INSECURE_NO_ZIP_VALIDATION=1` 绕过，代价是关闭 ZIP 校验。"
+      }
+     ],
+     "tags": [
+      "Python packaging",
+      "uv",
+      "package management",
+      "caching",
+      "release notes"
+     ],
+     "refs": []
+    },
+    {
+     "id": "item-tech-news-5",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "BX3D：面向 NES 的 3D 引擎演示",
+     "url": "https://www.bxfoundry.com/bx3d/",
+     "summary": "BX3D 是面向 NES 的 3D 引擎项目，其演示试图在极受限的 8 位硬件上呈现清晰可辨的 3D 画面。当前材料只包含项目页面和社交平台链接，未见详细技术说明、帧率或 ROM 大小等关键指标。因此，目前能确认的是演示层面的渲染效果；至于它是否已作为完整引擎供开发者使用，现有材料不足以判断。",
+     "source": "hackernews",
+     "author": "npongratz",
+     "published": "12月17日 14:05",
+     "discussion": "https://news.ycombinator.com/item?id=50935913",
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "BX3D 是 BX Foundry 的 Benji Edwards 开发的实验性 3D 场景编解码器原型，面向初代 NES，并可在不依赖 3D 加速的原版硬件上运行。它的技术前提是 8 位主机没有三维图形硬件，开发者只能通过场景编码和软件绘制来呈现立体画面。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "评论者 dofm 认为，许多老硬件 3D 尝试会因过度抖动和帧率下降而变得难以辨认，而 BX3D 的呈现清晰、优雅且令人印象深刻。kamk3 把它与 Rare 从 SNES 转向 N64 前的 Project Dream 相比较，其他评论则追问其是否采用预渲染地形加精灵叠加、完整二进制有多大，以及它与 8 位时代矢量 3D 和《The Eidolon》等做法有何异同。"
+      }
+     ],
+     "tags": [
+      "NES",
+      "3D rendering",
+      "retro game development",
+      "game engine"
+     ],
+     "refs": [
+      {
+       "title": "BX 3 D Engine for NES",
+       "url": "https://bxfoundry.com/bx3d/"
+      },
+      {
+       "title": "BX 3 D Engine Prototype Makes Interactive 3 D Games... - YouTube",
+       "url": "https://www.youtube.com/watch?v=rXXQLmNYgbA"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-6",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "OpenMedia 称加拿大通过 C-22 法案是“世代性错误”",
+     "url": "https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake",
+     "summary": "加拿大通过 C-22 法案后，OpenMedia 发表声明称这是“世代性错误”，将该法案定性为对隐私与数字权利的重大倒退。该声明属于倡导性反应，所给材料没有列出具体条款、适用范围或生效时间。HN 讨论将此事与执法访问和网络安全争论联系起来，并提到有公司正在离开加拿大；这些说法来自讨论线索，而非声明本身提供的技术细节。",
+     "source": "hackernews",
+     "author": "laurex",
+     "published": "12月17日 14:24",
+     "discussion": "https://news.ycombinator.com/item?id=50936183",
+     "blocks": [
+      {
+       "title": "法案背景",
+       "content": "Bill C-22（《合法访问法》）旨在让加拿大执法与情报机构可以要求电子服务提供商修改系统，以配合通信拦截。据 Chamber of Progress 记录，该法案在议会否决关键保障条款后通过了最后一道立法关卡，随后政府将通过法规明确互联网服务提供商等“核心提供商”的具体义务。Michael Geist 则提到，政府方面表示该法案按现有文本不会破坏加密，同时暗示执法访问需求仍未完全满足。"
+      },
+      {
+       "title": "影响",
+       "content": "C-22 通过后，反对和合规关注转向仍在推进的 C-34 法案：AlanYx 称其安全报告与数据留存要求可能使“零数据保留”模型无法在加拿大提供，且“聊天机器人服务”的定义可能覆盖企业内部使用的 AI 系统。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "dannyobrien 认为，此类立法越权往往会刺激数字权利组织与协调行动；erentz 则质疑讨论中的“灾难化”倾向，要求拿出法案文本中的具体条款，说明它允许了哪些本不应允许的行为。"
+      }
+     ],
+     "tags": [
+      "privacy",
+      "surveillance",
+      "encryption",
+      "Canada",
+      "AI regulation"
+     ],
+     "refs": [
+      {
+       "title": "Lawful Access vs. Cyber Security: How Bill C - 22 ... - Michael Geist",
+       "url": "https://www.michaelgeist.ca/2026/12/lawful-access-vs-cyber-security-how-bill-c-22-creates-the-data-target-the-governments-own-threat-assessment-warns-about/"
+      },
+      {
+       "title": "Bill C - 22 Clears Final Legislative Hurdle - Chamber of Progress",
+       "url": "https://progresschamber.org/news/bill-c-22-clears-final-legislative-hurdle/"
+      },
+      {
+       "title": "Meta warns it may pull encrypted services from Canada ... | TechRadar",
+       "url": "https://www.techradar.com/vpn/vpn-privacy-security/meta-warns-it-may-pull-encrypted-services-from-canada-over-controversial-bill-c-22"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-7",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "Jshred 尝试拼合爱泼斯坦案碎纸照片",
+     "url": "https://thijs.net/posts/epstein-files-unshredded",
+     "summary": "Jshred 项目尝试把美国司法部公布的爱泼斯坦案碎纸照片重新拼合成可读文件；据项目参与者称，这些碎片是杰弗里·爱泼斯坦去世两天后 FBI 在其私人岛屿上发现的，司法部公布的是 109 页单张碎片照片，拼接工作主要归功于 Thijs。给定材料只确认了项目目标、照片页数和致谢信息，尚未给出具体算法、还原成功率或独立验证结果。",
+     "source": "hackernews",
+     "author": "dvrp",
+     "published": "12月17日 04:44",
+     "discussion": "https://news.ycombinator.com/item?id=50930817",
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "JShred 是发布在 JMail 上的碎纸文档重建项目；JMail 由 Riley Walz 和 Luke Igel 开发，用于检索国会公布的 Epstein 相关邮件和文件。据 Gizmodo 报道，重建出的材料包括旅行行程、备用金记录等，并被放到 JMail 上方便搜索。Thijs 的项目页面称，他从文件里找到 109 页碎纸扫描件，程序汇总列出 286 组、共 2,735 个碎片，但多数组只是同一页角落的几条纸带。"
+      },
+      {
+       "title": "对脱敏与公开流程的直接影响",
+       "content": "对需要公开敏感材料的机构而言，这个项目表明：把粉碎后的文件碎片逐张拍照发布，并不能起到“无法复原”的保护作用——碎片一旦以图像形式公开，就有可能被自动化重新拼接。读者提到的模糊处理问题也与外部资料一致：高斯模糊和马赛克都会保留源自原文的信号，可被软件部分还原，因此脱敏应改用不透明遮挡，或在截图、导出之前就直接移除敏感数据。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "评论中最具体的技术警告是：用高斯模糊遮盖文字并不可靠，如今更容易被恢复，应改用不透明遮盖；也有人提到 Astra 这类自动拼接工具的能力，并期待相关技术能帮助受害者获得正义。另有评论者要求项目方解释第 109/182 张照片的说明文字，但给定材料中没有项目方回应。"
+      }
+     ],
+     "tags": [
+      "document-reconstruction",
+      "computer-vision",
+      "forensics",
+      "privacy",
+      "redaction"
+     ],
+     "refs": [
+      {
+       "title": "Jmail — Jeffrey Epstein 's Emails",
+       "url": "https://jmail.world/"
+      },
+      {
+       "title": "AI Is Reassembling Shredded Documents From the Epstein Files",
+       "url": "https://gizmodo.com/online-sleuth-starts-reconstructing-shredded-epstein-files-with-chatgpt-6-3-astra-2000853796"
+      },
+      {
+       "title": "Unshredding the Epstein Files - Thijs 's Portfolio",
+       "url": "https://thijs.net/posts/epstein-files-unshredded"
+      },
+      {
+       "title": "How to Redact a Screenshot Safely · Blurr . ing",
+       "url": "https://blurr.ing/how-to-redact-a-screenshot/"
+      },
+      {
+       "title": "Pixelate Image Online: When to Use Pixelation... - Blur Image Online",
+       "url": "https://www.blurimageonline.com/blog/pixelate-image-online-guide"
+      },
+      {
+       "title": "Fig. 15. Example of Gaussian - blurred text with blur radii (from top to...",
+       "url": "https://www.researchgate.net/figure/Example-of-Gaussian-blurred-text-with-blur-radii-from-top-to-bottom-of-0p-15p-30p_fig5_305423573"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-8",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "Magnolia 推出欧洲免费后量子 CA",
+     "url": "https://blog.magnolia-ca.eu/hello/",
+     "summary": "Magnolia 是一个在欧洲运营的免费后量子证书颁发机构（CA），其“hello”博客文章介绍了该项目，面向需要后量子 TLS 证书的运维与 PKI 团队。现有材料没有说明它已被哪些根证书存储收录、兼容哪些客户端和服务器，或是否已开始签发可用于生产环境的证书。其方案涉及 Merkle Tree Certificates（MTC）与 ML-DSA，但生态支持和采用路径仍是待解问题。",
+     "source": "hackernews",
+     "author": "Lobsters",
+     "published": "12月17日 20:30",
+     "discussion": "https://news.ycombinator.com/item?id=50942178",
+     "blocks": [
+      {
+       "title": "背景：抗量子证书生态的既有布局",
+       "content": "Merkle Tree Certificates（MTC）与 ML-DSA 是当前抗量子 PKI 的主要候选方案，但两者都需要客户端与服务器端的新支持；Cloudflare 指出，若把所有证书直接换成 ML-DSA，每次连接都会增加数千字节开销，这种延迟是浏览器厂商不愿承受的。为此，Let's Encrypt 此前发文称，其抗量子证书将延续免费、自动化、任何 ACME 客户端可用的方式提供，并专门比较了传统证书与 MTC 的抗量子认证开销。Cloudflare 也已宣布通过收购 GlobalSign 的根密钥材料成为抗量子 CA，计划自 2027 年第一季度起免费签发 MTC；由于并非所有场景都能同时控制两端，实践中往往需要同时安装一张抗量子证书和一张传统证书。"
+      },
+      {
+       "title": "落地门槛",
+       "content": "对打算试用的 TLS 运维者而言，瓶颈不在签发端：客户端需要具备生成、呈现和存储 ML-DSA 密钥的能力，根证书还须进入浏览器信任库。据 hidekazu-konishi.com 在 2026 年 11 月的梳理，Chrome 根项目只是以草案形式公布了仅接受 MTC 的新根存储政策，因此在短期内更现实的做法是先拿 MTC 和真实 ML-DSA 证书做自动化测试，而非替换现有生产证书链；评论中一位证书自动化平台运营者也表示，正等待其开始签发可用于测试的证书。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "评论中，schoen 称项目团队阵容很强，并说自己与其中一些人共事过；aragilar 则质疑新 CA 是否依赖新的客户端、服务器和根存储支持，以及它是否会与 Let’s Encrypt 争夺资源。eric_trackjs 表示自己运营 TLS 证书自动化平台，希望尽快用 MTC 和真实的 ML-DSA 证书做测试。"
+      }
+     ],
+     "tags": [
+      "post-quantum cryptography",
+      "certificate authorities",
+      "TLS",
+      "Merkle Tree Certificates",
+      "PKI"
+     ],
+     "refs": [
+      {
+       "title": "A Post - Quantum Future for Let's Encrypt - Let's Encrypt",
+       "url": "https://letsencrypt.org/2026/06/03/pq-certs"
+      },
+      {
+       "title": "Cloudflare Becomes a Post - Quantum Certificate Authority , Betting...",
+       "url": "https://hwbusters.com/news/cloudflare-becomes-a-post-quantum-certificate-authority-betting-on-merkle-tree-certificates-to-keep-tls-lean/"
+      },
+      {
+       "title": "The state of the post - quantum Internet | Cloudflare Blog",
+       "url": "https://blog.cloudflare.com/pq-2024/"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-9",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "1Password 自动填充被指泄露姓名、邮箱和部分卡号",
+     "url": "https://www.terra.security/blog/1leak-1password-autofill-leak",
+     "summary": "安全厂商 Terra Security 的博客文章称，1Password 的自动填充功能泄露了用户的姓名、电子邮箱和部分银行卡号，受影响的是使用该自动填充流程的用户。现有材料没有给出受影响版本、具体浏览器范围或触发条件，也没有 1Password 的回应，因此这仍是尚待独立核实的博客报告。文章将问题与浏览器扩展中的自动填充机制联系起来，但未提供可供外部验证的技术细节。",
+     "source": "hackernews",
+     "author": "mkmk",
+     "published": "12月17日 17:43",
+     "discussion": "https://news.ycombinator.com/item?id=50939439",
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "密码管理器的自动填充通常由浏览器扩展把匹配到的条目注入页面，用户无需逐条复制粘贴；代价是这些注入内容与网页脚本处在同一个 DOM 环境中。据 Terra Security 的披露，1Password 的自动填充菜单会把姓名、邮箱地址以及每张已保存卡号的前四位和后四位暴露给用户访问的任意网页，前提是保险库当时处于解锁状态。这也解释了为何此次暴露的是账户元数据，而非完整密码或完整卡号。"
+      },
+      {
+       "title": "对使用者的实际影响",
+       "content": "根据 Terra Security 的披露，1Password 已在 8.12.48.25 版修复卡号数字泄露、在 8.12.50.20 版修复姓名泄露，但邮箱地址在默认设置下仍会被泄露。这意味着受影响用户即使升级到最新版本，也不能认为风险已完全消除：在补丁覆盖邮箱字段之前，仍把常用邮箱写入身份条目、或在不受信任的页面上触发自动填充，暴露面就依然存在。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "评论者围绕责任归属展开争论：有人认为浏览器扩展的安全模型（包括 Manifest V2 过渡）才是根因，而非 1Password 单独的漏洞；也有人建议放弃浏览器扩展、改用原生自动填充，另有评论强调钓鱼和弱口令、复用口令才是更主要的实际风险，应优先使用通行密钥和域名锁定自动填充。还有评论者追问漏洞是否影响所有浏览器，因为演示页面注明检查只在 Chromium 浏览器中运行。"
+      }
+     ],
+     "tags": [
+      "security",
+      "password-managers",
+      "1Password",
+      "browser-extensions",
+      "autofill"
+     ],
+     "refs": [
+      {
+       "title": "1 Password Autofill Leaked Name , Email & Card Digits",
+       "url": "https://www.terra.security/blog/1leak-1password-autofill-leak"
+      },
+      {
+       "title": "1 Password Autofill Leaked Name, Email & Card Digits",
+       "url": "https://www.terra.security/blog/1leak-1password-autofill-leak"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-10",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "Google 推出面向生物医学的 EmbeddingGemma",
+     "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+     "summary": "Google 宣布推出面向生物医学的 EmbeddingGemma 嵌入模型，目标是让用户在文本、图像和单细胞数据上构建私密的多模态搜索与分类。该公告未给出模型规格、性能基准、发布形式或适用范围等细节，因此尚不能确认这些能力已普遍可用或达到何种效果。",
+     "source": "rss",
+     "author": "Google AI Blog",
+     "published": "12月17日 17:00",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "嵌入模型会把文本、图像和单细胞数据转换成向量，使检索与分类可以通过向量相似度完成；EmbeddingGemma for Biomedicine 就是面向这类生物医学任务的专用模型。其模型卡列出的评测覆盖 10 项临床与多模态 RAG 基准，以及 6 项人类和 3 项分布外小鼠单细胞任务；Hugging Face 页面则标注该模型为 0.7B 参数的特征提取模型。"
+      },
+      {
+       "title": "对模型选型的影响",
+       "content": "对于使用 MedSigLIP 等专用生物医学嵌入模型的团队，Google 的模型卡自报 EmbeddingGemma for Biomedicine 在 33 项主要生物医学任务中胜出 32 项，并在 27 项医学影像和临床文本基准中胜出 26 项；因此，该模型值得作为替代候选，在自有数据上复测。不过，这些优势目前依据的是 Google 自报的基准结果，最终选型仍应结合本地任务验证。"
+      }
+     ],
+     "tags": [
+      "AI",
+      "machine learning",
+      "embeddings",
+      "biomedicine",
+      "multimodal search"
+     ],
+     "refs": [
+      {
+       "title": "Introducing EmbeddingGemma for Biomedicine",
+       "url": ""
+      },
+      {
+       "title": "EmbeddingGemma for Biomedicine model card | Health AI Developer Foundations | Google for Developers",
+       "url": ""
+      },
+      {
+       "title": "google/embeddinggemma-biomed · Hugging Face",
+       "url": ""
+      },
+      {
+       "title": "EmbeddingGemma for Biomedicine model card | Health AI Developer Foundations | Google for Developers",
+       "url": ""
+      },
+      {
+       "title": "Google says EmbeddingGemma for Biomedicine beats MedSigLIP on 26 of 27 benchmarks",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-11",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "Python 官方博客发文：面向自由线程构建的稳定 ABI",
+     "url": "https://blog.python.org/2026/12/abi3t/",
+     "summary": "Python 官方博客于 2026 年 12 月 17 日发布题为《Stable ABI for Free-Threaded Builds》的文章，从标题看，主题是为自由线程（free-threaded）CPython 构建提供稳定 ABI。但抓取到的正文仅包含一个指向 Lobsters 讨论帖的链接，没有给出具体方案、目标版本、实现状态或兼容性条件。因此，目前无法确认这是已经落地的能力、尚在提案阶段的设计，还是方向性说明；也无法判断它相对于现有稳定 ABI（abi3）究竟改变了什么；更不能据此评估其对 C 扩展作者和打包工具的实际影响。",
+     "source": "rss",
+     "author": "Lobsters",
+     "published": "12月17日 17:13",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "Python 的稳定 ABI（abi3）此前只覆盖默认的带 GIL 构建：按某个版本稳定 ABI 编译的扩展，可直接在后续多个 Python 版本上运行，无需逐版本重编。自由线程（free-threading）构建没有对应的稳定 ABI，扩展只能针对具体版本分别构建。PEP 803 为此提出独立的 abi3t，明确与现有 abi3 不兼容，但面向自由线程 CPython 3.14 及以上版本，扩展无需改动代码即可按此目标编译；该 PEP 还定义了 abi3t 的 wheel 文件名标签及给安装器的处理建议。"
+      }
+     ],
+     "tags": [
+      "Python",
+      "CPython",
+      "free-threading",
+      "stable ABI",
+      "C extensions"
+     ],
+     "refs": [
+      {
+       "title": "PEP 803 – “ abi 3 t ”: Stable ABI for Free - Threaded ... | peps. python .org",
+       "url": "https://peps.python.org/pep-0803/"
+      },
+      {
+       "title": "Stable ABI for Free - Threaded Builds | Python Insider",
+       "url": "https://blog.python.org/2026/12/abi3t/"
+      },
+      {
+       "title": "PEP 803 – Stable ABI for Free-Threaded Builds | peps.python.org",
+       "url": "https://peps.pythonlang.net/pep-0803/"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-12",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "欧盟以成瘾性设计对 TikTok 罚款 19.1 亿欧元",
+     "url": "https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act?hl=zh-CN",
+     "summary": "12 月 17 日，欧盟委员会依据《数字服务法案》（DSA）对 TikTok 处以 19.1 亿欧元罚款，这是该法案生效以来的最高罚款。欧委会认定，TikTok 的无限滚动、自动播放和个性化推荐等“成瘾性设计”对用户尤其是未成年人的身心健康构成严重风险，且平台未采取充分缓解措施；欧委会要求 TikTok 在 2027 年 5 月底前提交整改计划，内容包括禁用成瘾功能、增设休息提醒等。TikTok 强烈反对该决定，称其出于政治原因而非客观证据，并表示将向欧盟法院提起上诉。",
+     "source": "telegram",
+     "author": "zaihuapd",
+     "published": "12月17日 14:32",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "《数字服务法案》（DSA）要求大型在线平台评估并缓解其服务对用户造成的系统性风险，其中包括成瘾性设计对用户（尤其是未成年人和弱势成年人）身心健康的影响；欧盟委员会此次正是认定 TikTok 在这一义务上失职。据欧盟委员会公告与 Euronews 报道，19.1 亿欧元是欧盟数字规则下迄今对科技公司开出的最大一笔罚款。"
+      },
+      {
+       "title": "影响",
+       "content": "欧委会要求 TikTok 在 2027 年 5 月底前提交整改计划，这使 TikTok 面向欧盟用户的推荐机制和交互设计面临具体的合规时限，计划需涵盖禁用成瘾功能和增设休息提醒。TikTok 已表示将上诉，因此最终法律结果仍不确定；但罚款和整改要求目前是它必须应对的监管约束。"
+      }
+     ],
+     "tags": [
+      "platform regulation",
+      "Digital Services Act",
+      "TikTok",
+      "algorithmic recommendation",
+      "minor safety"
+     ],
+     "refs": [
+      {
+       "title": "Commission fines TikTok €1.91 billion for breaching the ...",
+       "url": "https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act"
+      },
+      {
+       "title": "EU fines TikTok €1.91 billion and orders overhaul of ...",
+       "url": "https://www.euronews.com/2026/12/17/eu-fines-tiktok-191-billion-and-orders-overhaul-of-addictive-features"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-13",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 6.0,
+     "title": "llama.cpp b13435 新增 --moe-cache-fit 自动配置 MoE 缓存",
+     "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13435",
+     "summary": "llama.cpp 发布构建 b13435，新增命令行选项 --moe-cache-fit，面向在本地运行 MoE 模型的用户。该选项在参数尚未显式指定时，自动决定保留在 CPU 的专家数量，以及 --moe-cache-mib、--moe-cache-cpu-share、--load-mode、--threads、--threads-batch 和 --ubatch-size；依据包括 --fit 无分配加载测得的内存占用、按 --fit-target 留出的设备空闲内存、可用 RAM（含 cgroup 限制）、CPU 数量与设备类型，并把选择及等价命令行打印到日志。它不会自动设置 CPU 共享比例，--moe-cache-cpu-share 默认仍为 0；当缓存容纳的主机专家不足一半时，日志会建议运行 scripts/moe-cache-tune.py 在该机器上实测。同一构建还修正了 --fit 与 --moe-cache-fit 在草稿/MTP 上下文、--tensor-split 及多序列上下文大小上的内存估算。",
+     "source": "github",
+     "author": "github-actions[bot]",
+     "published": "12月17日 19:03",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景：MoE 缓存参数与共享计算缓冲区",
+       "content": "此前在 llama.cpp 中运行 MoE 模型时，需要用户自行试填 --moe-cache-mib、--moe-cache-cpu-share、--load-mode、-t/-tb、-ub 等参数；b13435 新增的 --moe-cache-fit 则利用与 --fit 相同的 no-alloc 加载测量（内存占用、设备可用显存并按 --fit-target 留出余量、可用 RAM、CPU 数量与设备类型）来自动填写这些未显式给出的参数。Horizon 12 月 16 日的日报曾报道 b13338 引入 ggml 后端调度器的缓冲区共享，允许 MTP、DFlash、Eagle3 或草稿模型上下文把计算图分配到目标上下文的 compute buffer（llama_context::sched_shared_parent），但当时仅在设备与 buffer 类型相同、不使用流水线并行且两个上下文不同时计算等条件下生效；b13435 的内存估算现在按这一共享关系只统计一次 compute buffer，并且只在程序显式声明两个上下文配对（ctx_paired）时才视为共享。"
+      },
+      {
+       "title": "对本地部署的影响",
+       "content": "使用 MoE 模型的本地部署者可以用单个开关减少手工调参；显式给出的 -t、-tb、-ub、-lm、--moe-cache-cpu-share、张量覆盖和缓存大小仍优先，不会被该选项覆盖，因此迁移时可保留原有性能参数。若缓存无法容纳至少一半主机专家，工具不会自动给出 CPU 共享比例，而是指向调优脚本要求在本机实测。"
+      }
+     ],
+     "tags": [
+      "llama.cpp",
+      "MoE",
+      "local inference",
+      "CLI tooling",
+      "open source"
+     ],
+     "refs": [
+      {
+       "title": "2026-12-16 — llama.cpp b13338 shares draft and target compute buffers",
+       "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13338"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-14",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 6.0,
+     "title": "llama.cpp b13415 改进量化张量类型自动分配",
+     "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13415",
+     "summary": "llama.cpp 发布 b13415，主要更新 `quantize` 工具的自动张量类型分配：新增 degrade-one delta-KL 启发式，通过逐张量降级探测衡量质量损失，并结合 imatrix 统计识别重要张量；同时并行化张量处理以缩短量化计算时间。该版本新增 `--keep-bpw-state`、`--disable-tensor-importance`、`--target-size`、`--target-exclude` 和 `--target-scoring` 等选项，其中 `--target-scoring` 可在基于 CNIF 的估算评分与基于 dKL 的实测评分之间选择。发布说明还将部分功能标为实验性、未来可能移除，因此使用新评分或目标选项的量化流程需按实验特性对待。这适用于自行构建或下载 b13415 并对 GGUF 模型做本地量化的用户。",
+     "source": "github",
+     "author": "github-actions[bot]",
+     "published": "12月17日 12:11",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景：量化类型分配与 imatrix",
+       "content": "llama.cpp 的 llama-quantize 工具此前已支持按目标 bits-per-weight（bpw）或目标文件大小来为目标模型分配各张量的量化类型，并可读取 imatrix 统计来标记重要张量，让这些张量保留更高精度。delta-KL 则是用 KL 散度衡量某一张量被量化后模型输出分布的偏移量，本次发布把这种“逐个降级再测量”的实测评分作为可选打分方式（--target-scoring 可在估计式 CNIF 与实测 dKL 之间切换）。"
+      },
+      {
+       "title": "对量化流程的影响",
+       "content": "对本地量化 GGUF 模型的用户来说，最直接的变化是可以用 `--target-bpw` 或 `--target-size` 指定目标体积或每权重比特数，由工具自动分配各张量类型，不必再手工挑选 ftype；若要用实测的 delta-KL 评分（`--target-scoring dkl`），则需重新生成带 dKL 探针的 imatrix，因为探针在 imatrix 生成阶段计算，会额外增加预处理时间，否则只能退回 CNIF 估计值。发布说明把这些新选项标为实验性、未来可能移除，且新增 API 入口被移到末尾以避免脆弱的下游应用编译失败，因此升级后建议先用小模型试跑；同时新的状态检查点会与模型和 imatrix 绑定，遇到过期数据会被拒绝，旧的中间状态不能直接复用。"
+      }
+     ],
+     "tags": [
+      "llama.cpp",
+      "quantization",
+      "GGUF",
+      "local LLM inference",
+      "open source"
+     ],
+     "refs": []
+    },
+    {
+     "id": "item-tech-news-15",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 6.0,
+     "title": "Datasette Paper：在 Datasette 内协作编辑 Markdown 文档的插件",
+     "url": "https://simonwillison.net/2026/Dec/17/datasette-paper/",
+     "summary": "在 Datasette Advent 第 17 天的视频中，Alex Garcia 演示了 Datasette Paper 插件，它让多个作者可以在 Datasette 内同时编辑 Markdown 文档。文档中可以粘贴筛选后表格的 URL 来直接嵌入该表格，也可以通过斜杠命令加入自定义 SQL 查询。视频末尾还展示了一个自定义嵌入插件，将 earthquakes 表中的一行渲染为 Leaflet 地图。上述内容来自一段功能演示，并非独立评测或正式版本公告。",
+     "source": "rss",
+     "author": "Simon Willison",
+     "published": "12月17日 21:14",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "Datasette Paper 是以插件形式扩展 Datasette 功能的项目：Datasette 本身通过插件增加新能力，而这一插件把可协同编辑的 Markdown 文档引入其中。12 月的 Datasette Advent 是每日发布一支演示视频的系列活动，12 月 16 日的日报曾报道该系列第 15 天的沙箱插件 datasette-agent-sandbox-sprites；第 17 天这一期是系列中首次由客座讲者出镜，即长期合作者 Alex Garcia 演示自己的项目。"
+      },
+      {
+       "title": "影响",
+       "content": "对 Datasette 用户来说，共享说明文档、筛选后的数据表和 SQL 查询现在可以放在同一份文档中，便于围绕数据开展协作；若要把其他可视化嵌入文档，则需要像示例那样开发自定义嵌入插件。"
+      }
+     ],
+     "tags": [
+      "Datasette",
+      "collaborative editing",
+      "Markdown",
+      "plugins",
+      "open source"
+     ],
+     "refs": [
+      {
+       "title": "2026-12-16 — Datasette Agent gets sandboxed code execution via Fly.io Sprites plugin",
+       "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-16",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 6.0,
+     "title": "vLLM 为 Molmo 3 增加分割与无文本指向支持",
+     "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+     "summary": "Hugging Face 博客介绍了一项针对 vLLM 的扩展：为 Molmo 3 增加分割（segmentation）和无文本指向（text-free pointing）支持，面向使用 vLLM 部署该多模态模型的开发者。提供的材料只有标题和元数据，未说明具体实现方式、vLLM 版本、性能数据、合并状态或可用范围。因此，目前只能确认该博客主题是这项集成，不能确认相关能力已经发布或可直接用于生产环境。",
+     "source": "rss",
+     "author": "Hugging Face Blog",
+     "published": "12月17日 19:24",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "Molmo 3 是 Ai2 的视觉语言模型，其 grounding 采用基于注意力的 pointing 与 segmentation 头来产生点或分割区域，而不是把位置信息写成文本；检索结果摘要将其描述为一种新的 grounding 架构思路。vLLM 是常用的推理与服务引擎，常规输出路径围绕 token 生成组织，因此要让这类非文本的空间输出在服务端可用，需要在模型接入和输出解析环节做专门适配。Ai2 此前已在 Hugging Face 发布 Molmo 3 的介绍文章，本次博客则聚焦 vLLM 侧的工程实现；由于条目未附正文，具体支持范围、合并状态与输出格式无法从现有材料确认。"
+      }
+     ],
+     "tags": [
+      "vLLM",
+      "multimodal inference",
+      "Molmo",
+      "model serving",
+      "computer vision"
+     ],
+     "refs": [
+      {
+       "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+       "url": ""
+      },
+      {
+       "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision ...",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-17",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 6.0,
+     "title": "Meta 路易斯安那 AI 数据中心令新许可法面临检验",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
+     "summary": "路易斯安那州公共事业委员会（LPSC）周三批准 Entergy 的提案，为 Meta 计划中的路易斯安那州农村 AI 数据中心建设七座燃气电厂。审批在激烈辩论后进行，争议焦点是 Meta 和 Entergy 是否遵守国会新通过、由特朗普本月早些时候签署的许可法；该法的目的是防止数据中心推高居民电费。报道将这次批准视为对该法的一次早期实际检验，因为公用事业公司正试图把新发电设施的成本转嫁给周边用户。",
+     "source": "rss",
+     "author": "The Verge",
+     "published": "12月18日 02:01",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "这项许可法即《两党美国可负担性与就业法案》（BAAJA）。据《国家法律评论》12 月 8 日的分析，该法于 2026 年 12 月 3 日签署，包含规范数据中心如何取得电力以及如何支付电网成本的新条款，这也成为路易斯安那州监管机构审议 Entergy 电厂方案时的核心规则背景。"
+      },
+      {
+       "title": "影响",
+       "content": "如果 Entergy 将七座燃气电厂的建设成本计入费率，路易斯安那州居民可能承担更高电费；对希望接入大型 AI 负荷的数据中心开发商而言，此案表明项目可能先获州公用事业监管机构批准，却仍要面对新许可法的合规争议。"
+      }
+     ],
+     "tags": [
+      "AI data centers",
+      "energy policy",
+      "utility regulation",
+      "Meta",
+      "permitting law"
+     ],
+     "refs": [
+      {
+       "title": "BAAJA Sets New Data Center Electricity and Grid Cost Rules",
+       "url": "https://natlawreview.com/article/bipartisan-american-affordability-and-jobs-act-2026-key-data-center-power-and-grid"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-18",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 6.0,
+     "title": "GPT-6.3 Astra 隐私提取演示热传，能力尚未证实",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+     "summary": "在 OpenAI 发布 GPT-6.3 Astra 数日后，社交媒体上涌现大量热传演示，声称该模型能从图像、视频和文档中提取本应私密的信息，例如猜测 PIN 或密码、读唇、根据笔迹动作辨认手写内容，以及还原被碎纸机销毁的文件。The Verge 将这些说法描述为病毒式传播的演示，而非已核实的技术发现，报道未提供 OpenAI 的确认或独立复现。对上传照片、视频和文档的用户及处理此类数据的企业来说，这些演示加剧了对敏感信息可能被模型提取的担忧；在有可验证证据前，应把相关能力主张视为未经证实的个案，而非已确认的模型功能。",
+     "source": "rss",
+     "author": "The Verge",
+     "published": "12月17日 18:53",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景：Astra 发布与早期能力讨论",
+       "content": "报道提到，这波视频是在 GPT-6.3 Astra 发布仅数天后出现的。Horizon 12 月 14 日的日报曾记录，该模型当时已全面开放约 48 小时，Simon Willison 等人主要围绕它能自行编写 C++ 动画引擎这类生成与建模能力展开讨论；那篇记录的证据来自单个 2D 视频实验。此前 Astra 的公众形象偏向“会创作”，如今舆论焦点转向了它从图像、视频中推断他人隐私信息的能力。"
+      },
+      {
+       "title": "实际影响",
+       "content": "对需要处理含手写内容图片的机构来说，风险并不完全来自病毒式剪辑：The Verge 的复核测试发现，模型能反复从笔迹运动轨迹中还原简短的手写句子，这意味着仅靠打码或模糊笔迹并不足以保护这类内容。但同一批测试中其他演示（如猜密码、还原撕碎文件）的结果并不一致，因此这些片段更适合当作需要逐项验证的能力线索，而不是可以直接依赖的监控工具。"
+      }
+     ],
+     "tags": [
+      "AI privacy",
+      "OpenAI",
+      "AI safety",
+      "surveillance",
+      "viral claims"
+     ],
+     "refs": [
+      {
+       "title": "2026-12-14 — GPT-6.3 Astra generates video by writing a C++ animation engine",
+       "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+      },
+      {
+       "title": "People are going viral turning GPT-6.3 Astra into a ...",
+       "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine"
+      },
+      {
+       "title": "GPT-6.3 Astra Reconstructs Unseen Writing in Mixed Privacy ...",
+       "url": "https://www.unite.ai/gpt-6-3-astra-reconstructs-unseen-writing-in-mixed-privacy-tests/"
+      }
+     ]
+    }
+   ],
+   "source_counts": [
+    {
+     "name": "hackernews",
+     "count": 8
+    },
+    {
+     "name": "rss",
+     "count": 6
+    },
+    {
+     "name": "github",
+     "count": 3
+    },
+    {
+     "name": "telegram",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "lang": "en",
+   "url": "/2026/12/18/summary-en.html",
+   "total": null,
+   "selected": 18,
+   "items": [
+    {
+     "id": "item-tech-news-1",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 8.0,
+     "title": "Mistral releases Mistral 5 Nano and Flash models",
+     "url": "https://mistral.ai/news/mistral-5/",
+     "summary": "Mistral published Mistral 5 Nano and Flash, a small and a fast model in a new Mistral 5 generation; the announcement page was not retrievable in the supplied material, so the concrete figures below come from commenters' testing rather than from Mistral's own published claims. Commenters report that Nano scores 64 on Artificial Analysis' cyber index — level with a competing model — while still running at 5- or 6-bit quantization on single devices such as an Nvidia DGX Spark or AMD Strix Halo. One commenter running a data-analytics evaluation says Flash answered 41 of 43 questions correctly, placing it on that evaluator's Pareto frontier for its price class and marginally ahead of Haiku 5.5, DeepSeek V4.1 Flash and Muse Ember 1.1. The same discussion cautions that efficiency gains have not closed the gap to the frontier: per Artificial Analysis, GPT-6.2-sol needs roughly 65% fewer output tokens, and despite charging 16.7 times as much per output token costs only about 22% more per benchmark at maximum reasoning effort.",
+     "source": "hackernews",
+     "author": "terramex",
+     "published": "Dec 17, 18:33",
+     "discussion": "https://news.ycombinator.com/item?id=50940325",
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Mistral 5 Nano and Flash are the cost- and speed-oriented models in Mistral's new Mistral 5 line; commenters describe Nano as cheap and fast enough for always-on security scanning and per-commit auditing, and locally runnable on hardware such as a DGX Spark or Strix Halo. The release is being read against Mistral's previous generation: one commenter rated Mistral Large 4 a \"C\" performer and said Mistral had been lagging, while calling Mistral 5 a significant parameter-efficiency improvement that is closer to, but still short of, the Pareto frontier."
+      },
+      {
+       "title": "Self-hosting option with a licence caveat",
+       "content": "Because Mistral is releasing both models as open-weight previews rather than API-only services, teams with data-residency or on-premises constraints can evaluate them in-house instead of routing work through a hosted endpoint. Artificial Analysis puts Mistral 5 Flash (max) at 40 on its Intelligence Index and Nano (max) at 36, with Flash 14 points above Mistral Large 4 and the highest score for an open-weights model developed outside China — but adoption still depends on whether the \"flexible\" preview licence terms suit the intended deployment."
+      },
+      {
+       "title": "Community discussion",
+       "content": "Commenters broadly agree the release is a large step up from earlier Mistral generations — one evaluator graded Mistral Large 4 a \"C\" — and several describe a genuine breakthrough in parameter efficiency, but they split on how close that puts Mistral to the frontier, with one calling the models \"still quite far from the Pareto frontier\" and another finding Flash only \"marginally better\" than same-price rivals. Another commenter welcomes Nano's benchmark scores for cheap always-on security scanning while warning that it \"hopefully\" reflects real-world use rather than benchmark-specific tuning."
+      }
+     ],
+     "tags": [
+      "Mistral",
+      "LLM releases",
+      "model efficiency",
+      "benchmarks",
+      "AI industry"
+     ],
+     "refs": [
+      {
+       "title": "Mistral 5 Flash scores 40 on the Intelligence Index, the ...",
+       "url": "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano"
+      },
+      {
+       "title": "Mistral 5. Nano and Flash",
+       "url": "https://mistral.ai/news/mistral-5/"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-2",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 8.0,
+     "title": "Anthropic's Claude Conjectures presents AI hypotheses with lab grants",
+     "url": "https://www.anthropic.com/conjectures",
+     "summary": "Anthropic published \"Claude Conjectures,\" a page presenting Claude-generated biological hypotheses as research leads that scientists could pursue experimentally, which the company frames as evidence that AI can produce ideas worth working on. According to commenters describing the program, each conjecture carries an award of $120,000 in cash plus $100,000 in Claude credits, part of what they describe as roughly $100 million directed at academic groups able to test the ideas in a lab. The linked page itself was not available in the supplied material, so the program terms and any claims about the conjectures' quality rest on readers' descriptions and the company's own presentation rather than independent verification. No experimentally confirmed results from the conjectures were described.",
+     "source": "hackernews",
+     "author": "acossta",
+     "published": "Dec 17, 17:05",
+     "discussion": "https://news.ycombinator.com/item?id=50938868",
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Anthropic’s Claude Conjectures is structured as a grant program for pursuing Claude-generated biological hypotheses: accepted projects receive an initial $120,000 in cash—including up to $20,000 for indirect costs—plus $100,000 in Claude credits per conjecture. Anthropic has paired the conjectures catalog with $100 million in grants, with reviews beginning the first week of January, according to AI Weekly."
+      },
+      {
+       "title": "Budget constraint for funded labs",
+       "content": "For a lab that picks up one of the conjectures, the binding constraint is how the award is composed: the terms quoted in the discussion give $120,000 in cash plus $100,000 in Claude credits per conjecture, as part of the up to $100 million Anthropic says it will put toward the catalog. The credits are only redeemable as Claude usage, so reagent, equipment, and bench-labor costs have to come out of the cash share — a mismatch commenters with wet-lab experience said would strain real experimental budgets. Groups already running inference on other model providers would also need to move that work onto Anthropic's platform to get any value from the credit portion."
+      },
+      {
+       "title": "Community Discussion",
+       "content": "rbartelme, describing a career split between bench and computational work, argued the per-conjecture award is far too small for real wet-lab work because consumable costs dwarf what $120,000 buys. skybrian noted that data centers cannot run biology experiments, so any progress depends on partner organizations or automated labs outside Anthropic, while 6thbit questioned the incentive structure, suggesting funded academic validation could end up legitimizing the company's models."
+      }
+     ],
+     "tags": [
+      "AI for science",
+      "LLM research",
+      "scientific discovery",
+      "Anthropic",
+      "AI-generated hypotheses"
+     ],
+     "refs": [
+      {
+       "title": "Introducing Claude Conjectures \\ Anthropic",
+       "url": "https://www.anthropic.com/conjectures"
+      },
+      {
+       "title": "Anthropic releases hundreds of AI biology ‘conjectures’ — and ...",
+       "url": "https://www.nature.com/articles/d41586-026-04156-y"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-3",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 8.0,
+     "title": "Keycloak authentication bypass and account-takeover vulnerability discussed",
+     "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227",
+     "summary": "A Keycloak authentication bypass and account-takeover flaw has surfaced in a security advisory, putting administrators of the open-source identity provider on notice. The supplied advisory material is truncated and does not provide affected versions, a fixed release, or exploitation status, so the full impact and patch path cannot be independently verified.",
+     "source": "hackernews",
+     "author": "mahmoudimus",
+     "published": "Dec 17, 20:44",
+     "discussion": "https://news.ycombinator.com/item?id=50942394",
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Identity brokering is Keycloak's feature for letting a user authenticate through an external identity provider and then linking that external login to a local Keycloak account. After the external provider responds, Keycloak runs a post-broker login step to finish the flow. Red Hat's CVE entry describes CVE-2026-127227 as account takeover caused by a reusable completion state in that step, classified as CWE-841 (improper enforcement of behavioral workflow)."
+      },
+      {
+       "title": "Impact",
+       "content": "Organizations that delegate application login to Keycloak should identify externally reachable instances and restrict or monitor them until a fixed release is confirmed; the supplied excerpt gives no affected version range or patch level to guide that work."
+      },
+      {
+       "title": "Community discussion",
+       "content": "One commenter argued the likely root cause is Keycloak setting a free-form authNotes flag on a mutable session object after a successful external IdP response, and another reported that upgrading from a very old version can stall while adding an index to a large EVENT_ENTITY table unless that table is truncated or given a sensible expiration first. A longtime user said Keycloak's large feature set creates a broad attack surface and makes repeated security issues harder to sell, while a separate commenter described it as apparently allowing user switching and said it seems to affect passkey and federated-login deployments."
+      }
+     ],
+     "tags": [
+      "Keycloak",
+      "security vulnerability",
+      "authentication bypass",
+      "account takeover",
+      "open source identity"
+     ],
+     "refs": [
+      {
+       "title": "CVE - 2026 - 127227 - Red Hat Customer Portal",
+       "url": "https://access.redhat.com/security/cve/cve-2026-127227"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-4",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "uv 0.14.0 enables content-addressed caching by default",
+     "url": "https://github.com/astral-sh/uv/releases/tag/0.14.0",
+     "summary": "uv 0.14.0, released on December 17, 2026, turns on content-addressed caching by default, storing a single copy of a wheel based on its contents instead of separate copies per index and sharing identical files via hardlinks where supported. The release notes say this stabilizes the content-addressed-cache preview and can significantly reduce disk usage at scale; existing cache entries are reused, and sharing the cache with older uv versions remains supported. The release also makes macOS and Windows use the system certificate store by default, enforces index-advertised download sizes as upper limits, and applies build-policy environment variables to uv pip. Many changes are marked breaking, though the notes say most users should be able to upgrade without changes.",
+     "source": "github",
+     "author": "astral-releases-bot[bot]",
+     "published": "Dec 17, 22:59",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Context",
+       "content": "uv is Astral's Python package and project manager, which until now kept separate cache copies of the same wheel when it was installed from different indexes, and validated downloads against a bundled copy of Mozilla's root certificates on every platform. The content-addressed cache arrives as the stabilization of an existing preview feature rather than a new mechanism, and the release notes describe the system-certificate default as a change on macOS and Windows only, with Linux still on bundled roots. The notes also frame this version against uv 0.13.0, released in October, as an accumulation of correctness, security, and reproducibility fixes rather than a single redesign."
+      },
+      {
+       "title": "Impact",
+       "content": "On macOS and Windows, TLS now follows the operating system certificate store, so organizations with a proxy root certificate installed systemwide may no longer need --system-certs; however, HTTPS requests can fail if the system does not trust a root that uv's bundled store did, and users can restore the previous behavior with --tls-ca-store bundled or UV_TLS_CA_STORE=bundled."
+      }
+     ],
+     "tags": [
+      "Python packaging",
+      "uv",
+      "package management",
+      "caching",
+      "release notes"
+     ],
+     "refs": []
+    },
+    {
+     "id": "item-tech-news-5",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "BX3D is a readable 3D engine for the NES",
+     "url": "https://www.bxfoundry.com/bx3d/",
+     "summary": "BX3D is a 3D engine targeting the Nintendo Entertainment System, presented at bxfoundry.com and circulated via an X post. The supplied material is a project link and an X post, not a technical write-up: it does not specify binary size, cartridge or mapper requirements, frame rate, or distribution terms. Its notable quality, singled out by commenters, is that the 3D rendering remains legible on the NES rather than becoming a heavily dithered, hard-to-parse image.",
+     "source": "hackernews",
+     "author": "npongratz",
+     "published": "Dec 17, 14:05",
+     "discussion": "https://news.ycombinator.com/item?id=50935913",
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "The NES is an 8-bit console with no 3D acceleration, so three-dimensional scenes have to be encoded and drawn in software under tight memory and processing limits. BX3D is an experimental 3D scene codec from BX Foundry, developed by Benji Edwards, that runs on original NES hardware rather than relying on an emulator or enhancement chip."
+      },
+      {
+       "title": "Impact",
+       "content": "For NES homebrew developers, BX3D is relevant as an example of prioritizing readability: commenters contrast it with old-hardware 3D efforts that become visually incomprehensible as dithering increases and frame rates fall. Anyone considering it for a game would still need cartridge size, mapper, and performance details that the supplied material does not provide."
+      },
+      {
+       "title": "Community discussion",
+       "content": "Commenters praised BX3D's rendering as unusually easy to interpret compared with other 3D experiments on old hardware, with one calling it \"elegant, attractive and impressive.\" Others compared it to Rare's Project Dream before it moved from the SNES to the N64 and to Atari 800 3D games such as The Eidolon, and asked whether it pre-renders terrain and overlays sprites and how large the binary is."
+      }
+     ],
+     "tags": [
+      "NES",
+      "3D rendering",
+      "retro game development",
+      "game engine"
+     ],
+     "refs": [
+      {
+       "title": "BX 3 D Engine for NES",
+       "url": "https://bxfoundry.com/bx3d/"
+      },
+      {
+       "title": "BX 3 D Engine Prototype Makes Interactive 3 D Games... - YouTube",
+       "url": "https://www.youtube.com/watch?v=rXXQLmNYgbA"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-6",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Canada passes Bill C-22; OpenMedia calls it a generational mistake",
+     "url": "https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake",
+     "summary": "Canada has passed Bill C-22, and the advocacy group OpenMedia is calling the passage a \"generational mistake\" for privacy and digital rights. The press release frames the law as a major setback but does not lay out the statutory text or the specific powers it grants, linking instead to external analysis and related discussion. Commenters in the supplied thread also warn that Bill C-34, a separate proposal, could affect online privacy and AI systems, though those claims are not detailed in the source.",
+     "source": "hackernews",
+     "author": "laurex",
+     "published": "Dec 17, 14:24",
+     "discussion": "https://news.ycombinator.com/item?id=50936183",
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Bill C-22 is known as the Lawful Access Act and allows Canadian authorities to compel electronic service providers to modify their systems to help police and intelligence agencies intercept communications. After passage, the government is to develop regulations detailing what \"core providers,\" such as internet service providers, must do to facilitate law-enforcement access to user data. The minister signaled that the bill does not fully meet law enforcement's needs and that, \"as is,\" it does not breach encryption, leaving open the possibility of further lawful-access measures."
+      },
+      {
+       "title": "Impact",
+       "content": "The practical effect for Canadian privacy and security developers is that they now need to assess Bill C-22's lawful-access obligations against their encryption and data-retention practices, but the supplied release gives no implementation timeline or specific duties, so that assessment cannot be completed from this item alone."
+      },
+      {
+       "title": "Community Discussion",
+       "content": "Commenters split between organizing against the law and demanding a sober, text-based analysis: one cites the U.S. Communications Decency Act as precedent for building a digital-rights movement, while another says the thread is long on allegations and short on specific statutory provisions. Others flag Bill C-34's safety-reporting and retention requirements as a separate threat to zero-data-retention AI services in Canada, a claim the supplied source does not substantiate."
+      }
+     ],
+     "tags": [
+      "privacy",
+      "surveillance",
+      "encryption",
+      "Canada",
+      "AI regulation"
+     ],
+     "refs": [
+      {
+       "title": "Lawful Access vs. Cyber Security: How Bill C - 22 ... - Michael Geist",
+       "url": "https://www.michaelgeist.ca/2026/12/lawful-access-vs-cyber-security-how-bill-c-22-creates-the-data-target-the-governments-own-threat-assessment-warns-about/"
+      },
+      {
+       "title": "Bill C - 22 Clears Final Legislative Hurdle - Chamber of Progress",
+       "url": "https://progresschamber.org/news/bill-c-22-clears-final-legislative-hurdle/"
+      },
+      {
+       "title": "Meta warns it may pull encrypted services from Canada ... | TechRadar",
+       "url": "https://www.techradar.com/vpn/vpn-privacy-security/meta-warns-it-may-pull-encrypted-services-from-canada-over-controversial-bill-c-22"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-7",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Project reconstructs shredded Epstein investigation documents, prompting redaction warnings",
+     "url": "https://thijs.net/posts/epstein-files-unshredded",
+     "summary": "Thijs published \"Unshredding the Epstein Files,\" a project that reconstructs shredded documents from the Epstein investigation and is linked from Jmail's jshred page. A Jmail developer says the FBI found shredded material on Epstein's private island two days after his death and that the DOJ released 109 pages of photographs of the individual pieces; the available material credits the reconstruction work to Thijs but does not describe the reassembly method. The project is drawing technical attention to forensic document recovery and to how redactions are applied, with commenters warning that blurred text can be recoverable and urging opaque redaction.",
+     "source": "hackernews",
+     "author": "dvrp",
+     "published": "Dec 17, 04:44",
+     "discussion": "https://news.ycombinator.com/item?id=50930817",
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "JMail is a searchable archive of Epstein investigation material, including emails released by Congress, and JShred is the reconstruction project posted to it. The input was 109 pages of scans of shredded paper from the Epstein files, which the FBI had tried to recover; according to the project summary, those scans contain 2,735 fragments in 286 groups, most of them just a few strips from one corner of a page."
+      },
+      {
+       "title": "Redaction guidance",
+       "content": "For anyone publishing scans or photos of sensitive documents, the practical consequence is that Gaussian blur and pixelation are not secure redaction methods: both retain information derived from the original text, and improved reconstruction pipelines make recovery more plausible. A commenter on the project recommended opaque redaction instead, which aligns with the cited guidance to mask or omit sensitive text rather than soften it."
+      },
+      {
+       "title": "Community discussion",
+       "content": "Commenters raised a concrete redaction concern: Gaussian blur is recoverable and should be replaced with opaque redaction, one wrote. Another asked the project team to explain the caption on photo 109/182, calling it negligent given the image; the supplied thread does not include a response."
+      }
+     ],
+     "tags": [
+      "document-reconstruction",
+      "computer-vision",
+      "forensics",
+      "privacy",
+      "redaction"
+     ],
+     "refs": [
+      {
+       "title": "Jmail — Jeffrey Epstein 's Emails",
+       "url": "https://jmail.world/"
+      },
+      {
+       "title": "AI Is Reassembling Shredded Documents From the Epstein Files",
+       "url": "https://gizmodo.com/online-sleuth-starts-reconstructing-shredded-epstein-files-with-chatgpt-6-3-astra-2000853796"
+      },
+      {
+       "title": "Unshredding the Epstein Files - Thijs 's Portfolio",
+       "url": "https://thijs.net/posts/epstein-files-unshredded"
+      },
+      {
+       "title": "How to Redact a Screenshot Safely · Blurr . ing",
+       "url": "https://blurr.ing/how-to-redact-a-screenshot/"
+      },
+      {
+       "title": "Pixelate Image Online: When to Use Pixelation... - Blur Image Online",
+       "url": "https://www.blurimageonline.com/blog/pixelate-image-online-guide"
+      },
+      {
+       "title": "Fig. 15. Example of Gaussian - blurred text with blur radii (from top to...",
+       "url": "https://www.researchgate.net/figure/Example-of-Gaussian-blurred-text-with-blur-radii-from-top-to-bottom-of-0p-15p-30p_fig5_305423573"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-8",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Magnolia offers a free post-quantum CA in Europe",
+     "url": "https://blog.magnolia-ca.eu/hello/",
+     "summary": "Magnolia has launched as a free post-quantum certificate authority operated in Europe. The available information suggests it may use Merkle Tree Certificates and ML-DSA, but does not show that it is already issuing publicly trusted certificates or name the algorithms it uses in production. Adoption will depend on client and server support and root-store inclusion, which remain open questions.",
+     "source": "hackernews",
+     "author": "Lobsters",
+     "published": "Dec 17, 20:30",
+     "discussion": "https://news.ycombinator.com/item?id=50942178",
+     "blocks": [
+      {
+       "title": "Prior context",
+       "content": "Post-quantum signatures such as ML-DSA are much larger than classical ones, and reporting on Cloudflare's PQ CA plans notes that swapping to them wholesale would add kilobytes to every connection — the overhead that Merkle Tree Certificates, the approach discussed around Magnolia, are meant to avoid. Magnolia is not first to the idea: Let's Encrypt has published its plan to issue free, ACME-automated post-quantum certificates, and Cloudflare said it would become a post-quantum CA issuing free Merkle Tree Certificates from Q1 2027 after acquiring GlobalSign root key material. Cloudflare has also noted that unless an operator controls both ends, post-quantum deployment means serving a PQ certificate alongside a traditional one for clients that lack support."
+      },
+      {
+       "title": "Impact",
+       "content": "For TLS operators, Magnolia is a compatibility test target before it is a production dependency: post-quantum certificates require clients to generate, present, and store ML-DSA keys, and Chrome's root program has only a draft policy for a separate MTC-only root store. Teams should validate Magnolia against their TLS stacks and certificate-automation workflows in staging, since broad trust-store acceptance is not yet established."
+      },
+      {
+       "title": "Community discussion",
+       "content": "Commenters welcomed the team's expertise and shared introductory material on Merkle Tree Certificates, while one asked whether a new CA can gain client, server, and root-store support faster than an established CA such as Let's Encrypt could add MTCs, and whether it competes with Let's Encrypt for funding. A TLS automation operator said real MTC and ML-DSA certificates are needed for testing, especially for firewall, load-balancer, and other non-webserver workloads, while another commenter cautioned that \"post-quantum\" means no publicly disclosed attack rather than a proof of quantum resistance."
+      }
+     ],
+     "tags": [
+      "post-quantum cryptography",
+      "certificate authorities",
+      "TLS",
+      "Merkle Tree Certificates",
+      "PKI"
+     ],
+     "refs": [
+      {
+       "title": "A Post - Quantum Future for Let's Encrypt - Let's Encrypt",
+       "url": "https://letsencrypt.org/2026/06/03/pq-certs"
+      },
+      {
+       "title": "Cloudflare Becomes a Post - Quantum Certificate Authority , Betting...",
+       "url": "https://hwbusters.com/news/cloudflare-becomes-a-post-quantum-certificate-authority-betting-on-merkle-tree-certificates-to-keep-tls-lean/"
+      },
+      {
+       "title": "The state of the post - quantum Internet | Cloudflare Blog",
+       "url": "https://blog.cloudflare.com/pq-2024/"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-9",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Reported 1Password autofill flaw leaks names, emails and partial card numbers",
+     "url": "https://www.terra.security/blog/1leak-1password-autofill-leak",
+     "summary": "Terra Security reported that 1Password's autofill could leak a user's name, email address and partial card numbers. The supplied material does not specify affected 1Password versions, browser scope or whether a fix has shipped; a commenter noted that the report's demo page says its checks run only in Chromium browsers. Because only the title and comment excerpts were available, the underlying vulnerability writeup could not be independently verified.",
+     "source": "hackernews",
+     "author": "mkmk",
+     "published": "Dec 17, 17:43",
+     "discussion": "https://news.ycombinator.com/item?id=50939439",
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Password managers implement autofill through a browser extension that matches saved logins, identities, and payment cards to fields on the current page; the vault must be unlocked for that data to be available. Because the extension shares a browser with untrusted page scripts, the isolation between the autofill UI and the page is the relevant security boundary, and Terra Security's report describes a failure of that boundary while the vault was unlocked."
+      },
+      {
+       "title": "Residual email exposure",
+       "content": "1Password fixed the partial card-number leak in version 8.12.48.25 and the name leak in 8.12.50.20, but email addresses still leak under default settings. Users relying on the extension should update to those versions and treat the remaining email exposure as unresolved rather than assuming a version bump closes the issue."
+      },
+      {
+       "title": "Community discussion",
+       "content": "Commenters split between treating the leak as a 1Password-specific bug and as a symptom of browser-extension architecture: some urged native autofill over injecting a password manager into the browser sandbox, while another said the failure is in the browser security model. One commenter said 1Password moved the full password manager into the extension after Manifest V2 deprecation, and another argued that phishing and weak or reused passwords remain the bigger practical risk."
+      }
+     ],
+     "tags": [
+      "security",
+      "password-managers",
+      "1Password",
+      "browser-extensions",
+      "autofill"
+     ],
+     "refs": [
+      {
+       "title": "1 Password Autofill Leaked Name , Email & Card Digits",
+       "url": "https://www.terra.security/blog/1leak-1password-autofill-leak"
+      },
+      {
+       "title": "1 Password Autofill Leaked Name, Email & Card Digits",
+       "url": "https://www.terra.security/blog/1leak-1password-autofill-leak"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-10",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Google Announces EmbeddingGemma for Biomedical Multimodal Search",
+     "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+     "summary": "Google announced EmbeddingGemma for biomedicine, a specialized embedding model intended for biomedical search and classification. The announcement says it supports private, multimodal work across text, images, and single-cell data. The supplied excerpt does not include model sizes, benchmarks, licensing terms, or release and availability details, so the performance and privacy benefits are vendor-stated and not independently verified.",
+     "source": "rss",
+     "author": "Google AI Blog",
+     "published": "Dec 17, 17:00",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Embedding models convert inputs into vectors so a system can retrieve or classify them by similarity; EmbeddingGemma is Google's open family of such models, and this release is a domain-specific version aimed at clinical text, medical images and single-cell data rather than general web text. The accompanying model card and Hugging Face listing describe a 0.7B-parameter feature-extraction model evaluated on 10 clinical and multimodal retrieval-augmented-generation benchmarks, six human and three out-of-distribution mouse single-cell tasks, and biomedical text tasks. An excerpt of the announcement says retrieval with EmbeddingGemma for Biomedicine improved MedGemma across all 10 of those RAG benchmarks, though the supplied snippet does not state the size of the gains."
+      },
+      {
+       "title": "Impact",
+       "content": "Teams choosing biomedical embedding models now have a new baseline to test: Google reports that EmbeddingGemma for Biomedicine wins 32 of 33 primary biomedical benchmarks and beats MedSigLIP on 26 of 27 medical imaging and clinical text benchmarks. Because those comparisons are vendor-reported, developers should validate the model on their own text, image, and single-cell workloads before replacing existing specialist models."
+      }
+     ],
+     "tags": [
+      "AI",
+      "machine learning",
+      "embeddings",
+      "biomedicine",
+      "multimodal search"
+     ],
+     "refs": [
+      {
+       "title": "Introducing EmbeddingGemma for Biomedicine",
+       "url": ""
+      },
+      {
+       "title": "EmbeddingGemma for Biomedicine model card | Health AI Developer Foundations | Google for Developers",
+       "url": ""
+      },
+      {
+       "title": "google/embeddinggemma-biomed · Hugging Face",
+       "url": ""
+      },
+      {
+       "title": "Introducing EmbeddingGemma for Biomedicine",
+       "url": ""
+      },
+      {
+       "title": "EmbeddingGemma for Biomedicine model card | Health AI Developer Foundations | Google for Developers",
+       "url": ""
+      },
+      {
+       "title": "Google says EmbeddingGemma for Biomedicine beats MedSigLIP on 26 of 27 benchmarks",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-11",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Python blog post takes up a stable ABI for free-threaded builds",
+     "url": "https://blog.python.org/2026/12/abi3t/",
+     "summary": "The official Python blog published a post titled \"Stable ABI for Free-Threaded Builds\" on December 17, 2026, addressing ABI stability for the free-threaded CPython build variant — the configuration that removes the global interpreter lock. The syndicated item contains only a link to a Lobste.rs comment thread, so the post's technical scope, the ABI tag or naming involved, the Python versions covered, and whether this is a shipped capability, a proposal, or a status report could not be verified. The supplied material also does not establish how existing limited-API (abi3) extensions would be affected or what conditions would apply to binary wheels targeting free-threaded interpreters.",
+     "source": "rss",
+     "author": "Lobsters",
+     "published": "Dec 17, 17:13",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "What abi3 covers today",
+       "content": "CPython's existing stable ABI, abi3, lets a C extension compiled once against an older release keep loading on later versions — an extension built for Python 3.12's stable ABI is meant to work on 3.13, 3.14, 3.15 and beyond — but that promise was written for the default, GIL-enabled build, and extensions using it must stick to APIs CPython can guarantee long-term. PEP 803 proposes a parallel \"abi3t\" stable ABI defined specifically for free-threaded builds: it would be deliberately incompatible with abi3, aim at free-threaded CPython 3.14 and above, and, per the PEP's outline, require no code changes for extensions to target it while adding runtime ABI checks and distinct abi3t wheel/filename tags so the two build flavors do not load each other's binaries."
+      }
+     ],
+     "tags": [
+      "Python",
+      "CPython",
+      "free-threading",
+      "stable ABI",
+      "C extensions"
+     ],
+     "refs": [
+      {
+       "title": "PEP 803 – “ abi 3 t ”: Stable ABI for Free - Threaded ... | peps. python .org",
+       "url": "https://peps.python.org/pep-0803/"
+      },
+      {
+       "title": "Stable ABI for Free - Threaded Builds | Python Insider",
+       "url": "https://blog.python.org/2026/12/abi3t/"
+      },
+      {
+       "title": "PEP 803 – Stable ABI for Free-Threaded Builds | peps.python.org",
+       "url": "https://peps.pythonlang.net/pep-0803/"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-12",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "EU Commission fines TikTok €1.91 billion under DSA over addictive design",
+     "url": "https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act?hl=zh-CN",
+     "summary": "The European Commission fined TikTok €1.91 billion under the Digital Services Act on December 17, the largest penalty since the law took effect, according to a brief aggregator report of the announcement. The Commission found that infinite scroll, autoplay and personalized recommendations amounted to \"addictive design\" posing serious risks to users' physical and mental health, especially minors', and that TikTok had not taken sufficient mitigating measures. TikTok must submit a remediation plan by the end of May 2027 covering steps such as disabling addictive features and adding rest reminders. TikTok rejected the decision as politically motivated rather than evidence-based and said it will appeal to the EU courts; the account available here is headline-level and the underlying decision text was not independently reviewed.",
+     "source": "telegram",
+     "author": "zaihuapd",
+     "published": "Dec 17, 14:32",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "The DSA context",
+       "content": "The Digital Services Act is the EU law under which the Commission required TikTok to mitigate risks from its design and recommendation systems. Euronews characterized the €1.91 billion penalty as the largest ever imposed on a tech company under the EU's digital rules, and the Commission's announcement says the case concerns harm to minors and vulnerable adults."
+      },
+      {
+       "title": "Impact",
+       "content": "The order targets TikTok's core engagement mechanics in the EU — infinite scroll, autoplay and personalized recommendations — and ties their possible removal to a compliance deadline of May 2027, so TikTok's EU product design and its appeal timeline are now directly linked. Because the decision treats those recommendation and engagement features as a regulated risk rather than a product choice, other large platforms designing similar systems face a concrete DSA enforcement precedent, though the appealed outcome remains contested."
+      }
+     ],
+     "tags": [
+      "platform regulation",
+      "Digital Services Act",
+      "TikTok",
+      "algorithmic recommendation",
+      "minor safety"
+     ],
+     "refs": [
+      {
+       "title": "Commission fines TikTok €1.91 billion for breaching the ...",
+       "url": "https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act"
+      },
+      {
+       "title": "EU fines TikTok €1.91 billion and orders overhaul of ...",
+       "url": "https://www.euronews.com/2026/12/17/eu-fines-tiktok-191-billion-and-orders-overhaul-of-addictive-features"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-13",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 6.0,
+     "title": "llama.cpp b13435 adds --moe-cache-fit for automatic MoE cache setup",
+     "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13435",
+     "summary": "llama.cpp build b13435 adds a --moe-cache-fit option that fills in unset MoE cache and load/offload arguments — the experts kept on CPU, --moe-cache-mib, --load-mode, --threads, --threads-batch and --ubatch-size — using a no-allocation memory measurement, free device memory after the --fit-target margin, available RAM with cgroup limits, CPU count and device type. The option logs the selected values with an equivalent command line, documents its rules in docs/moe-cache.md, and leaves --moe-cache-cpu-share at 0 unless the user supplies it. This build also fixes shared compute-buffer accounting for draft/MTP contexts, context-size estimation with multiple sequences, and device splitting under --tensor-split. The release notes describe the selection rules but provide no benchmark results for the resulting configurations.",
+     "source": "github",
+     "author": "github-actions[bot]",
+     "published": "Dec 17, 19:03",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Prior context",
+       "content": "llama.cpp's MoE support can keep expert tensors in a CPU-side cache or offload rather than fully resident on the GPU, so the accuracy of its memory estimates determines which settings fit on a machine. Horizon's December 16 digest reported that build b13338 added scheduler-level sharing of a draft model's compute buffers with its target context; b13435's --moe-cache-fit must count such shared buffers once, and its release notes describe fixes to those estimates when a draft context is not actually paired with its target."
+      },
+      {
+       "title": "Impact",
+       "content": "For local MoE users, --moe-cache-fit can replace hand-picked cache and threading flags with a machine-specific starting configuration, but CPU-assisted cache misses are not auto-tuned: when the cache holds less than half the host experts, the log points to scripts/moe-cache-tune.py to measure the share on that machine. Programs pairing a draft context with a target context should set common_params_speculative_draft::ctx_paired so --fit and --moe-cache-fit count shared compute buffers once rather than twice."
+      }
+     ],
+     "tags": [
+      "llama.cpp",
+      "MoE",
+      "local inference",
+      "CLI tooling",
+      "open source"
+     ],
+     "refs": [
+      {
+       "title": "2026-12-16 — llama.cpp b13338 shares draft and target compute buffers",
+       "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13338"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-14",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 6.0,
+     "title": "llama.cpp b13415 reworks automatic quantization type allocation",
+     "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13415",
+     "summary": "llama.cpp build b13415 ships a reworked `quantize` workflow (PR #33794) that automatically assigns per-tensor quantization types using a degrade-one delta-KL heuristic and tensor-importance scores read from imatrix statistics. The release adds measured dKL probes computed during imatrix generation and a `--target-scoring` switch between CNIF-estimated and dKL-measured scoring, alongside options including `--keep-bpw-state`, `--disable-tensor-importance`, `--target-size`, `--target-exclude`, and `--max-buffer-size`; tensor processing is parallelized, and user-pinned `--tensor-type` entries are excluded from the optimizer. B/F16 types are included in target-bpw processing, and the release notes list tests for delta-KL, target bpw/size, state checkpoints, and pinned tensor handling. Prebuilt binaries are published for macOS Apple Silicon, iOS XCFramework, and Linux x64, arm64, and s390x with CPU, Vulkan, CUDA 12.8, and zDNN variants; the notes do not report measured quality or size tradeoffs.",
+     "source": "github",
+     "author": "github-actions[bot]",
+     "published": "Dec 17, 12:11",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Why per-tensor type selection matters",
+       "content": "llama.cpp's `quantize` tool does not apply a single quantization type to a whole GGUF model; it assigns a type per tensor while trying to stay within a target bits-per-weight budget or target file size, so the ranking of which tensors deserve higher precision drives the resulting quality. That ranking has relied on importance statistics read from an imatrix, combined with heuristics for tensor type and depth. This release adds measured degrade-one delta-KL probing as an alternative scoring path, exposed through a `--target-scoring` option that selects between the estimated CNIF score and the measured dKL score."
+      },
+      {
+       "title": "Impact for quantization users",
+       "content": "Anyone scripting GGUF quantization can now select measured delta-KL scoring with `--target-scoring dkl` instead of the estimated CNIF path, but per the changelog the measured mode depends on delta-KL probe rows being present in the imatrix, so imatrix files generated before this release would need probing or regeneration to supply them. The release also refactors `llama_model_quantize_params` into a pure C interface and relocates new API entries \"to prevent brittle downstream apps failing\", so applications linking libllama directly should recheck their quantization-parameter code, and the new target-bpw/target-size controls are explicitly flagged as experimental and subject to future removal."
+      }
+     ],
+     "tags": [
+      "llama.cpp",
+      "quantization",
+      "GGUF",
+      "local LLM inference",
+      "open source"
+     ],
+     "refs": []
+    },
+    {
+     "id": "item-tech-news-15",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 6.0,
+     "title": "Datasette Paper adds collaborative Markdown docs with embedded tables",
+     "url": "https://simonwillison.net/2026/Dec/17/datasette-paper/",
+     "summary": "Alex Garcia's Datasette Paper plugin, demonstrated in the Day 17 Datasette Advent video, lets multiple authors edit Markdown documents at the same time inside Datasette. Documents can embed a filtered Datasette table by pasting its URL, and slash commands add custom SQL queries. The demo closes with a custom embed plugin that renders a Leaflet map for a row in an earthquakes table, showing that embeds can be extended beyond the built-in widgets.",
+     "source": "rss",
+     "author": "Simon Willison",
+     "published": "Dec 17, 21:14",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Datasette Advent is a day-by-day December series of demos for Datasette, the open-source data exploration tool whose capabilities are extended through plugins. Horizon's December 13 and December 16 digests covered earlier installments in the same run — the shot-scraper `video` command and the datasette-agent sandbox plugin — both demonstrated by Simon Willison himself. Day 17 differs in being the first Advent video handed to a guest, frequent Datasette collaborator Alex Garcia, who ships Datasette Paper as a plugin rather than as core Datasette functionality."
+      },
+      {
+       "title": "Impact",
+       "content": "For Datasette users, the plugin combines narrative documentation with live filtered table views and query results in a single shared document, while the custom Leaflet example points to an extension path for domain-specific embeds."
+      }
+     ],
+     "tags": [
+      "Datasette",
+      "collaborative editing",
+      "Markdown",
+      "plugins",
+      "open source"
+     ],
+     "refs": [
+      {
+       "title": "2026-12-16 — Datasette Agent gets sandboxed code execution via Fly.io Sprites plugin",
+       "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/"
+      },
+      {
+       "title": "2026-12-14 — shot-scraper video lets agents record browser sessions via YAML",
+       "url": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-16",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 6.0,
+     "title": "vLLM adds segmentation and text-free pointing for Molmo 3",
+     "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+     "summary": "Allen AI published a Hugging Face blog post describing work to add two Molmo 3 output modes to vLLM: image segmentation and text-free pointing, in which the model indicates regions of an image without emitting accompanying text. The post frames this as an extension of the vLLM serving path for Molmo 3, an open vision-language model family, so that these spatial outputs can be produced through the inference stack rather than only through model-native code. Only the title and source metadata were available for this summary; the post's implementation approach, the vLLM version or commit required, whether code has been released, and any latency or accuracy figures are unconfirmed here.",
+     "source": "rss",
+     "author": "Hugging Face Blog",
+     "published": "Dec 17, 19:24",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Molmo 3, which Ai2 introduced in a December 3 blog post, uses attention-based pointing and segmentation heads for visual grounding rather than expressing all outputs as text (tool-2-1, tool-2-3). Those point and segmentation outputs require model-specific handling in an inference stack, which is the gap the vLLM integration addresses."
+      }
+     ],
+     "tags": [
+      "vLLM",
+      "multimodal inference",
+      "Molmo",
+      "model serving",
+      "computer vision"
+     ],
+     "refs": [
+      {
+       "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+       "url": ""
+      },
+      {
+       "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision ...",
+       "url": ""
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-17",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 6.0,
+     "title": "Meta's Louisiana AI data center tests Congress' new permitting law",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
+     "summary": "Louisiana’s Public Service Commission approved Entergy’s proposal on Wednesday to build seven gas-fired power plants for Meta’s planned rural Louisiana AI data center, after debate over whether the plan complies with Congress’ new permitting law. The law, which President Donald Trump signed earlier this month, is intended to prevent data centers from raising residents’ utility bills, making the approval an early test of how those rules work in practice.",
+     "source": "rss",
+     "author": "The Verge",
+     "published": "Dec 18, 02:01",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "The law being tested is the Bipartisan American Affordability and Jobs Act of 2026 (BAAJA), which was signed on December 3, 2026. It added provisions governing how data centers obtain and pay for electricity and grid costs."
+      },
+      {
+       "title": "Impact",
+       "content": "The approval advances Entergy’s seven gas-fired plants, and the contested question is whether Louisiana ratepayers will end up covering costs tied to serving Meta’s data center—the outcome the federal rules are meant to prevent."
+      }
+     ],
+     "tags": [
+      "AI data centers",
+      "energy policy",
+      "utility regulation",
+      "Meta",
+      "permitting law"
+     ],
+     "refs": [
+      {
+       "title": "BAAJA Sets New Data Center Electricity and Grid Cost Rules",
+       "url": "https://natlawreview.com/article/bipartisan-american-affordability-and-jobs-act-2026-key-data-center-power-and-grid"
+      }
+     ]
+    },
+    {
+     "id": "item-tech-news-18",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 6.0,
+     "title": "Viral clips claim GPT-6.3 Astra can extract private data from images",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+     "summary": "Days after OpenAI released GPT-6.3 Astra, viral social media clips claimed the model can pull private information out of everyday images and video — reading lips, guessing PINs and passwords from obscured footage, reconstructing shredded documents, inferring text being typed, and deciphering a couple's argument captured at a basketball game. The Verge frames these as viral claims rather than demonstrated capabilities, writing that the model \"appears\" to have this ability \"or so an explosion of viral clips would have you believe.\" The available excerpt reports no independent testing, methodology, or OpenAI response, so the underlying capability and its limits remain unverified.",
+     "source": "rss",
+     "author": "The Verge",
+     "published": "Dec 17, 18:53",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Recent release context",
+       "content": "GPT-6.3 Astra is OpenAI's newly released flagship model. Horizon's December 14 digest reported that Astra had been generally available for about 48 hours as of December 13 and was notable for generating 2D and 3D animation and modeling; the viral clips now circulating concern a different use, inferring private details from images, video, and documents."
+      },
+      {
+       "title": "Mixed test results sharpen the privacy risk",
+       "content": "The Verge's own testing of the viral demos produced mixed results: GPT-6.3 Astra repeatedly reconstructed short handwritten sentences from pen movements, but struggled with other claimed tasks, according to a summary of that reporting. The practical concern is narrower than the clips suggest but still concrete — blurring or obscuring handwriting in video does not reliably protect it, while claims about lip-reading and password guessing remain unverified anecdotes rather than demonstrated capability."
+      }
+     ],
+     "tags": [
+      "AI privacy",
+      "OpenAI",
+      "AI safety",
+      "surveillance",
+      "viral claims"
+     ],
+     "refs": [
+      {
+       "title": "2026-12-14 — GPT-6.3 Astra generates video by writing a C++ animation engine",
+       "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+      },
+      {
+       "title": "GPT-6.3 Astra Reconstructs Unseen Writing in Mixed Privacy ...",
+       "url": "https://www.unite.ai/gpt-6-3-astra-reconstructs-unseen-writing-in-mixed-privacy-tests/"
+      }
+     ]
+    }
+   ],
+   "source_counts": [
+    {
+     "name": "hackernews",
+     "count": 8
+    },
+    {
+     "name": "rss",
+     "count": 6
+    },
+    {
+     "name": "github",
+     "count": 3
+    },
+    {
+     "name": "telegram",
+     "count": 1
+    }
+   ]
+  },
   {
    "date": "2026-12-17",
    "lang": "zh",
