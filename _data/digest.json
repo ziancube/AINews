@@ -1,10 +1,11 @@
 {
- "generated_at": "2026-12-18T04:37:13+00:00",
+ "generated_at": "2026-12-18T04:48:00+00:00",
  "days": [
   {
    "date": "2026-12-18",
    "lang": "zh",
-   "url": "/2026/12/18/summary-zh.html",
+   "url": "https://ziancube.github.io/AINews/p/2026-12-18/zh/",
+   "legacy_url": "/2026/12/18/summary-zh.html",
    "total": 113,
    "selected": 18,
    "items": [
@@ -50,7 +51,8 @@
        "title": "Mistral 5. Nano and Flash",
        "url": "https://mistral.ai/news/mistral-5/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/zh/item-tech-news-1.html"
     },
     {
      "id": "item-tech-news-2",
@@ -94,7 +96,8 @@
        "title": "Anthropic Releases a Trove of Hypotheses in Biology ...",
        "url": "https://www.nytimes.com/2026/12/17/science/anthropic-conjectures-biology-ai.html"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/zh/item-tech-news-2.html"
     },
     {
      "id": "item-tech-news-3",
@@ -142,7 +145,8 @@
        "title": "[ CVE - 2026 - 127227 ] Account takeover in 26.8.2: post-broker login flag...",
        "url": "https://github.com/keycloak/keycloak/issues/56244"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/zh/item-tech-news-3.html"
     },
     {
      "id": "item-tech-news-4",
@@ -173,7 +177,8 @@
       "caching",
       "release notes"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/zh/item-tech-news-4.html"
     },
     {
      "id": "item-tech-news-5",
@@ -212,7 +217,8 @@
        "title": "BX 3 D Engine Prototype Makes Interactive 3 D Games... - YouTube",
        "url": "https://www.youtube.com/watch?v=rXXQLmNYgbA"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/zh/item-tech-news-5.html"
     },
     {
      "id": "item-tech-news-6",
@@ -260,7 +266,8 @@
        "title": "Meta warns it may pull encrypted services from Canada ... | TechRadar",
        "url": "https://www.techradar.com/vpn/vpn-privacy-security/meta-warns-it-may-pull-encrypted-services-from-canada-over-controversial-bill-c-22"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/zh/item-tech-news-6.html"
     },
     {
      "id": "item-tech-news-7",
@@ -320,7 +327,8 @@
        "title": "Fig. 15. Example of Gaussian - blurred text with blur radii (from top to...",
        "url": "https://www.researchgate.net/figure/Example-of-Gaussian-blurred-text-with-blur-radii-from-top-to-bottom-of-0p-15p-30p_fig5_305423573"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/zh/item-tech-news-7.html"
     },
     {
      "id": "item-tech-news-8",
@@ -368,7 +376,8 @@
        "title": "The state of the post - quantum Internet | Cloudflare Blog",
        "url": "https://blog.cloudflare.com/pq-2024/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/zh/item-tech-news-8.html"
     },
     {
      "id": "item-tech-news-9",
@@ -412,7 +421,8 @@
        "title": "1 Password Autofill Leaked Name, Email & Card Digits",
        "url": "https://www.terra.security/blog/1leak-1password-autofill-leak"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/zh/item-tech-news-9.html"
     },
     {
      "id": "item-tech-news-10",
@@ -464,7 +474,8 @@
        "title": "Google says EmbeddingGemma for Biomedicine beats MedSigLIP on 26 of 27 benchmarks",
        "url": ""
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/zh/item-tech-news-10.html"
     },
     {
      "id": "item-tech-news-11",
@@ -504,7 +515,8 @@
        "title": "PEP 803 – Stable ABI for Free-Threaded Builds | peps.python.org",
        "url": "https://peps.pythonlang.net/pep-0803/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/zh/item-tech-news-11.html"
     },
     {
      "id": "item-tech-news-12",
@@ -544,7 +556,8 @@
        "title": "EU fines TikTok €1.91 billion and orders overhaul of ...",
        "url": "https://www.euronews.com/2026/12/17/eu-fines-tiktok-191-billion-and-orders-overhaul-of-addictive-features"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/zh/item-tech-news-12.html"
     },
     {
      "id": "item-tech-news-13",
@@ -580,7 +593,8 @@
        "title": "2026-12-16 — llama.cpp b13338 shares draft and target compute buffers",
        "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13338"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/zh/item-tech-news-13.html"
     },
     {
      "id": "item-tech-news-14",
@@ -611,7 +625,8 @@
       "local LLM inference",
       "open source"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/zh/item-tech-news-14.html"
     },
     {
      "id": "item-tech-news-15",
@@ -647,7 +662,8 @@
        "title": "2026-12-16 — Datasette Agent gets sandboxed code execution via Fly.io Sprites plugin",
        "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/zh/item-tech-news-15.html"
     },
     {
      "id": "item-tech-news-16",
@@ -683,7 +699,8 @@
        "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision ...",
        "url": ""
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/zh/item-tech-news-16.html"
     },
     {
      "id": "item-tech-news-17",
@@ -719,7 +736,8 @@
        "title": "BAAJA Sets New Data Center Electricity and Grid Cost Rules",
        "url": "https://natlawreview.com/article/bipartisan-american-affordability-and-jobs-act-2026-key-data-center-power-and-grid"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/zh/item-tech-news-17.html"
     },
     {
      "id": "item-tech-news-18",
@@ -763,7 +781,8 @@
        "title": "GPT-6.3 Astra Reconstructs Unseen Writing in Mixed Privacy ...",
        "url": "https://www.unite.ai/gpt-6-3-astra-reconstructs-unseen-writing-in-mixed-privacy-tests/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/zh/item-tech-news-18.html"
     }
    ],
    "source_counts": [
@@ -788,7 +807,8 @@
   {
    "date": "2026-12-18",
    "lang": "en",
-   "url": "/2026/12/18/summary-en.html",
+   "url": "https://ziancube.github.io/AINews/p/2026-12-18/en/",
+   "legacy_url": "/2026/12/18/summary-en.html",
    "total": null,
    "selected": 18,
    "items": [
@@ -834,7 +854,8 @@
        "title": "Mistral 5. Nano and Flash",
        "url": "https://mistral.ai/news/mistral-5/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/en/item-tech-news-1.html"
     },
     {
      "id": "item-tech-news-2",
@@ -878,7 +899,8 @@
        "title": "Anthropic releases hundreds of AI biology ‘conjectures’ — and ...",
        "url": "https://www.nature.com/articles/d41586-026-04156-y"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/en/item-tech-news-2.html"
     },
     {
      "id": "item-tech-news-3",
@@ -918,7 +940,8 @@
        "title": "CVE - 2026 - 127227 - Red Hat Customer Portal",
        "url": "https://access.redhat.com/security/cve/cve-2026-127227"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/en/item-tech-news-3.html"
     },
     {
      "id": "item-tech-news-4",
@@ -949,7 +972,8 @@
       "caching",
       "release notes"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/en/item-tech-news-4.html"
     },
     {
      "id": "item-tech-news-5",
@@ -992,7 +1016,8 @@
        "title": "BX 3 D Engine Prototype Makes Interactive 3 D Games... - YouTube",
        "url": "https://www.youtube.com/watch?v=rXXQLmNYgbA"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/en/item-tech-news-5.html"
     },
     {
      "id": "item-tech-news-6",
@@ -1040,7 +1065,8 @@
        "title": "Meta warns it may pull encrypted services from Canada ... | TechRadar",
        "url": "https://www.techradar.com/vpn/vpn-privacy-security/meta-warns-it-may-pull-encrypted-services-from-canada-over-controversial-bill-c-22"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/en/item-tech-news-6.html"
     },
     {
      "id": "item-tech-news-7",
@@ -1100,7 +1126,8 @@
        "title": "Fig. 15. Example of Gaussian - blurred text with blur radii (from top to...",
        "url": "https://www.researchgate.net/figure/Example-of-Gaussian-blurred-text-with-blur-radii-from-top-to-bottom-of-0p-15p-30p_fig5_305423573"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/en/item-tech-news-7.html"
     },
     {
      "id": "item-tech-news-8",
@@ -1148,7 +1175,8 @@
        "title": "The state of the post - quantum Internet | Cloudflare Blog",
        "url": "https://blog.cloudflare.com/pq-2024/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/en/item-tech-news-8.html"
     },
     {
      "id": "item-tech-news-9",
@@ -1192,7 +1220,8 @@
        "title": "1 Password Autofill Leaked Name, Email & Card Digits",
        "url": "https://www.terra.security/blog/1leak-1password-autofill-leak"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/en/item-tech-news-9.html"
     },
     {
      "id": "item-tech-news-10",
@@ -1248,7 +1277,8 @@
        "title": "Google says EmbeddingGemma for Biomedicine beats MedSigLIP on 26 of 27 benchmarks",
        "url": ""
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/en/item-tech-news-10.html"
     },
     {
      "id": "item-tech-news-11",
@@ -1288,7 +1318,8 @@
        "title": "PEP 803 – Stable ABI for Free-Threaded Builds | peps.python.org",
        "url": "https://peps.pythonlang.net/pep-0803/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/en/item-tech-news-11.html"
     },
     {
      "id": "item-tech-news-12",
@@ -1328,7 +1359,8 @@
        "title": "EU fines TikTok €1.91 billion and orders overhaul of ...",
        "url": "https://www.euronews.com/2026/12/17/eu-fines-tiktok-191-billion-and-orders-overhaul-of-addictive-features"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/en/item-tech-news-12.html"
     },
     {
      "id": "item-tech-news-13",
@@ -1364,7 +1396,8 @@
        "title": "2026-12-16 — llama.cpp b13338 shares draft and target compute buffers",
        "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13338"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/en/item-tech-news-13.html"
     },
     {
      "id": "item-tech-news-14",
@@ -1395,7 +1428,8 @@
       "local LLM inference",
       "open source"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/en/item-tech-news-14.html"
     },
     {
      "id": "item-tech-news-15",
@@ -1435,7 +1469,8 @@
        "title": "2026-12-14 — shot-scraper video lets agents record browser sessions via YAML",
        "url": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/en/item-tech-news-15.html"
     },
     {
      "id": "item-tech-news-16",
@@ -1471,7 +1506,8 @@
        "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision ...",
        "url": ""
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/en/item-tech-news-16.html"
     },
     {
      "id": "item-tech-news-17",
@@ -1507,7 +1543,8 @@
        "title": "BAAJA Sets New Data Center Electricity and Grid Cost Rules",
        "url": "https://natlawreview.com/article/bipartisan-american-affordability-and-jobs-act-2026-key-data-center-power-and-grid"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/en/item-tech-news-17.html"
     },
     {
      "id": "item-tech-news-18",
@@ -1547,7 +1584,8 @@
        "title": "GPT-6.3 Astra Reconstructs Unseen Writing in Mixed Privacy ...",
        "url": "https://www.unite.ai/gpt-6-3-astra-reconstructs-unseen-writing-in-mixed-privacy-tests/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-18/en/item-tech-news-18.html"
     }
    ],
    "source_counts": [
@@ -1572,7 +1610,8 @@
   {
    "date": "2026-12-17",
    "lang": "zh",
-   "url": "/2026/12/17/summary-zh.html",
+   "url": "https://ziancube.github.io/AINews/p/2026-12-17/zh/",
+   "legacy_url": "/2026/12/17/summary-zh.html",
    "total": 115,
    "selected": 18,
    "items": [
@@ -1630,7 +1669,8 @@
        "title": "oss-sec: CVE - 2026 -145930 \"Dirty Wrap\": Linux privilege escalation ...",
        "url": "https://seclists.org/oss-sec/2026/q4/1214"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/zh/item-tech-news-1.html"
     },
     {
      "id": "item-tech-news-2",
@@ -1674,7 +1714,8 @@
        "title": "Google on X: \"Introducing Gemini Titanium, our frontier ...",
        "url": "https://x.com/Google/status/2133231118652473750"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/zh/item-tech-news-2.html"
     },
     {
      "id": "item-tech-news-3",
@@ -1722,7 +1763,8 @@
        "title": "5 known exploits for CVE - 2026 - 127507",
        "url": "https://sploitus.com/cve/CVE-2026-127507"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/zh/item-tech-news-3.html"
     },
     {
      "id": "item-tech-news-4",
@@ -1762,7 +1804,8 @@
        "title": "LaSc₂H₂₄ Superconducts Above 270 K Under Extreme Pressure",
        "url": "https://timesofinnovation.com/articles/superconductivity-crosses-270-k-in-pressurized-lanthanum-scandium-hydride"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/zh/item-tech-news-4.html"
     },
     {
      "id": "item-tech-news-5",
@@ -1793,7 +1836,8 @@
       "release notes",
       "API changes"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/zh/item-tech-news-5.html"
     },
     {
      "id": "item-tech-news-6",
@@ -1824,7 +1868,8 @@
       "open source",
       "server"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/zh/item-tech-news-6.html"
     },
     {
      "id": "item-tech-news-7",
@@ -1876,7 +1921,8 @@
        "title": "CVE-2026-86990 in iOS - vuldb.com",
        "url": "https://vuldb.com/cve/CVE-2026-86990"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/zh/item-tech-news-7.html"
     },
     {
      "id": "item-tech-news-8",
@@ -1928,7 +1974,8 @@
        "title": "Anna's Archive announces shutdown after enforcement action ...",
        "url": "https://news.lavx.hu/article/anna-s-archive-announces-shutdown-after-enforcement-action-locks-out-servers"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/zh/item-tech-news-8.html"
     },
     {
      "id": "item-tech-news-9",
@@ -1964,7 +2011,8 @@
        "title": "AI Undermines Decades of Research on Effective Problem Solving ...",
        "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/zh/item-tech-news-9.html"
     },
     {
      "id": "item-tech-news-10",
@@ -2020,7 +2068,8 @@
        "title": "Yanik Guillemette: Bill C - 22 Could Trigger A Canadian Tech Exodus...",
        "url": "https://menafn.com/1111131735/Yanik-Guillemette-Bill-C-22-Could-Trigger-A-Canadian-Tech-Exodus-As-AI-Cloud-And-Cybersecurity-Companies-Reevaluate-Canada"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/zh/item-tech-news-10.html"
     },
     {
      "id": "item-tech-news-11",
@@ -2060,7 +2109,8 @@
        "title": "PHP",
        "url": "https://www.php.net/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/zh/item-tech-news-11.html"
     },
     {
      "id": "item-tech-news-12",
@@ -2116,7 +2166,8 @@
        "title": "Gemini Live Duplex 1 - Model Card — Google DeepMind",
        "url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/zh/item-tech-news-12.html"
     },
     {
      "id": "item-tech-news-13",
@@ -2160,7 +2211,8 @@
        "title": "Further theorems beyond the 41 dropped by Alpöge – Anon – Claude",
        "url": "https://news.ycombinator.com/item?id=50924467"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/zh/item-tech-news-13.html"
     },
     {
      "id": "item-tech-news-14",
@@ -2212,7 +2264,8 @@
        "title": "2026-12-15 — OpenAI claims Skydive makes ChatGPT macOS computer control 17x faster",
        "url": "https://openai.com/index/meet-skydive/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/zh/item-tech-news-14.html"
     },
     {
      "id": "item-tech-news-15",
@@ -2264,7 +2317,8 @@
        "title": "Redis Security Incident: Stolen GitHub Tokens, 26 Exposed ...",
        "url": "https://vinish.dev/redis-security-incident-github-tokens-26-backups-apt-key"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/zh/item-tech-news-15.html"
     },
     {
      "id": "item-tech-news-16",
@@ -2295,7 +2349,8 @@
       "secrets management",
       "serverless"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/zh/item-tech-news-16.html"
     },
     {
      "id": "item-tech-news-17",
@@ -2326,7 +2381,8 @@
       "LPDDR5X",
       "supply chain"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/zh/item-tech-news-17.html"
     },
     {
      "id": "item-tech-news-18",
@@ -2366,7 +2422,8 @@
        "title": "States sue OpenAI , Anthropic , other top companies to halt frontier AI",
        "url": "https://www.axios.com/2026/12/16/state-lawsuit-openai-anthropic-ai"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/zh/item-tech-news-18.html"
     }
    ],
    "source_counts": [
@@ -2391,7 +2448,8 @@
   {
    "date": "2026-12-17",
    "lang": "en",
-   "url": "/2026/12/17/summary-en.html",
+   "url": "https://ziancube.github.io/AINews/p/2026-12-17/en/",
+   "legacy_url": "/2026/12/17/summary-en.html",
    "total": null,
    "selected": 18,
    "items": [
@@ -2445,7 +2503,8 @@
        "title": "oss-sec: CVE - 2026 -145930 \"Dirty Wrap\": Linux privilege escalation ...",
        "url": "https://seclists.org/oss-sec/2026/q4/1214"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/en/item-tech-news-1.html"
     },
     {
      "id": "item-tech-news-2",
@@ -2485,7 +2544,8 @@
        "title": "Google’s Fairwind Program: Cyber defense tools for trusted ...",
        "url": "https://blog.google/innovation-and-ai/technology/safety-security/fairwind-program/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/en/item-tech-news-2.html"
     },
     {
      "id": "item-tech-news-3",
@@ -2537,7 +2597,8 @@
        "title": "5 known exploits for CVE - 2026 - 127507",
        "url": "https://sploitus.com/cve/CVE-2026-127507"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/en/item-tech-news-3.html"
     },
     {
      "id": "item-tech-news-4",
@@ -2577,7 +2638,8 @@
        "title": "LaSc₂H₂₄ Superconducts Above 270 K Under Extreme Pressure",
        "url": "https://timesofinnovation.com/articles/superconductivity-crosses-270-k-in-pressurized-lanthanum-scandium-hydride"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/en/item-tech-news-4.html"
     },
     {
      "id": "item-tech-news-5",
@@ -2608,7 +2670,8 @@
       "release notes",
       "API changes"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/en/item-tech-news-5.html"
     },
     {
      "id": "item-tech-news-6",
@@ -2639,7 +2702,8 @@
       "open source",
       "server"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/en/item-tech-news-6.html"
     },
     {
      "id": "item-tech-news-7",
@@ -2687,7 +2751,8 @@
        "title": "CVE-2026-86990 in iOS - vuldb.com",
        "url": "https://vuldb.com/cve/CVE-2026-86990"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/en/item-tech-news-7.html"
     },
     {
      "id": "item-tech-news-8",
@@ -2735,7 +2800,8 @@
        "title": "Anna's Archive announces shutdown after enforcement action ...",
        "url": "https://news.lavx.hu/article/anna-s-archive-announces-shutdown-after-enforcement-action-locks-out-servers"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/en/item-tech-news-8.html"
     },
     {
      "id": "item-tech-news-9",
@@ -2771,7 +2837,8 @@
        "title": "AI Undermines Decades of Research on Effective Problem Solving ...",
        "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/en/item-tech-news-9.html"
     },
     {
      "id": "item-tech-news-10",
@@ -2827,7 +2894,8 @@
        "title": "Yanik Guillemette: Bill C - 22 Could Trigger A Canadian Tech Exodus...",
        "url": "https://menafn.com/1111131735/Yanik-Guillemette-Bill-C-22-Could-Trigger-A-Canadian-Tech-Exodus-As-AI-Cloud-And-Cybersecurity-Companies-Reevaluate-Canada"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/en/item-tech-news-10.html"
     },
     {
      "id": "item-tech-news-11",
@@ -2871,7 +2939,8 @@
        "title": "CVE- 2026 -137702 - Vulnerability GCVE-25- 2026 -11-82...",
        "url": "https://support.cpanel.net/hc/en-us/articles/45318707938455-CVE-2026-137702-Vulnerability-GCVE-25-2026-11-82-1-Out-of-bounds-write-in-Exim-message-header-decoding"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/en/item-tech-news-11.html"
     },
     {
      "id": "item-tech-news-12",
@@ -2927,7 +2996,8 @@
        "title": "Gemini Live 1 | AI Model | There's An AI For That",
        "url": "https://theresanaiforthat.com/model/gemini-live-1/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/en/item-tech-news-12.html"
     },
     {
      "id": "item-tech-news-13",
@@ -2971,7 +3041,8 @@
        "title": "Alpöge 's abc and Vojta Lean proofs pass... — sysnote",
        "url": "https://sysnote.net/news/alpoge-s-abc-and-vojta-lean-proofs-pass-sutherland-s-checks-for-all-41-statement"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/en/item-tech-news-13.html"
     },
     {
      "id": "item-tech-news-14",
@@ -3023,7 +3094,8 @@
        "title": "2026-12-15 — OpenAI claims Skydive makes ChatGPT macOS computer control 17x faster",
        "url": "https://openai.com/index/meet-skydive/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/en/item-tech-news-14.html"
     },
     {
      "id": "item-tech-news-15",
@@ -3071,7 +3143,8 @@
        "title": "Redis Security Incident: Stolen GitHub Tokens, 26 Exposed ...",
        "url": "https://vinish.dev/redis-security-incident-github-tokens-26-backups-apt-key"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/en/item-tech-news-15.html"
     },
     {
      "id": "item-tech-news-16",
@@ -3102,7 +3175,8 @@
       "secrets management",
       "serverless"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/en/item-tech-news-16.html"
     },
     {
      "id": "item-tech-news-17",
@@ -3133,7 +3207,8 @@
       "LPDDR5X",
       "supply chain"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/en/item-tech-news-17.html"
     },
     {
      "id": "item-tech-news-18",
@@ -3173,7 +3248,8 @@
        "title": "States sue OpenAI , Anthropic , other top companies to halt frontier AI",
        "url": "https://www.axios.com/2026/12/16/state-lawsuit-openai-anthropic-ai"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-17/en/item-tech-news-18.html"
     }
    ],
    "source_counts": [
@@ -3198,7 +3274,8 @@
   {
    "date": "2026-12-16",
    "lang": "zh",
-   "url": "/2026/12/16/summary-zh.html",
+   "url": "https://ziancube.github.io/AINews/p/2026-12-16/zh/",
+   "legacy_url": "/2026/12/16/summary-zh.html",
    "total": 120,
    "selected": 18,
    "items": [
@@ -3244,7 +3321,8 @@
        "title": "openpilot 1 . 0 | livestream - YouTube",
        "url": "https://www.youtube.com/watch?v=41zle5PWJxI"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/zh/item-tech-news-1.html"
     },
     {
      "id": "item-tech-news-2",
@@ -3288,7 +3366,8 @@
        "title": "Is there a TV testing scandal brewing? TVs from multiple brands ...",
        "url": ""
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/zh/item-tech-news-2.html"
     },
     {
      "id": "item-tech-news-3",
@@ -3323,7 +3402,8 @@
       "OpenAI",
       "Anthropic"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/zh/item-tech-news-3.html"
     },
     {
      "id": "item-tech-news-4",
@@ -3379,7 +3459,8 @@
        "title": "Hotd0g iPhone Zero-Day Disclosed After 140 Days - Gridinsoft Blogs",
        "url": ""
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/zh/item-tech-news-4.html"
     },
     {
      "id": "item-tech-news-5",
@@ -3423,7 +3504,8 @@
        "title": "Go on X: \"“Go Contributions in the LLM Era” by The Go team — https://t ...",
        "url": ""
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/zh/item-tech-news-5.html"
     },
     {
      "id": "item-tech-news-6",
@@ -3463,7 +3545,8 @@
        "title": "Loop Engineering in AI – Designing the Intelligence Behind...",
        "url": "https://www.linkedin.com/pulse/loop-engineering-ai-designing-intelligence-behind-agents-munivelu-radwc"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/zh/item-tech-news-6.html"
     },
     {
      "id": "item-tech-news-7",
@@ -3511,7 +3594,8 @@
        "title": "Apple’s iOS 27.3 reintroduces iCloud Private Relay IP leak bug",
        "url": "https://cryptobriefing.com/apple-ios-27-3-icloud-private-relay-leak/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/zh/item-tech-news-7.html"
     },
     {
      "id": "item-tech-news-8",
@@ -3547,7 +3631,8 @@
        "title": "VK_EXT_shader_float8 :: Vulkan Documentation Project",
        "url": "https://docs.vulkan.org/features/latest/features/proposals/VK_EXT_shader_float8.html"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/zh/item-tech-news-8.html"
     },
     {
      "id": "item-tech-news-9",
@@ -3583,7 +3668,8 @@
        "title": "Excessive compute buffer reservation in MTP draft context on ROCm HIP ...",
        "url": ""
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/zh/item-tech-news-9.html"
     },
     {
      "id": "item-tech-news-10",
@@ -3618,7 +3704,8 @@
       "garbage-collection",
       "mmtk"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/zh/item-tech-news-10.html"
     },
     {
      "id": "item-tech-news-11",
@@ -3658,7 +3745,8 @@
        "title": "Open - Source AI Models Are Fueling a Surge in... - Startup Fortune",
        "url": "https://startupfortune.com/open-source-ai-models-are-fueling-a-surge-in-child-abuse-images/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/zh/item-tech-news-11.html"
     },
     {
      "id": "item-tech-news-12",
@@ -3702,7 +3790,8 @@
        "title": "A review of PHR , EMR and EHR integration: A more personalized ...",
        "url": "https://www.researchgate.net/publication/307874377_A_review_of_PHR_EMR_and_EHR_integration_A_more_personalized_healthcare_and_public_health_policy"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/zh/item-tech-news-12.html"
     },
     {
      "id": "item-tech-news-13",
@@ -3742,7 +3831,8 @@
        "title": "Gemini Decision 2 : A frontier decision model",
        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/zh/item-tech-news-13.html"
     },
     {
      "id": "item-tech-news-14",
@@ -3777,7 +3867,8 @@
       "shadow IT",
       "security"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/zh/item-tech-news-14.html"
     },
     {
      "id": "item-tech-news-15",
@@ -3813,7 +3904,8 @@
        "title": "Sprites Overview - Fly.io",
        "url": "https://docs.fly.io/sprites"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/zh/item-tech-news-15.html"
     },
     {
      "id": "item-tech-news-16",
@@ -3857,7 +3949,8 @@
        "title": "Nvidia Kumo Tabular : open weights, first place on TabArena",
        "url": "https://techaiwire.com/articles/nvidia-kumo-tabular-tabarena-in-context-learning/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/zh/item-tech-news-16.html"
     },
     {
      "id": "item-tech-news-17",
@@ -3897,7 +3990,8 @@
        "title": "Sim-trained Ash-Droid policy runs a real robot arm on an 8GB Jetson",
        "url": ""
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/zh/item-tech-news-17.html"
     },
     {
      "id": "item-tech-news-18",
@@ -3933,7 +4027,8 @@
        "title": "Foundation Models - IBM Research",
        "url": ""
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/zh/item-tech-news-18.html"
     }
    ],
    "source_counts": [
@@ -3958,7 +4053,8 @@
   {
    "date": "2026-12-16",
    "lang": "en",
-   "url": "/2026/12/16/summary-en.html",
+   "url": "https://ziancube.github.io/AINews/p/2026-12-16/en/",
+   "legacy_url": "/2026/12/16/summary-en.html",
    "total": null,
    "selected": 18,
    "items": [
@@ -4000,7 +4096,8 @@
        "title": "Introducing openpilot 1 . 0 - comma . ai blog",
        "url": "https://blog.comma.ai/openpilot1.0/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/en/item-tech-news-1.html"
     },
     {
      "id": "item-tech-news-2",
@@ -4048,7 +4145,8 @@
        "title": "VideoCardz.com on X: \"RTINGS discovers TV firmware designed to ...",
        "url": ""
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/en/item-tech-news-2.html"
     },
     {
      "id": "item-tech-news-3",
@@ -4083,7 +4181,8 @@
       "OpenAI",
       "Anthropic"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/en/item-tech-news-3.html"
     },
     {
      "id": "item-tech-news-4",
@@ -4135,7 +4234,8 @@
        "title": "Hotd0g iPhone Zero-Day Disclosed After 140 Days - Gridinsoft Blogs",
        "url": ""
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/en/item-tech-news-4.html"
     },
     {
      "id": "item-tech-news-5",
@@ -4179,7 +4279,8 @@
        "title": "Go on X: \"“Go Contributions in the LLM Era” by The Go team — https://t ...",
        "url": ""
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/en/item-tech-news-5.html"
     },
     {
      "id": "item-tech-news-6",
@@ -4223,7 +4324,8 @@
        "title": "Loop Engineering in AI – Designing the Intelligence Behind...",
        "url": "https://www.linkedin.com/pulse/loop-engineering-ai-designing-intelligence-behind-agents-munivelu-radwc"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/en/item-tech-news-6.html"
     },
     {
      "id": "item-tech-news-7",
@@ -4279,7 +4381,8 @@
        "title": "Apple’s iOS 27.3 reintroduces iCloud Private Relay IP leak bug",
        "url": "https://cryptobriefing.com/apple-ios-27-3-icloud-private-relay-leak/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/en/item-tech-news-7.html"
     },
     {
      "id": "item-tech-news-8",
@@ -4315,7 +4418,8 @@
        "title": "VK_EXT_shader_float8 :: Vulkan Documentation Project",
        "url": "https://docs.vulkan.org/features/latest/features/proposals/VK_EXT_shader_float8.html"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/en/item-tech-news-8.html"
     },
     {
      "id": "item-tech-news-9",
@@ -4351,7 +4455,8 @@
        "title": "Excessive compute buffer reservation in MTP draft context on ROCm HIP ...",
        "url": ""
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/en/item-tech-news-9.html"
     },
     {
      "id": "item-tech-news-10",
@@ -4391,7 +4496,8 @@
        "title": "Aaron Patterson (tenderlove) is writing a Ruby implementation in Zig - Ziggit",
        "url": ""
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/en/item-tech-news-10.html"
     },
     {
      "id": "item-tech-news-11",
@@ -4431,7 +4537,8 @@
        "title": "Why Open-Weight AI Models Are Critical for Freedom",
        "url": ""
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/en/item-tech-news-11.html"
     },
     {
      "id": "item-tech-news-12",
@@ -4475,7 +4582,8 @@
        "title": "A review of PHR , EMR and EHR integration: A more personalized ...",
        "url": "https://www.researchgate.net/publication/307874377_A_review_of_PHR_EMR_and_EHR_integration_A_more_personalized_healthcare_and_public_health_policy"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/en/item-tech-news-12.html"
     },
     {
      "id": "item-tech-news-13",
@@ -4519,7 +4627,8 @@
        "title": "Gemini Decision 2 : A frontier decision model",
        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/en/item-tech-news-13.html"
     },
     {
      "id": "item-tech-news-14",
@@ -4554,7 +4663,8 @@
       "shadow IT",
       "security"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/en/item-tech-news-14.html"
     },
     {
      "id": "item-tech-news-15",
@@ -4594,7 +4704,8 @@
        "title": "Run agent-generated code on Fly.io Sprites · Fly",
        "url": "https://fly.io/run-agent-code/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/en/item-tech-news-15.html"
     },
     {
      "id": "item-tech-news-16",
@@ -4634,7 +4745,8 @@
        "title": "nvidia / Tabular in - context learning prediction endpoints.",
        "url": "https://docs.api.nvidia.com/nim/reference/nvidia-kumo-tabular"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/en/item-tech-news-16.html"
     },
     {
      "id": "item-tech-news-17",
@@ -4670,7 +4782,8 @@
        "title": "Sim-trained Ash-Droid policy runs a real robot arm on an 8GB Jetson",
        "url": ""
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/en/item-tech-news-17.html"
     },
     {
      "id": "item-tech-news-18",
@@ -4702,7 +4815,8 @@
        "title": "Building Robust and Domain-Adapted Tabular ...",
        "url": ""
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-16/en/item-tech-news-18.html"
     }
    ],
    "source_counts": [
@@ -4727,7 +4841,8 @@
   {
    "date": "2026-12-15",
    "lang": "zh",
-   "url": "/2026/12/15/summary-zh.html",
+   "url": "https://ziancube.github.io/AINews/p/2026-12-15/zh/",
+   "legacy_url": "/2026/12/15/summary-zh.html",
    "total": 103,
    "selected": 18,
    "items": [
@@ -4769,7 +4884,8 @@
        "title": "Reducing GTA Online Loading Times by 70 % — ShopperCove",
        "url": "https://www.shoppercove.com/blog/cut-gta-online-loading-times-70"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/zh/item-tech-news-1.html"
     },
     {
      "id": "item-tech-news-2",
@@ -4804,7 +4920,8 @@
       "AI code review",
       "engineering process"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/zh/item-tech-news-2.html"
     },
     {
      "id": "item-tech-news-3",
@@ -4844,7 +4961,8 @@
        "title": "Predator Files: Technical deep-dive into Intellexa ...",
        "url": "https://securitylab.amnesty.org/latest/2023/10/technical-deep-dive-into-intellexa-alliance-surveillance-products/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/zh/item-tech-news-3.html"
     },
     {
      "id": "item-tech-news-4",
@@ -4879,7 +4997,8 @@
       "AI assistant",
       "consumer AI"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/zh/item-tech-news-4.html"
     },
     {
      "id": "item-tech-news-5",
@@ -4910,7 +5029,8 @@
       "litigation",
       "supply chain"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/zh/item-tech-news-5.html"
     },
     {
      "id": "item-tech-news-6",
@@ -4945,7 +5065,8 @@
       "model evaluation",
       "AI-assisted coding"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/zh/item-tech-news-6.html"
     },
     {
      "id": "item-tech-news-7",
@@ -4985,7 +5106,8 @@
        "title": "HashiCorp Breach: Bots Stole Each... | The CyberSec Guru",
        "url": "https://thecybersecguru.com/analysis/hashicorp-ci-breach-github-bot-tokens/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/zh/item-tech-news-7.html"
     },
     {
      "id": "item-tech-news-8",
@@ -5025,7 +5147,8 @@
        "title": "Change Log | DeepSeek API Docs",
        "url": "https://api-docs.deepseek.com/updates/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/zh/item-tech-news-8.html"
     },
     {
      "id": "item-tech-news-9",
@@ -5073,7 +5196,8 @@
        "title": "OpenRouter drops 3 providers after Dragos canary test | AFeng Blog",
        "url": "https://afengblog.com/en/blog/openrouter-drops-providers-dragos-canary-prompt-theft.html"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/zh/item-tech-news-9.html"
     },
     {
      "id": "item-tech-news-10",
@@ -5117,7 +5241,8 @@
        "title": "Nate on X: \"PeachSim is a new clean-room iOS and Android ...",
        "url": "https://x.com/natebirdman/status/2132528755088482614"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/zh/item-tech-news-10.html"
     },
     {
      "id": "item-tech-news-11",
@@ -5161,7 +5286,8 @@
        "title": "MacBooks can feel what you type: read keystrokes ... | Hacker News",
        "url": "https://news.ycombinator.com/item?id=50896804"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/zh/item-tech-news-11.html"
     },
     {
      "id": "item-tech-news-12",
@@ -5205,7 +5331,8 @@
        "title": "OpenAI claims ChatGPT will use your computer faster than you ...",
        "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/zh/item-tech-news-12.html"
     },
     {
      "id": "item-tech-news-13",
@@ -5245,7 +5372,8 @@
        "title": "A quote from Sarah Drasner - simonwillison.net",
        "url": "https://simonwillison.net/2026/Dec/14/sarah-drasner/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/zh/item-tech-news-13.html"
     },
     {
      "id": "item-tech-news-14",
@@ -5277,7 +5405,8 @@
        "title": "Inference Compilation and Universal Probabilistic Programming",
        "url": "https://arxiv.org/abs/1610.09900"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/zh/item-tech-news-14.html"
     },
     {
      "id": "item-tech-news-15",
@@ -5308,7 +5437,8 @@
       "logistics",
       "Kodiak AI"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/zh/item-tech-news-15.html"
     },
     {
      "id": "item-tech-news-16",
@@ -5360,7 +5490,8 @@
        "title": "RUSTSEC-2026-0662 - Debian Rust Security Tracker",
        "url": "https://rustsec.debian.net/advisories/RUSTSEC-2026-0662.html"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/zh/item-tech-news-16.html"
     },
     {
      "id": "item-tech-news-17",
@@ -5391,7 +5522,8 @@
       "AI model release",
       "multi-view reconstruction"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/zh/item-tech-news-17.html"
     },
     {
      "id": "item-tech-news-18",
@@ -5431,7 +5563,8 @@
        "title": "Apple Intelligence Coming to China With iOS 27.3 | The Apple Post",
        "url": "https://www.theapplepost.com/2026/10/31/73757/apple-intelligence-finally-coming-to-china-in-december-with-ios-27-3/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/zh/item-tech-news-18.html"
     }
    ],
    "source_counts": [
@@ -5452,7 +5585,8 @@
   {
    "date": "2026-12-15",
    "lang": "en",
-   "url": "/2026/12/15/summary-en.html",
+   "url": "https://ziancube.github.io/AINews/p/2026-12-15/en/",
+   "legacy_url": "/2026/12/15/summary-en.html",
    "total": null,
    "selected": 18,
    "items": [
@@ -5498,7 +5632,8 @@
        "title": "Reducing GTA Online Loading Times by 70 % — ShopperCove",
        "url": "https://www.shoppercove.com/blog/cut-gta-online-loading-times-70"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/en/item-tech-news-1.html"
     },
     {
      "id": "item-tech-news-2",
@@ -5533,7 +5668,8 @@
       "AI code review",
       "engineering process"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/en/item-tech-news-2.html"
     },
     {
      "id": "item-tech-news-3",
@@ -5581,7 +5717,8 @@
        "title": "Google calls on US to do more to rein in spyware sales , misuse",
        "url": "https://www.yahoo.com/news/google-calls-us-more-rein-161524904.html"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/en/item-tech-news-3.html"
     },
     {
      "id": "item-tech-news-4",
@@ -5616,7 +5753,8 @@
       "AI assistant",
       "consumer AI"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/en/item-tech-news-4.html"
     },
     {
      "id": "item-tech-news-5",
@@ -5664,7 +5802,8 @@
        "title": "District Court Issues AI Fair Use Decision: Using Copyrighted ...",
        "url": "https://www.goodwinlaw.com/en/insights/publications/2025/06/alerts-practices-aiml-district-court-issues-ai-fair-use-decision"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/en/item-tech-news-5.html"
     },
     {
      "id": "item-tech-news-6",
@@ -5699,7 +5838,8 @@
       "model evaluation",
       "AI-assisted coding"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/en/item-tech-news-6.html"
     },
     {
      "id": "item-tech-news-7",
@@ -5739,7 +5879,8 @@
        "title": "HashiCorp Breach: Bots Stole Each... | The CyberSec Guru",
        "url": "https://thecybersecguru.com/analysis/hashicorp-ci-breach-github-bot-tokens/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/en/item-tech-news-7.html"
     },
     {
      "id": "item-tech-news-8",
@@ -5783,7 +5924,8 @@
        "title": "Change Log | DeepSeek API Docs",
        "url": "https://api-docs.deepseek.com/updates/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/en/item-tech-news-8.html"
     },
     {
      "id": "item-tech-news-9",
@@ -5831,7 +5973,8 @@
        "title": "OpenRouter drops 3 providers after Dragos canary test | AFeng Blog",
        "url": "https://afengblog.com/en/blog/openrouter-drops-providers-dragos-canary-prompt-theft.html"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/en/item-tech-news-9.html"
     },
     {
      "id": "item-tech-news-10",
@@ -5875,7 +6018,8 @@
        "title": "Nate on X: \"PeachSim is a new clean-room iOS and Android ...",
        "url": "https://x.com/natebirdman/status/2132528755088482614"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/en/item-tech-news-10.html"
     },
     {
      "id": "item-tech-news-11",
@@ -5919,7 +6063,8 @@
        "title": "MacBooks can feel what you type: read keystrokes ... | Hacker News",
        "url": "https://news.ycombinator.com/item?id=50896804"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/en/item-tech-news-11.html"
     },
     {
      "id": "item-tech-news-12",
@@ -5959,7 +6104,8 @@
        "title": "Meet Skydive - OpenAI",
        "url": "https://openai.com/index/meet-skydive/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/en/item-tech-news-12.html"
     },
     {
      "id": "item-tech-news-13",
@@ -5995,7 +6141,8 @@
        "title": "A quote from Sarah Drasner - simonwillison.net",
        "url": "https://simonwillison.net/2026/Dec/14/sarah-drasner/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/en/item-tech-news-13.html"
     },
     {
      "id": "item-tech-news-14",
@@ -6027,7 +6174,8 @@
        "title": "Inference Compilation and Universal Probabilistic Programming",
        "url": "https://arxiv.org/abs/1610.09900"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/en/item-tech-news-14.html"
     },
     {
      "id": "item-tech-news-15",
@@ -6058,7 +6206,8 @@
       "logistics",
       "Kodiak AI"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/en/item-tech-news-15.html"
     },
     {
      "id": "item-tech-news-16",
@@ -6106,7 +6255,8 @@
        "title": "RUSTSEC-2026-0675: ecdsa: P-521 prehash signing reuses the ...",
        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0675.html"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/en/item-tech-news-16.html"
     },
     {
      "id": "item-tech-news-17",
@@ -6137,7 +6287,8 @@
       "AI model release",
       "multi-view reconstruction"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/en/item-tech-news-17.html"
     },
     {
      "id": "item-tech-news-18",
@@ -6181,7 +6332,8 @@
        "title": "Apple Intelligence Coming to China With iOS 27.3 | The Apple Post",
        "url": "https://www.theapplepost.com/2026/10/31/73757/apple-intelligence-finally-coming-to-china-in-december-with-ios-27-3/"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-15/en/item-tech-news-18.html"
     }
    ],
    "source_counts": [
@@ -6202,7 +6354,8 @@
   {
    "date": "2026-12-14",
    "lang": "zh",
-   "url": "/2026/12/14/summary-zh.html",
+   "url": "https://ziancube.github.io/AINews/p/2026-12-14/zh/",
+   "legacy_url": "/2026/12/14/summary-zh.html",
    "total": 76,
    "selected": 8,
    "items": [
@@ -6252,7 +6405,8 @@
        "title": "GitHub - AsahiLinux/asahi-audio: Userspace audio for Asahi Linux About — Gravity Linux GitHub - AsahiLinux/speakersafetyd: Rust speaker safety ... Gravity Linux — Linux for modern Apple Silicon Macs Support for M4 Class Macs with Vulkan 1.4; Significant M5 ... Gravity Linux brings Vulkan 1.4 and AAA · 168 HN comments | Zeli",
        "url": "https://github.com/AsahiLinux/asahi-audio"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-14/zh/item-tech-news-1.html"
     },
     {
      "id": "item-tech-news-2",
@@ -6292,7 +6446,8 @@
        "title": "Polish developer turns hometown into 144 km² 3D game using old Echo Dot — The Factum",
        "url": ""
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-14/zh/item-tech-news-2.html"
     },
     {
      "id": "item-tech-news-3",
@@ -6336,7 +6491,8 @@
        "title": "yzddmr6/onepluspad-2pro-macos: Ports macOS to the OnePlus Pad ...",
        "url": "https://gitnova.dev/en/r/yzddmr6/onepluspad-2pro-macos"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-14/zh/item-tech-news-3.html"
     },
     {
      "id": "item-tech-news-4",
@@ -6372,7 +6528,8 @@
        "title": "豆包手机系统级智能体今晚下线！努比亚M153/NaviX Ultra用户速领补偿_...",
        "url": "https://www.sohu.com/a/1114591232_122066679"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-14/zh/item-tech-news-4.html"
     },
     {
      "id": "item-tech-news-5",
@@ -6402,7 +6559,8 @@
       "browser automation",
       "video recording"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-14/zh/item-tech-news-5.html"
     },
     {
      "id": "item-tech-news-6",
@@ -6433,7 +6591,8 @@
       "3D modeling",
       "hands-on"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-14/zh/item-tech-news-6.html"
     },
     {
      "id": "item-tech-news-7",
@@ -6473,7 +6632,8 @@
        "title": "How to use CSS - in - JS libraries",
        "url": "https://nextjs.org/docs/app/guides/css-in-js"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-14/zh/item-tech-news-7.html"
     },
     {
      "id": "item-tech-news-8",
@@ -6513,7 +6673,8 @@
        "title": "xsync.Map Still Leads Go's Rewritten sync.Map on Populated Maps",
        "url": "https://news.lavx.hu/article/xsync-map-still-leads-go-s-rewritten-sync-map-on-populated-maps"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-14/zh/item-tech-news-8.html"
     }
    ],
    "source_counts": [
@@ -6534,7 +6695,8 @@
   {
    "date": "2026-12-14",
    "lang": "en",
-   "url": "/2026/12/14/summary-en.html",
+   "url": "https://ziancube.github.io/AINews/p/2026-12-14/en/",
+   "legacy_url": "/2026/12/14/summary-en.html",
    "total": null,
    "selected": 8,
    "items": [
@@ -6584,7 +6746,8 @@
        "title": "GitHub - AsahiLinux/asahi-audio: Userspace audio for Asahi Linux About — Gravity Linux GitHub - AsahiLinux/speakersafetyd: Rust speaker safety ... Gravity Linux — Linux for modern Apple Silicon Macs Support for M4 Class Macs with Vulkan 1.4; Significant M5 ... Gravity Linux brings Vulkan 1.4 and AAA · 168 HN comments | Zeli",
        "url": "https://github.com/AsahiLinux/asahi-audio"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-14/en/item-tech-news-1.html"
     },
     {
      "id": "item-tech-news-2",
@@ -6624,7 +6787,8 @@
        "title": "Polish developer turns hometown into 144 km² 3D game using old Echo Dot — The Factum",
        "url": ""
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-14/en/item-tech-news-2.html"
     },
     {
      "id": "item-tech-news-3",
@@ -6664,7 +6828,8 @@
        "title": "yzddmr6/onepluspad-2pro-macos: Ports macOS to the OnePlus Pad ...",
        "url": "https://gitnova.dev/en/r/yzddmr6/onepluspad-2pro-macos"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-14/en/item-tech-news-3.html"
     },
     {
      "id": "item-tech-news-4",
@@ -6704,7 +6869,8 @@
        "title": "豆包手机系统级智能体服务今晚下线，消息称努比亚 M153 及 NaviX Ultr...",
        "url": "https://www.ithome.com/1/041/493.htm"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-14/en/item-tech-news-4.html"
     },
     {
      "id": "item-tech-news-5",
@@ -6734,7 +6900,8 @@
       "browser automation",
       "video recording"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-14/en/item-tech-news-5.html"
     },
     {
      "id": "item-tech-news-6",
@@ -6765,7 +6932,8 @@
       "3D modeling",
       "hands-on"
      ],
-     "refs": []
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-14/en/item-tech-news-6.html"
     },
     {
      "id": "item-tech-news-7",
@@ -6801,7 +6969,8 @@
        "title": "How to use CSS - in - JS libraries",
        "url": "https://nextjs.org/docs/app/guides/css-in-js"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-14/en/item-tech-news-7.html"
     },
     {
      "id": "item-tech-news-8",
@@ -6837,7 +7006,8 @@
        "title": "xsync.Map Still Leads Go's Rewritten sync.Map on Populated Maps",
        "url": "https://news.lavx.hu/article/xsync-map-still-leads-go-s-rewritten-sync-map-on-populated-maps"
       }
-     ]
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-14/en/item-tech-news-8.html"
     }
    ],
    "source_counts": [
