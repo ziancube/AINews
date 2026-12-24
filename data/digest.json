@@ -1,6 +1,1392 @@
 {
- "generated_at": "2026-12-23T00:37:19+00:00",
+ "generated_at": "2026-12-24T00:36:34+00:00",
  "days": [
+  {
+   "date": "2026-12-24",
+   "lang": "zh",
+   "url": "https://ziancube.github.io/AINews/p/2026-12-24/zh/",
+   "legacy_url": "/2026/12/24/summary-zh.html",
+   "total": 114,
+   "selected": 17,
+   "items": [
+    {
+     "id": "item-tech-news-1",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 8.0,
+     "title": "普通 Rust 与 CPU SIMD 对标优化 CUDA",
+     "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/",
+     "summary": "Vectorware 博客的一篇文章展示了如何用普通 Rust 配合 CPU SIMD，在特定基准负载上达到与优化 CUDA 实现相当的性能；文章的重点不是发布新的运行时或库，而是演示这种实现路径。讨论区里有人把示例移植到 C++26 的 std::simd，报告两者校验和均为 66468411924，耗时约为 C++ 5.0–5.2 秒、Rust 5.2–5.8 秒。该移植同时指出，Rust 的 portable SIMD 仍需启用 #![feature(portable_simd)]、依赖 nightly，而 std::simd 已进入 C++26 标准。",
+     "source": "hackernews",
+     "author": "solaarphunk",
+     "published": "12月23日 16:29",
+     "discussion": "https://news.ycombinator.com/item?id=51025260",
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "这项比较的直接参照是 CUDASW++ 4.0：Horizon 的早前摘要将该工作描述为“安全 Rust 仅用 std::thread 和 std::simd”就相对这一手工优化 CUDA 库取得 18% 优势的案例 [tool-1-1]。理解其性能论证的一个关键概念是 SIMD 映射——有评论指出 GPU warp 本质上相当于 CPU 的向量单元，因此按 CPU 向量化而非 CUDA 的“每线程即 SIMT lane”模型来组织代码会更自然。另一个前提是工具链现状：Rust 侧的可移植 SIMD 仍需 #![feature(portable_simd)]、只能在 nightly 使用，而 C++26 已把 std::simd 纳入标准，这会影响跨语言复现与可移植性。"
+      },
+      {
+       "title": "复现时的工具链限制",
+       "content": "对想复现该方案的开发者而言，最直接的门槛在工具链：一位评论者将示例移植到 C++26 的 std::simd 后报告，两者校验和相同（66468411924）、耗时相近（C++ 为 5.0–5.2 秒，Rust 为 5.2–5.8 秒），并指出 Rust 版本需启用 #![feature(portable_simd)]、只能在 nightly 编译，而 std::simd 已进入 C++26 标准。若项目必须使用稳定版 Rust，这条可移植 SIMD 路径目前无法直接采用；Rust 文档也说明 portable SIMD 不保证每个操作映射为单条指令，实际性能仍取决于目标平台。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "评论中，shermantanktop 反驳“线程越多越好”的建议，认为线程过多会造成上下文切换抖动，关键是让独立工作块与核心数匹配。JonChesterfield 则强调 GPU warp 本质上就是 CPU 向量单元，按这个模型理解比 CUDA 的 SIMT lane 模型更顺畅。"
+      }
+     ],
+     "tags": [
+      "Rust",
+      "CUDA",
+      "SIMD",
+      "CPU performance",
+      "GPU computing"
+     ],
+     "refs": [
+      {
+       "title": "std::simd - Rust",
+       "url": "https://doc.rust-lang.org/std/simd/index.html"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/zh/item-tech-news-1.html"
+    },
+    {
+     "id": "item-tech-news-2",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "Paged Out 第 10 期发布：短篇技术文章合集",
+     "url": "https://pagedout.institute/download/PagedOut_010.pdf",
+     "summary": "Paged Out 第 10 期已以 PDF 形式发布，收录多篇短篇技术文章，主题包括 Windows 命名空间、跨语言命令行解析、世嘉 Genesis 游戏中伪随机数生成器的缺陷以及椭圆曲线。该期是技术爱好者杂志的合集，不是某个产品版本、标准或政策变更。Hacker News 讨论中的读者称其中若干一页文章很有教学价值，并特别提到跨语言命令行解析和 PRNG 分析。",
+     "source": "hackernews",
+     "author": "Lobsters",
+     "published": "12月23日 20:57",
+     "discussion": "https://news.ycombinator.com/item?id=51028780",
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "Paged Out! 是一本免费的实验性技术杂志，采用“一篇文章一页”的格式，内容覆盖编程技巧、黑客与安全、复古和现代计算机、电子学与 demoscene 等。其投稿也按这种非传统版式组织，因此第 10 期呈现的是一组短小、独立的技术文章，而非围绕单一主题的长篇报道。"
+      },
+      {
+       "title": "影响",
+       "content": "对系统程序员而言，其中关于 Windows 命名空间的讨论有直接参考价值：评论指出 `\\\\?\\` 扩展长度前缀可用于多数但非全部 Win32 文件 API，因此在移动 DLL 或调用 `LoadLibrary` 等场景中应按具体 API 验证路径处理。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "有评论者称，从这期中几篇一页文章学到的计算机知识比过去一个月在 Hacker News 上还多；也有人把《Command Line Parsing as a Cross-Language Idiom》称为“宝石”并表示要背下来。另有读者指出，关于世嘉 Genesis《Monopoly》PRNG 的文章提到无法掷出 (2,2) 和 (3,3)，但这不影响掷出对子或进出监狱的概率比例，并有人希望这类由真人创作的怪异小杂志不要被 AI 内容取代。"
+      }
+     ],
+     "tags": [
+      "systems programming",
+      "programming languages",
+      "random number generation",
+      "elliptic curves",
+      "technical zine"
+     ],
+     "refs": [
+      {
+       "title": "Paged Out !",
+       "url": "https://pagedout.institute/"
+      },
+      {
+       "title": "Writing Articles ⁂ Paged Out !",
+       "url": "https://pagedout.institute/?page=writing.php"
+      },
+      {
+       "title": "Paged Out ! Institute | LinkedIn",
+       "url": "https://www.linkedin.com/company/paged-out"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/zh/item-tech-news-2.html"
+    },
+    {
+     "id": "item-tech-news-3",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "Shellvetica：把字体变成交互式 Shell 的创意项目",
+     "url": "https://eieio.games/shellvetica/",
+     "summary": "Shellvetica 是一个创意编程项目，把 TrueType 字体做成可交互的、类似 shell 的环境，并在浏览器中提供演示。它看起来能接受命令并显示输出，但本质上是伪装成 shell 的响应式数据模型，而不是执行真实系统命令的终端。有评论者称该项目未使用 HarfBuzz 或 WebAssembly；现有材料没有给出更具体的实现细节。演示对输入格式有要求：常规换行可能不生效，单行命令可以正常工作。",
+     "source": "hackernews",
+     "author": "Lobsters",
+     "published": "12月23日 17:13",
+     "discussion": "https://news.ycombinator.com/item?id=51025885",
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "TrueType/OpenType 字体可以通过字形替换（如连字和上下文替换）把特定字符序列显示成不同字形，而无需在字体内运行通用脚本。Shellvetica 利用的就是这一机制：当输入匹配到命令时，字体会把该字符序列渲染成命令及对应输出，项目页面称其支持 cut、grep、ed 等基础 Unix 操作。因此它呈现的是字体层面的模拟交互，而不是一个通用的 shell 或脚本运行时。"
+      },
+      {
+       "title": "使用提示",
+       "content": "想上手的人应把命令写成单行：有评论者用普通换行执行 `echo hi > example.txt` 后读取失败，改用 `echo hi > art/example.txt; cd art; cat example.txt` 这类分号串联写法才成功。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "评论者大多把它当作有趣的技术演示：有人称其“疯狂”，也有人追问字体如何实现脚本化。xg15 描述了它的响应式特性——修改上游的 `echo foo` 或重定向文件名，下游输出会立即更新；pimlottc 则报告了换行输入导致重定向失败、改用单行后成功的使用经验。"
+      }
+     ],
+     "tags": [
+      "TrueType fonts",
+      "shell emulation",
+      "font shaping",
+      "browser demos",
+      "creative coding"
+     ],
+     "refs": [
+      {
+       "title": "The Shellvetica Font Operating System - eieio.games",
+       "url": "https://eieio.games/shellvetica/"
+      },
+      {
+       "title": "Shellvetica | Hacker News",
+       "url": "https://news.ycombinator.com/item?id=51025885"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/zh/item-tech-news-3.html"
+    },
+    {
+     "id": "item-tech-news-4",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "逆向工程 1980 年代播放圣诞曲的微型芯片",
+     "url": "http://www.righto.com/2021/12/reverse-engineering-tiny-1980s-chip.html",
+     "summary": "一篇最初发表于 2021 年的文章此次以 Hacker News 条目形式出现，对一颗用于播放圣诞曲调的 1980 年代微型芯片进行逆向分析，面向对硬件拆解和嵌入式系统感兴趣的读者。它属于回顾性技术写作，而非新产品或新发现；由于原始正文未随条目提供，芯片型号、厂商及具体电路测量结果均无法核实。",
+     "source": "hackernews",
+     "author": "hasheddan",
+     "published": "12月23日 20:02",
+     "discussion": "https://news.ycombinator.com/item?id=51028154",
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "这类芯片把一段固定旋律的音符和控制逻辑直接固化在硅片上，属于用途单一的定制芯片，常见于音乐贺卡、电子门铃等廉价消费产品。2021 年的这篇逆向工程文章从芯片的版图和逻辑结构入手，还原它如何用极少的晶体管产生圣诞旋律。评论中有人提到，设计者用移位寄存器来节省晶体管，芯片上还保留着测试用的连接点。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "评论区里，一位软件从业者表示这类微型器件的隐藏复杂度令人着迷，并提到芯片用移位寄存器节省晶体管、还带有测试连接点，同时猜测 1980 年代的设计可能采用手工版图。其他评论者则分享了同类音频贺卡芯片被改装为电子茶蜡闪烁控制器、俄罗斯电子俱乐部的音乐门铃以及汽车开门提示音等经历。"
+      }
+     ],
+     "tags": [
+      "hardware reverse engineering",
+      "vintage chips",
+      "embedded systems",
+      "silicon teardown"
+     ],
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/zh/item-tech-news-4.html"
+    },
+    {
+     "id": "item-tech-news-5",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "Firecracker 与 gVisor 的 AI Agent 沙箱隔离对比",
+     "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+     "summary": "E2B 发布了一篇面向 AI agent 沙箱构建者的技术对比，聚焦 Firecracker 与 gVisor 在隔离、性能和运维上的取舍。由于提供的材料没有原文正文，文章自身的测试方法和结论无法核实；可用的技术细节主要来自 Hacker News 讨论。讨论中，tptacek 认为 Firecracker 因向多租户工作负载暴露更少的共享内核而隔离更强，而其他实践者报告 gVisor 的运维摩擦较低、性能开销则随负载从约 5% 到 2–2.6 倍不等。该文属于厂商关联来源，不能替代独立基准测试。",
+     "source": "hackernews",
+     "author": "rtam07",
+     "published": "12月23日 19:56",
+     "discussion": "https://news.ycombinator.com/item?id=51028083",
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "Firecracker 通过硬件虚拟化给不可信代码一个独立的 guest 内核，gVisor 则在用户态用 Go 实现内核来拦截系统调用；两者防御的故障类型和付出的成本并不相同。Fly.io 自 2020 年起公开讨论工作负载隔离并最终选用 Firecracker，其后的对比材料也把这一区别作为核心。"
+      },
+      {
+       "title": "影响",
+       "content": "对在多租户环境中运行不可信 agent 代码的团队，运行时选择会直接改变隔离边界与任务延迟；讨论中的差异表明应先用自身工作负载对 gVisor、Firecracker 或 Kata 做基准测试，再决定是否接受相应开销。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "HN 讨论的核心分歧在于隔离强度与性能开销的优先级：tptacek 认为 Firecracker 的共享内核更少、隔离更强，tomp 也推荐 Firecracker 并称其支持快速迁移和 Docker-in-Docker。smashed 报告 gVisor 在其上千次容器创建/销毁测试中问题最少且约慢 5%，Sinidir 则在 Python 测试套件中测到 gVisor 慢 2–2.6 倍并改用 Kata；这些数字来自各自环境，不能直接横向比较。"
+      }
+     ],
+     "tags": [
+      "sandboxing",
+      "Firecracker",
+      "gVisor",
+      "AI agents",
+      "virtualization"
+     ],
+     "refs": [
+      {
+       "title": "Sandboxing and Workload Isolation · The Fly Blog",
+       "url": "https://fly.io/blog/sandboxing-and-workload-isolation/"
+      },
+      {
+       "title": "Firecracker vs gVisor: How Each Isolates Untrusted Code, and ...",
+       "url": "https://fly.io/learn/firecracker-vs-gvisor/"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/zh/item-tech-news-5.html"
+    },
+    {
+     "id": "item-tech-news-6",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "Claude Code 作者称 Claude 已编写 Anthropic 近 100% 的合并代码",
+     "url": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
+     "summary": "Claude Code 作者 Boris Cherny 在 12 月 21 日的博文中称，Claude Code 于 2025 年 2 月发布时，Claude 只编写了 Anthropic 合并代码中的低个位数百分比；十五个月后这一比例超过 80%，而“如今”已接近 100%，他本人一年多以来自述没有手写过一行代码。他还称团队早期制定的六个月路线图需要 4–6 个月才能完成，之后依次缩短到 2–3 个月和一个月，如今已放弃长期路线图，转而改进迭代流程、确定下一步要构建什么。以上均为 Cherny 的自述数据，引文未说明“由 Claude 编写”的统计口径，也没有独立验证或方法论披露，Simon Willison 的摘录同样只呈现了这段引文。",
+     "source": "rss",
+     "author": "Simon Willison",
+     "published": "12月23日 10:29",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景：从低个位数到接近全部",
+       "content": "Claude Code 是 Anthropic 的智能体编程工具，2025 年 2 月上线；按照 Cherny 自己的回顾，它刚推出时 Claude 只贡献了 Anthropic 合并代码的低个位数百分比，此后这一比例在约 22 个月里被推到接近 100%。这类比例属于 Anthropic 内部自报数据，没有公开的统计口径或独立审计；Fortune 在 2026 年 1 月就报道过 Cherny 与 OpenAI 的 Roon 声称 AI 已写出“100% 的代码”，可见该说法已反复出现，但始终缺少可核查的方法说明。"
+      },
+      {
+       "title": "对开发者的含义",
+       "content": "对使用 Claude Code 的团队而言，这提供了一个厂商内部采用率的参考点，但由于统计方式和审核环节未公开——例如生成后经人工修改的代码如何计入、测试与重构是否包含在内——它不能被直接当作可比的团队生产力基准；若要据此评估自身采用程度，需要先明确自己的度量口径。"
+      }
+     ],
+     "tags": [
+      "AI coding agents",
+      "Claude Code",
+      "software engineering productivity",
+      "AI-generated code",
+      "developer tooling"
+     ],
+     "refs": [
+      {
+       "title": "Top engineers at Anthropic, OpenAI say AI now writes 100% of ...",
+       "url": "https://fortune.com/2026/01/29/100-percent-of-code-at-anthropic-and-openai-is-now-ai-written-boris-cherny-roon/"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/zh/item-tech-news-6.html"
+    },
+    {
+     "id": "item-tech-news-7",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "Quanta 报道某旗舰假说被证伪，具体细节尚未披露",
+     "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/",
+     "summary": "Quanta Magazine 于 2026 年 12 月发布标题为《Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling》的文章，称理论计算机科学中一个被称作“旗舰假说”的命题已被证伪。但当前提供的条目只有标题、发布时间和指向 Lobste.rs 评论页的链接，正文内容缺失，因此被证伪的假说名称、证明作者、论文或预印本出处、证明方法与形式化验证状态均无从确认。报道也未说明该结果是否经过同行评审，故目前只能视为一则媒体标题层面的说法，而非可核实的研究结论，其理论影响与对相关领域的实际后果尚无法评估。",
+     "source": "rss",
+     "author": "Lobsters",
+     "published": "12月23日 05:52",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景：ETH 是什么",
+       "content": "ETH（Exponential Time Hypothesis，指数时间假设）是计算复杂性理论中用来刻画困难问题可解性的核心假设之一，许多算法下界和问题难度结论都建立在它之上。Quanta 的报道将其称为“永久性推翻”，并称这一新发现动摇了该假设的基础；这意味着相关结论的前提需要重新检验。"
+      }
+     ],
+     "tags": [
+      "theoretical computer science",
+      "research results",
+      "computer science",
+      "academic research"
+     ],
+     "refs": [
+      {
+       "title": "Disproof of a Flagship Hypothesis Leaves ... | Quanta Magazine",
+       "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/zh/item-tech-news-7.html"
+    },
+    {
+     "id": "item-tech-news-8",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "Cloudflare 推出 TEPD 多模态推理拆分架构",
+     "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+     "summary": "Cloudflare 在 Workers AI 上为其开放权重多模态大模型引入 tokenize-encode-prefill-decode（TEPD）拆分架构，把 tokenization 和视觉编码从 prefill/decode 中独立出来，使各阶段可按 CPU 与 GPU 资源分别扩缩容。该架构已在 DeepSeek-V4.1-Flash-1214 上实现并完成基准测试；Cloudflare 称生产环境中 p95 首 token 延迟降低 51.9%，每秒处理的提示 token 数提高 24.2%，tokenizer 服务全部运行在 CPU 上，仅用四个单 GPU 编码器副本支撑整个生产部署。Cloudflare 表示将把该架构应用到其服务上的所有模型，但目前给出的生产数据仅针对这一 DeepSeek 部署。",
+     "source": "rss",
+     "author": "Cloudflare Blog",
+     "published": "12月23日 20:11",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "此前 Workers AI 采用 prefill-decode（PD）拆分，将计算密集的 prefill 与内存密集的 decode 分开扩缩容，以匹配实时流量。TEPD 在此基础上再把 CPU 上的 tokenization 与 GPU 上的视觉编码拆成独立服务，避免大请求排队、编码器占用 KV cache 显存，以及编码器故障波及整个 prefill pod。"
+      },
+      {
+       "title": "影响",
+       "content": "对使用 Workers AI 多模态模型的调用方而言，Cloudflare 报告的首 token 延迟和提示吞吐收益目前来自 DeepSeek-V4.1-Flash-1214 的生产部署，其他模型尚待推广验证。对自建推理栈的团队，文章给出的具体做法是不只拆 prefill/decode：tokenization 的 CPU 瓶颈、视觉编码器的 GPU 显存占用和故障隔离都需要独立扩缩容，并配合图像元数据、图像嵌入和 KV cache 复用。"
+      }
+     ],
+     "tags": [
+      "LLM inference",
+      "disaggregation",
+      "serverless AI",
+      "multimodal LLMs",
+      "performance optimization"
+     ],
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/zh/item-tech-news-8.html"
+    },
+    {
+     "id": "item-tech-news-9",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "Claude 5.6 结构化 JSON 输出不再保证，失败仍计费",
+     "url": "https://www.notebookcheck.net/Anthropic-announced-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+     "summary": "Notebookcheck 报道称，Anthropic 更新后的结构化输出文档显示，版本号高于 Claude 5.5 的模型（包括 Claude 5.6）可能无法按指定 JSON 模式输出，失败响应仍会照常计费；Claude 5.5 等模型不受影响。Claude 5.6 模式匹配失败时，直连 API 仍返回 HTTP 200，并通过 schema_enforcement_failed 标记失败，官方 SDK 不会自动重试。部分未返回给用户的输出 token 也会计费，Anthropic 建议将 max_tokens 设为预期输出 token 数（含思考 token）的约两倍，以降低输出被截断的风险。",
+     "source": "telegram",
+     "author": "zaihuapd",
+     "published": "12月23日 06:15",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "结构化输出是一种 API 能力：调用方提供 JSON Schema，要求模型按该模式返回可解析的数据；Claude 5.5 等较早模型仍沿用这一保证。Horizon 12 月 22 日摘要曾报道，Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6，定价与前代相同，并向订阅用户提供两倍使用额度。"
+      },
+      {
+       "title": "影响",
+       "content": "对使用 Claude 5.6 的开发者而言，HTTP 200 不再足以证明输出符合指定模式，调用方需要检查 schema_enforcement_failed 并自行实现重试，同时为失败响应和未返回的输出 token 预留费用；Anthropic 还建议把 max_tokens 设到预期输出（含思考 token）约两倍以减少截断。"
+      }
+     ],
+     "tags": [
+      "Anthropic",
+      "Claude API",
+      "structured outputs",
+      "JSON schema",
+      "API billing"
+     ],
+     "refs": [
+      {
+       "title": "Anthropic announces Claude 5 . 6 kills guaranteed JSON outputs and...",
+       "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
+      },
+      {
+       "title": "2026-12-22 — Anthropic releases Claude Opus 5.6 and Sonnet 5.6 under tighter guardrails",
+       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/zh/item-tech-news-9.html"
+    },
+    {
+     "id": "item-tech-news-10",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "中国发布汽车强制性国标：关键功能须保留实体操纵件",
+     "url": "https://mp.weixin.qq.com/s/cPX_HswsICoI9qaVDc4TRQ",
+     "summary": "市场监管总局批准发布一项汽车强制性国家标准，要求 M、N 类汽车的转向灯、危险警告信号灯、喇叭、挡位、刮水器、除霜除雾、后雾灯、车载事故紧急呼叫系统（AECS）及电动汽车驱动系统电源切断等关键功能必须保留实体操纵件。该标准将于 2027 年 7 月 1 日起实施，其制定背景包括车载大屏卡顿、黑屏等失效风险。标准还要求故障和警报信息始终位于显示首层，并新增动力电池荷电状态、自动紧急制动关闭及故障等统一标志。",
+     "source": "telegram",
+     "author": "zaihuapd",
+     "published": "12月23日 10:35",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "这一标准的背景是座舱功能近年大量向中控大屏集中：转向灯、挡位、刮水器、喇叭等原本由独立拨杆或按键完成的操作，被整合进触控界面，而一旦屏幕卡顿或黑屏，这些操作就可能失去入口。此次发布的是强制性国家标准而非推荐性标准，适用于 M、N 类汽车，并将实施日期定在 2027 年 7 月 1 日。"
+      },
+      {
+       "title": "影响",
+       "content": "从 2027 年 7 月 1 日起，相关车企需要为这些关键功能提供实体操纵件，不能只依赖车载屏幕，同时还要调整故障和警报信息的显示层级，并采用新增的统一标志。"
+      }
+     ],
+     "tags": [
+      "automotive",
+      "regulation",
+      "human-machine-interface",
+      "safety",
+      "embedded-systems"
+     ],
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/zh/item-tech-news-10.html"
+    },
+    {
+     "id": "item-tech-news-11",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "智谱 GLM-5.4 在 Hugging Face 开源，采用 Loop Transformer 架构",
+     "url": "http://z.ai/",
+     "summary": "据 Telegram 频道「智华盘点」消息，截至 12 月 23 日，智谱（Z.ai）已在 Hugging Face 上线 GLM-5.4，这是其首个基于 Loop Transformer 架构的旗舰模型。官方称其智能水平可对标 2 万亿至 3 万亿参数模型，但该说法目前仅为厂商声明，尚无公开基准测试或第三方评测佐证。部署方面，本地推理支持 SGLang、vLLM、TokenSpeed 和 Transformers，也可直接调用 Z.ai 平台 API；Hugging Face Jobs 则支持微调、批量推理、跑基准测试以及生成 4-bit 量化版本。官方将其定位为「泛化编程」的起点，即以代码为底座覆盖更广泛的任务。",
+     "source": "telegram",
+     "author": "zaihuapd",
+     "published": "12月23日 14:53",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景：Loop Transformer 与 750B 底座",
+       "content": "Loop Transformer 的核心思路是让模型的中间层重复执行多轮计算：在不直接增加参数量的情况下，用更多计算换取更高的有效深度。外部报道显示，智谱是在已有的 GLM-5 基础上继续训练，让中间 28 层循环执行两遍，从而形成 750B 规模的循环架构，以避免从头预训练超大模型；这也解释了官方为何用“对标 2–3 万亿参数模型”来描述 GLM-5.4，不过这一对标目前仍是厂商说法。"
+      },
+      {
+       "title": "对使用者的影响",
+       "content": "对需要私有化部署的团队而言，GLM-5.4 同时覆盖 SGLang、vLLM、TokenSpeed 与 Transformers 四条推理路径，并在 Hugging Face Jobs 上提供微调与 4-bit 量化流程，迁移与试跑成本较低。但由于「对标 2–3 万亿参数模型」缺乏可核验的基准数据，在把现有大模型替换为 GLM-5.4 之前，仍应在自身任务上独立评测。"
+      }
+     ],
+     "tags": [
+      "LLM",
+      "open-source AI",
+      "Zhipu GLM",
+      "Loop Transformer",
+      "model deployment"
+     ],
+     "refs": [
+      {
+       "title": "Zhipu AI releases GLM - 5 . 4 , the first to adopt the Loop Transformer ...",
+       "url": "https://www.starhot.space/items/ut12axkcv1cy63u9rm5ot2krg"
+      },
+      {
+       "title": "Two Labs Built Looping Into LLM Foundations Within 72 Hours...",
+       "url": "https://yage.ai/share/loop-transformer-glm54-inkling2mini-en-20261125.html"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/zh/item-tech-news-11.html"
+    },
+    {
+     "id": "item-tech-news-12",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "苹果修复证书验证漏洞，影响 27.3.1 前 iOS/macOS",
+     "url": "https://support.apple.com/en-mide/150287",
+     "summary": "苹果于 12 月 21 日发布多个设备系列的系统更新，修复证书验证漏洞 CVE-2026-114015；处于特权网络位置的攻击者可能借此截获网络流量，苹果称已通过改进证书验证机制予以修复。该漏洞影响 27.3.1 之前的 iOS 和 macOS。次日，有 GitHub 用户向 mitmproxy 提交 #8731 号拉取请求，拟加入对该漏洞的支持；该帖还称已出现工具化利用尝试，但这一说法来自二手转述，未获独立确认。",
+     "source": "telegram",
+     "author": "zaihuapd",
+     "published": "12月23日 15:58",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景：证书验证环节",
+       "content": "证书验证是 iOS 与 macOS 在建立 HTTPS 等加密连接前，确认服务器身份是否可信的关键环节；一旦该环节被绕过，处于特权网络位置（例如同一 Wi-Fi 或上游链路）的攻击者就能冒充目标服务器，读取或篡改本应加密的流量。此次涉及的 CVE-2026-114015 属于这一类问题，苹果称已通过改进证书验证机制修复，但现有信息来自一条二手转述的社交平台帖子，未提供触发条件或技术细节。mitmproxy 是一款用于调试和观察网络请求的开源中间人代理，有开发者在更新次日提交 #8731 号拉取请求，希望加入对该漏洞的支持。"
+      },
+      {
+       "title": "实际影响",
+       "content": "对仍停留在 27.3.1 之前 iOS/macOS 版本的用户来说，实际风险是处于同一网络（例如公共 Wi-Fi）中、拥有特权网络位置的攻击者可以借这个证书验证缺陷实施中间人攻击并截获流量；在无法立即升级时，应避免在这类网络上处理敏感数据。mitmproxy 的 #8731 拉取请求显示，相关代理工具正试图适配该漏洞，而苹果目前说明的唯一缓解方式是升级到已改进证书验证机制的最新版本。"
+      }
+     ],
+     "tags": [
+      "Apple",
+      "iOS/macOS security",
+      "CVE-2026-114015",
+      "MitM",
+      "mitmproxy"
+     ],
+     "refs": [
+      {
+       "title": "苹果用户需要注意CVE-2026-114015 - 搞七捻三 - LINUX DO",
+       "url": ""
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/zh/item-tech-news-12.html"
+    },
+    {
+     "id": "item-tech-news-13",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "Nature 称大模型虚构引文会扭曲科学记录",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5UQWNEcVJDVmstcm9WaXpvNGp0dUdBNmtxQjlEdzhMR3JLZ3RlbklPQ25OYU9rZTNrQlBlZHZoMmp5ZC1tdkZoTjEzRXdJVVFYajk3ZWsyVVRjYmUzSDFR?oc=5",
+     "summary": "Nature 发布的内容称，大语言模型的使用会通过虚构引文扭曲科学记录，受影响的是依赖文献的科研与出版环节。该条目目前只提供标题和链接，未给出具体案例、统计数字、涉及学科或已采取的措施，因此影响范围仍不清楚。",
+     "source": "",
+     "author": "",
+     "published": "",
+     "discussion": "",
+     "blocks": [
+      {
+       "title": "背景：引用为何容易被编造",
+       "content": "在科学文献中，引用是读者、审稿人和编辑用以追溯并核验论点来源的凭据，通常带有作者、期刊名、年份、卷页与 DOI 等可查证要素。大语言模型按统计规律生成“看起来像”文献条目的文本，引用格式、标题大小写、作者列表和期刊缩写都是它容易模仿的部分，因此可能产出格式规范、但实际并不存在的条目。Google News 聚合的相关报道提到，在一项实验中，某模型给出的 52 条引用里只有 2 条真实存在。"
+      },
+      {
+       "title": "影响",
+       "content": "对作者、审稿人和期刊而言，引用核验正从形式检查变成必须前置的完整性控制：Nature 对 550 万篇论文的分析发现，LLM 普及后 AI 幻觉引用急升，且不成比例地集中在小型团队和经验较少的作者；另一项预印本估算 2025 年至少有 146,932 条不存在的引用。由于这些错误会进入正式科学记录，投稿和审稿流程需要要求逐条核对参考文献，而不能假定作者已用工具核实。"
+      }
+     ],
+     "tags": [
+      "LLM hallucination",
+      "scientific publishing",
+      "AI reliability",
+      "research integrity",
+      "citations"
+     ],
+     "refs": [
+      {
+       "title": "Google News - News about AI • citations - Overview",
+       "url": "https://news.google.com/stories/CAAqNggKIjBDQklTSGpvSmMzUnZjbmt0TXpZd1NoRUtEd2poOXVUVEVoSDRjbHN3VTZuaTBDZ0FQAQ?hl=en-US&amp;gl=US&amp;ceid=US:en"
+      },
+      {
+       "title": "AI-made citations are polluting published research by...",
+       "url": "https://vibegraveyard.ai/story/hallucinated-citations-scientific-literature-ghostcite/"
+      },
+      {
+       "title": "Large language model use distorts the scientific record with ...",
+       "url": "https://www.nature.com/articles/s41586-026-11457-9"
+      },
+      {
+       "title": "[2605.07723] LLM hallucinations in the wild: Large-scale ...",
+       "url": "https://arxiv.org/abs/2605.07723"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/zh/item-tech-news-13.html"
+    },
+    {
+     "id": "item-tech-news-14",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 6.0,
+     "title": "Show HN：追踪 HN 对 AI 实验室与模型的情感",
+     "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+     "summary": "开发者发布了 Show HN 项目“HN Lab Sentiment”，用图表按时间追踪 Hacker News 对各家 AI 实验室及其模型的情感倾向；该帖获得 324 分和 158 条评论。项目目前可见的信息没有说明评论采样、情感分类或验证方法，因此它更像一个社区情绪仪表盘，而非严格研究。讨论主要集中在 OpenAI 与 Anthropic 的观感差异、按时间段筛选数据，以及模型拒绝执行任务的基准缺失。",
+     "source": "hackernews",
+     "author": "hubraumhugo",
+     "published": "12月23日 17:46",
+     "discussion": "https://news.ycombinator.com/item?id=51026332",
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "这个项目把 Hacker News 评论按 AI 实验室和具体模型分开聚合；页面说明，模型评价与实验室评价是两套指标，因此多数模型得分为正，而多数实验室为负。其情绪分数由 Jev 对评论打分生成，展示内容还包括时间趋势和讨论量。"
+      },
+      {
+       "title": "影响",
+       "content": "对想用这张图比较实验室口碑的读者来说，当前版本更适合作为发现讨论线索的入口；在引用具体差异前，应先确认其评论采样范围、时间过滤和情感判定方式，否则很难判断 OpenAI 与 Anthropic 等曲线差距是否真实。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "评论者对图中 OpenAI 长期不如 Anthropic 的观感感到意外，有人认为 OpenAI 更像普通企业、反而更诚实，也有人希望少一些两家公司互贬、多讨论可替代的开源模型。另有评论质疑各模型提及量自 2023 年以来下降是否符合直觉，建议按时间段筛选，并追问是否存在衡量模型拒绝执行任务的基准。"
+      }
+     ],
+     "tags": [
+      "sentiment-analysis",
+      "AI-labs",
+      "data-visualization",
+      "community-analysis",
+      "show-hn"
+     ],
+     "refs": [
+      {
+       "title": "Hacker News sentiment towards AI labs",
+       "url": "https://www.adriankrebs.ch/hn-lab-sentiment/"
+      },
+      {
+       "title": "HN sentiment and discussion volume for AI models and labs",
+       "url": "https://www.adriankrebs.ch/hn-ai-sentiment/"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/zh/item-tech-news-14.html"
+    },
+    {
+     "id": "item-tech-news-15",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 6.0,
+     "title": "SkyMall 的 IPv4 地址后来去了哪里",
+     "url": "https://quin.fyi/posts/skymall.html",
+     "summary": "这篇文章追溯 SkyMall 的 IPv4 地址在 SkyMall 消失后去了哪里，借此说明早期分配的地址块可以比最初持有它们的公司存活得更久。文章把这类地址块放在破产资产的角度来看，指出 IP 地址的归属并不总是与当前仍在运营的公司名称一致。",
+     "source": "hackernews",
+     "author": "Lobsters",
+     "published": "12月23日 17:58",
+     "discussion": "https://news.ycombinator.com/item?id=51026488",
+     "blocks": [
+      {
+       "title": "背景：IPv4 地址为何能成为破产财产",
+       "content": "IPv4 地址按块分配给具体组织，分配完成后注册记录中的持有者通常不会自动变更，因此公司注销后其名下的地址块仍可能留在区域互联网注册机构的数据库中。由于 IPv4 地址空间有限且可分配资源早已耗尽，这些存量地址块成了有价的、可转让的资产，市场上也出现了专门撮合 IPv4 地址交易的经纪机构。当一个持有地址块的公司进入破产程序时，地址块便和域名、商标一样成为待处置的财产。"
+      },
+      {
+       "title": "影响",
+       "content": "对网络运维人员和破产清算人员来说，查 IP 地址归属不能只看当前公司名；早期 IPv4 块可能仍登记在已不存在或已重整的实体名下，需要沿分配记录和破产处置记录追溯。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "评论者 Scoundreller 补充了加拿大零售商 Dylex 的类似案例：该公司 2001 年破产清算多年后，相关程序在 2019 年前后又被重新启动，以出售仍登记在其名下的约 6.5 万个地址，据称 Equinix 以约 100 万加元购得，用于增加对债权人的分配。ivan888 则指出，这类资产常由非网络专业实体持有，而今天的企业更可能通过云服务商来处理地址获取和管理，不再直接面对这一过程。"
+      }
+     ],
+     "tags": [
+      "IPv4",
+      "internet infrastructure",
+      "IP address allocation",
+      "bankruptcy",
+      "networking history"
+     ],
+     "refs": [
+      {
+       "title": "IPv 4 Mall | LinkedIn",
+       "url": "https://www.linkedin.com/company/ipv4mall"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/zh/item-tech-news-15.html"
+    },
+    {
+     "id": "item-tech-news-16",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 6.0,
+     "title": "特斯拉向私人买家交付首辆无方向盘 Cybercab",
+     "url": "https://www.theverge.com/transportation/1062349/tesla-first-autonomous-cybercab-private-delivery-austin-mkbhd-bet",
+     "summary": "特斯拉称，一辆无方向盘的完全无人驾驶 Cybercab 已从工厂自行驶至得克萨斯州奥斯汀私人买家 Matt Holm 的住所，公司将其称为首辆交付给个人买家的全无人驾驶汽车。报道指出，这也是第二辆自主完成交付的车辆；特斯拉曾承诺这类交付早已成为常态。此次交付还关联特斯拉与 YouTuber Marques “MKBHD” Brownlee 的赌约：若特斯拉在 2027 年前以低于 3 万美元向私人车主交付 Cybercab，Brownlee 将剃头。报道未披露成交价格、技术配置、安全记录或监管许可，且无独立验证。",
+     "source": "rss",
+     "author": "The Verge",
+     "published": "12月23日 21:09",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景：从“常见做法”承诺到一场赌约",
+       "content": "这辆车从工厂自行驶抵车主家的过程，同时牵涉特斯拉早先的公开说法和一场外部赌约。特斯拉曾宣称，车辆从工厂自动驾驶交付到车主手中会成为常规做法，但按 The Verge 的说法，Cybercab 目前仅是第二款实现自行交付的车型。YouTuber 马奎斯·布朗利（MKBHD）此前设赌：若特斯拉能在 2027 年前以低于 3 万美元的价格把 Cybercab 交付给私人车主，他就剃光头；此次交付正是在这一时限前完成。"
+      }
+     ],
+     "tags": [
+      "autonomous driving",
+      "Tesla",
+      "Cybercab",
+      "driverless vehicles",
+      "tech industry"
+     ],
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/zh/item-tech-news-16.html"
+    },
+    {
+     "id": "item-tech-news-17",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 6.0,
+     "title": "Anthropic 发布 Opus 5.6 与 Sonnet 5.6，同时限制数学等敏感领域协助",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+     "summary": "据 The Verge 报道，Anthropic 于本周一同时发布 Claude Opus 5.6 和 Claude Sonnet 5.6，并配套实施了一套限制性防护措施。公司称这两款是迄今公开发布的最强模型，但已禁止 Claude 协助预训练新的 AI 模型，并在生物学和数学等被视为有风险的领域采用其自述为“保守”的防护策略。Anthropic 给出的理由是，数学是现代密码学的基础，它担心模型可能被用来破解维系互联网安全的加密。报道正文为被截断的片段，其中仅留下一句未完整的引述（大意称这让 Opus 5.6 在某些用途上变得无用），因此具体的限制范围、触发条件和基准表现目前无法从现有材料确认。",
+     "source": "rss",
+     "author": "The Verge",
+     "published": "12月23日 15:13",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "12 月 22 日的日报曾报道 Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6，价格与前代持平，订户获得 2 倍用量上限和假期免费重置，并提到此次发布同时伴随着一项保障措施公告（tool-1-1）。更早的 12 月 19 日日报则记录，Anthropic 称将从下一代 Opus 模型开始阻止涉及预训练数据、分词器、模型架构、优化器和扩展规律的研究，届时应用会向用户显示该限制并自动回退到较早的模型，API 开发者可自行选择加入（tool-1-2）。现在这批限制随 Opus 5.6 和 Sonnet 5.6 一同生效，并延伸到生物学、数学等被视为高风险的领域。"
+      },
+      {
+       "title": "实际影响",
+       "content": "Anthropic 在 Opus 5.6 和 Sonnet 5.6 上设置分类器，会把部分数学、生物学和预训练相关查询转交给 Opus 5.5 处理，因此用户即使选择 5.6，也可能拿到旧模型的回答。依赖 5.6 处理这类任务的团队需要准备回退方案并确认实际响应的模型，否则可能在不知情时得到能力不同的输出。"
+      }
+     ],
+     "tags": [
+      "Anthropic",
+      "Claude",
+      "AI safety",
+      "model release",
+      "AI policy"
+     ],
+     "refs": [
+      {
+       "title": "2026-12-22 — Anthropic releases Claude Opus 5.6 and Sonnet 5.6 under tighter guardrails",
+       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      },
+      {
+       "title": "2026-12-19 — Anthropic Reportedly to Block Pretraining Research on Next-Gen Claude Opus",
+       "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/zh/item-tech-news-17.html"
+    }
+   ],
+   "source_counts": [
+    {
+     "name": "hackernews",
+     "count": 7
+    },
+    {
+     "name": "rss",
+     "count": 5
+    },
+    {
+     "name": "telegram",
+     "count": 4
+    },
+    {
+     "name": "other",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "lang": "en",
+   "url": "https://ziancube.github.io/AINews/p/2026-12-24/en/",
+   "legacy_url": "/2026/12/24/summary-en.html",
+   "total": null,
+   "selected": 17,
+   "items": [
+    {
+     "id": "item-tech-news-1",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 8.0,
+     "title": "Ordinary Rust and CPU SIMD challenge optimized CUDA",
+     "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/",
+     "summary": "A Vectorware blog post argues that ordinary Rust code using CPU SIMD can compete with optimized CUDA implementations, presenting CPU vectorization as an alternative for performance-sensitive workloads. The supplied material identifies it as a performance-engineering deep-dive but does not include the post's benchmark hardware, compiler versions, or CUDA baseline details, so the headline comparison is the author's claim rather than an independently verified result.",
+     "source": "hackernews",
+     "author": "solaarphunk",
+     "published": "Dec 23, 16:29",
+     "discussion": "https://news.ycombinator.com/item?id=51025260",
+     "blocks": [
+      {
+       "title": "Why CPU SIMD is being compared with CUDA",
+       "content": "CUDA is Nvidia's GPU programming model, and hand-tuned CUDA libraries are the usual yardstick for highly parallel throughput. The CPU-side lever in this article is SIMD — instructions that apply one operation to several values at once — which commenter JonChesterfield notes is the same underlying idea as a GPU warp, making the two implementations more directly comparable than the CUDA \"thread is a SIMT lane\" model suggests. Horizon's earlier digests of this same post recorded VectorWare's specific claim: safe Rust using only std::thread and std::simd beating the CUDA library CUDASW++ 4.0 by 18%, part of a broader effort to bring Rust's standard library, async/await, threads and SIMD to GPU-native software."
+      },
+      {
+       "title": "Toolchain caveat for adopters",
+       "content": "Developers trying to reproduce the result face a toolchain split: as one commenter noted, the Rust version relies on `#![feature(portable_simd)]` and therefore needs a nightly compiler, while a port to standard C++26 `std::simd` produced the same checksum and ran at comparable speed (5.0–5.2 s versus 5.2–5.8 s for Rust). Rust's portable SIMD maps operations to a reasonable target-specific implementation rather than guaranteeing a single instruction, so matching the reported numbers depends on the target and on compiler codegen rather than on source-level portability alone."
+      },
+      {
+       "title": "Community discussion",
+       "content": "A commenter reported porting the approach to C++26 std::simd and getting the same checksum as the Rust version (66468411924) with comparable timings: 5.0–5.2 s for C++ versus 5.2–5.8 s for Rust, while noting Rust's portable SIMD still requires the nightly-only #![feature(portable_simd)] flag whereas std::simd is in C++26. Another commenter argued that a GPU warp is effectively a CPU vector unit, and others cautioned that simply maximizing thread count can cause context-switch thrash."
+      }
+     ],
+     "tags": [
+      "Rust",
+      "CUDA",
+      "SIMD",
+      "CPU performance",
+      "GPU computing"
+     ],
+     "refs": [
+      {
+       "title": "std::simd - Rust",
+       "url": "https://doc.rust-lang.org/std/simd/index.html"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/en/item-tech-news-1.html"
+    },
+    {
+     "id": "item-tech-news-2",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Paged Out Issue #10 Collects Short Technical Articles",
+     "url": "https://pagedout.institute/download/PagedOut_010.pdf",
+     "summary": "Issue #10 of the technical zine Paged Out is available as a PDF, collecting short computing articles across systems and programming topics. The issue includes pieces on Windows namespaces, command-line parsing as a cross-language idiom, a broken PRNG in Monopoly for the Sega Genesis, and elliptic curves. It is a zine release for software and systems readers rather than a new product or platform change.",
+     "source": "hackernews",
+     "author": "Lobsters",
+     "published": "Dec 23, 20:57",
+     "discussion": "https://news.ycombinator.com/item?id=51028780",
+     "blocks": [
+      {
+       "title": "About Paged Out!",
+       "content": "Paged Out! is a free, experimental technical zine built around a one-article-per-page format, covering programming tricks, hacking, security, retro and modern computers, electronics, and the demoscene. That constraint makes each issue a collection of short, dense pieces rather than long features, which is the context for Issue #10's one-page articles."
+      },
+      {
+       "title": "Community Discussion",
+       "content": "Commenters responded enthusiastically: one said a few one-page articles taught them more about computing than the last month of HN, while another called “Command Line Parsing as a Cross-Language Idiom” a gem worth memorizing. A separate commenter noted that the Monopoly PRNG article’s missing (2,2) and (3,3) rolls do not change the proportion of doubles, and another welcomed the zine’s human-made, non-AI character."
+      }
+     ],
+     "tags": [
+      "systems programming",
+      "programming languages",
+      "random number generation",
+      "elliptic curves",
+      "technical zine"
+     ],
+     "refs": [
+      {
+       "title": "Paged Out !",
+       "url": "https://pagedout.institute/"
+      },
+      {
+       "title": "Writing Articles ⁂ Paged Out !",
+       "url": "https://pagedout.institute/?page=writing.php"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/en/item-tech-news-2.html"
+    },
+    {
+     "id": "item-tech-news-3",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Shellvetica turns a TrueType font into an interactive shell demo",
+     "url": "https://eieio.games/shellvetica/",
+     "summary": "Shellvetica is a browser-based creative-coding project that turns a TrueType font into an interactive, shell-like environment. Commenters report that it implements the demo without HarfBuzz or WebAssembly, and that its commands behave as a reactive data model: editing an earlier `echo` or redirect immediately updates later output. The demo does not accept normal newlines, so working examples must be one-liners, such as `echo hi > art/example.txt; cd art; cat example.txt`; one commenter also notes that the command list claims Python support but questions how a purely functional system handles it.",
+     "source": "hackernews",
+     "author": "Lobsters",
+     "published": "Dec 23, 17:13",
+     "discussion": "https://news.ycombinator.com/item?id=51025885",
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Shellvetica is built on TrueType shaping, the font-rendering step that maps input characters to glyphs and positions them. The project repurposes that mechanism so character sequences matching shell commands render as the commands plus terminal-style output, presenting a Unix-like environment inside the font. Its project page describes Shellvetica as a portable Unix-like operating system that runs in a font and includes familiar tools such as cut, grep, and ed."
+      },
+      {
+       "title": "Impact",
+       "content": "Users trying the browser demo need to adapt commands to its constraints: normal newline-separated input does not work, and at least one reported file-writing example succeeded only as a semicolon-separated one-liner using the demo's `art/` path."
+      },
+      {
+       "title": "Community discussion",
+       "content": "Commenters called the project \"unhinged\" and \"really impressive,\" with one highlighting the reactive model in which changing an earlier command rewrites later output. Another initially thought file writes failed before finding that one-liners worked, while a third noted the absence of HarfBuzz and WebAssembly and pointed to llama.ttf as a related experiment in executing code inside a font."
+      }
+     ],
+     "tags": [
+      "TrueType fonts",
+      "shell emulation",
+      "font shaping",
+      "browser demos",
+      "creative coding"
+     ],
+     "refs": [
+      {
+       "title": "The Shellvetica Font Operating System - eieio.games",
+       "url": "https://eieio.games/shellvetica/"
+      },
+      {
+       "title": "Shellvetica | Hacker News",
+       "url": "https://news.ycombinator.com/item?id=51025885"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/en/item-tech-news-3.html"
+    },
+    {
+     "id": "item-tech-news-4",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Reverse-engineering a tiny 1980s Christmas-tune chip",
+     "url": "http://www.righto.com/2021/12/reverse-engineering-tiny-1980s-chip.html",
+     "summary": "A detailed reverse-engineering write-up examines a tiny 1980s chip that plays Christmas tunes, focusing on how its design uses a shift register to save transistors while still including test connectors. The item is a retrospective 2021 article rather than a new release or product announcement.",
+     "source": "hackernews",
+     "author": "hasheddan",
+     "published": "Dec 23, 20:02",
+     "discussion": "https://news.ycombinator.com/item?id=51028154",
+     "blocks": [
+      {
+       "title": "Why these chips get torn down",
+       "content": "The chip in the article belongs to the class of low-cost melody parts used in audio greeting cards and similar novelties, where a fixed tune is implemented directly in dedicated logic rather than stored as firmware. Such parts typically ship without usable public documentation, so understanding exactly how they produce a tune means reconstructing the circuit from the silicon itself — the exercise the write-up walks through, including details such as a shift register used to economize on transistors. Readers in the discussion note that these same greeting-card chips have been repurposed for other jobs, such as controlling the flicker rate of electronic tea lights and building music doorbells."
+      },
+      {
+       "title": "Impact",
+       "content": "For hardware reverse-engineering practitioners, the write-up serves as a concrete case study of how a low-cost 1980s audio chip traded logic for transistors and where test structures appear. Community reports that similar chips drive tea-light flicker and music doorbells suggest reuse beyond greeting cards, but those uses are anecdotal rather than documented compatibility guarantees."
+      },
+      {
+       "title": "Community discussion",
+       "content": "Commenters traded examples of repurposing these chips: one says greeting-card audio chips are often used to control the frequency of flicker in electronic tea lights, while another recalls building music doorbells with them in a Russian electronics club. A software-minded commenter focused on the design’s hidden complexity, pointing to the shift register and test connectors and questioning whether the engineering effort was disproportionate to the chip’s selling price."
+      }
+     ],
+     "tags": [
+      "hardware reverse engineering",
+      "vintage chips",
+      "embedded systems",
+      "silicon teardown"
+     ],
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/en/item-tech-news-4.html"
+    },
+    {
+     "id": "item-tech-news-5",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Firecracker vs. gVisor for AI Agent Sandboxes: Practitioner Tradeoffs",
+     "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+     "summary": "E2B published a resource-page comparison of Firecracker microVMs and gVisor as isolation layers for AI agent sandboxes, framing the choice around isolation strength, performance overhead, and operational cost. No article text was retrievable from the source, so the concrete specifics here come from the attached Hacker News thread rather than the page itself, and the article's own benchmarks and recommendations could not be verified. The page comes from a sandbox vendor, so its framing should be read alongside independent measurements.",
+     "source": "hackernews",
+     "author": "rtam07",
+     "published": "Dec 23, 19:56",
+     "discussion": "https://news.ycombinator.com/item?id=51028083",
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Firecracker and gVisor isolate untrusted code by different mechanisms: Firecracker runs a workload inside a hardware-virtualized microVM with its own guest kernel, while gVisor intercepts the workload's system calls in a user-space kernel written in Go, so the two defend against different failures at different costs. Firecracker is the virtualization engine behind Amazon's Lambda and Fargate services, which is why its isolation properties are frequently cited in sandboxing debates. The comparison applies this longstanding isolation tradeoff specifically to AI agent sandboxes."
+      },
+      {
+       "title": "Why the tradeoff matters in practice",
+       "content": "The thread shows the decision is workload-dependent rather than settled: one commenter measured gVisor at roughly 2-2.6x slower than unsandboxed runc on a 805-test Python suite with 4 workers (47-61 s vs 23 s), while another reported only about 5% overhead across hundreds of container create/destroy runs on multiple runtimes. Teams picking a sandbox runtime for agents should benchmark their own workload before committing, since the reported gVisor penalty ranges from near-negligible to more than double."
+      },
+      {
+       "title": "Practitioner debate",
+       "content": "Commenters split on the isolation argument: tptacek argues Firecracker exposes less shared kernel than gVisor's most common deployment mode (\"essentially weaponized user-mode Linux\") and is therefore more isolated, but notes Firecracker deployments need bare metal or similar infrastructure. smashed counters that among security-enhanced runtimes gVisor caused the least trouble, with Kata requiring significant adaptation before becoming stable, and Sinidir reports choosing Kata over gVisor for its lower overhead while citing better isolation; tomp advocates Firecracker, citing sub-0.5 s live migration of running sandboxes, Docker-in-Docker support, and its use in AWS Lambda."
+      }
+     ],
+     "tags": [
+      "sandboxing",
+      "Firecracker",
+      "gVisor",
+      "AI agents",
+      "virtualization"
+     ],
+     "refs": [
+      {
+       "title": "Sandboxing and Workload Isolation · The Fly Blog",
+       "url": "https://fly.io/blog/sandboxing-and-workload-isolation/"
+      },
+      {
+       "title": "Firecracker vs gVisor: How Each Isolates Untrusted Code, and ...",
+       "url": "https://fly.io/learn/firecracker-vs-gvisor/"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/en/item-tech-news-5.html"
+    },
+    {
+     "id": "item-tech-news-6",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Boris Cherny: Claude Code now writes nearly 100% of Anthropic's merged code",
+     "url": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
+     "summary": "In a December 21 post, Boris Cherny — who started the Claude Code team — said Claude wrote a low single-digit percentage of the code merged at Anthropic when Claude Code launched in February 2025, more than 80% fifteen months later, and \"nearly 100%\" today, adding that he has not written a line by hand in over a year. He also said the team's roadmaps shortened from an initial six-month plan that took four to six months to complete, to two to three months, then one month, and that the team has since abandoned long-term roadmapping in favor of improving its process for deciding what to build next. The figures are self-reported by the tool's creator, and the excerpt quoted by Simon Willison provides no methodology, definition of what counts as Claude-written, or independent verification.",
+     "source": "rss",
+     "author": "Simon Willison",
+     "published": "Dec 23, 10:29",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Claude Code is Anthropic's agentic coding tool, which Cherny dates to a February 2025 launch, and the percentages in his post are his own accounting of code merged inside Anthropic rather than an independently audited measurement. He has made comparable public claims before: a January 2026 Fortune report on statements by Cherny and OpenAI's Roon said AI now writes essentially all of the code at both labs. Coverage of the new post also summarizes his \"software singularity\" framing as software becoming faster to build than to plan."
+      },
+      {
+       "title": "What it means in practice",
+       "content": "The one operational detail disclosed is that Anthropic's Claude Code team no longer maintains a long-range product roadmap, so teams planning adoption around published multi-quarter direction should expect iteration-driven change rather than a fixed plan. The percentage figures themselves cannot be used as a benchmark: without a definition of authorship, review and testing breakdown, or outside audit, they remain a vendor statement rather than a reproducible measure of achievable automation."
+      }
+     ],
+     "tags": [
+      "AI coding agents",
+      "Claude Code",
+      "software engineering productivity",
+      "AI-generated code",
+      "developer tooling"
+     ],
+     "refs": [
+      {
+       "title": "Top engineers at Anthropic, OpenAI say AI now writes 100% of ...",
+       "url": "https://fortune.com/2026/01/29/100-percent-of-code-at-anthropic-and-openai-is-now-ai-written-boris-cherny-roon/"
+      },
+      {
+       "title": "Claude Code Creator Boris Cherny Says the ‘Software ...",
+       "url": "https://www.arageek.com/en/claude-code-creator-boris-cherny-says-the-software-singularity-has-arrived"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/en/item-tech-news-6.html"
+    },
+    {
+     "id": "item-tech-news-7",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Quanta Reports Disproof of Unnamed Flagship CS Hypothesis",
+     "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/",
+     "summary": "Quanta Magazine has published an article whose headline claims a disproof of a flagship hypothesis in theoretical computer science, a result the headline describes as leaving computer scientists \"reeling.\" The item as supplied contains only that title, a link to a Lobste.rs comment thread, and topic tags; it does not name the hypothesis, the authors, the proof technique, or where the work was published or peer reviewed. Because the underlying claim, its scope, and its verification status are all absent from the available material, the substance and significance of the reported disproof cannot be assessed here.",
+     "source": "rss",
+     "author": "Lobsters",
+     "published": "Dec 23, 05:52",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "The article frames the result as a “permanent disproof” of ETH, which it describes as the most powerful paradigm computer scientists had for understanding hard problems. It also says the discovery came a few weeks before OpenAI and Anthropic announced that ETH is false, placing the new disproof within a broader challenge to that hypothesis."
+      }
+     ],
+     "tags": [
+      "theoretical computer science",
+      "research results",
+      "computer science",
+      "academic research"
+     ],
+     "refs": [
+      {
+       "title": "Disproof of a Flagship Hypothesis Leaves ... | Quanta Magazine",
+       "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/en/item-tech-news-7.html"
+    },
+    {
+     "id": "item-tech-news-8",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Cloudflare adds tokenize-encode stages to prefill-decode disaggregation",
+     "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+     "summary": "Cloudflare Workers AI described tokenize-encode-prefill-decode (TEPD) disaggregation, which moves tokenization onto a CPU-only service and vision encoding onto a separate GPU pool, so both can scale independently of prefill and decode. The architecture was implemented and benchmarked first on the DeepSeek-V4.1-Flash-1214 deployment, with Cloudflare stating it will be applied to all models on the service; the tokenizer runs entirely on CPUs, and four single-GPU encoder replicas support the whole production deployment. Cloudflare reports production gains of a 51.9% lower p95 time to first token and 24.2% more prompt tokens served per second. Separating the stages also lets the service route on KV cache state without session affinity hints and skip redundant image preprocessing and vision encoding when cached results exist.",
+     "source": "rss",
+     "author": "Cloudflare Blog",
+     "published": "Dec 23, 20:11",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Context",
+       "content": "Cloudflare previously served frontier open-weight models by splitting prefill, which is compute-bound, from decode, which is memory-bound, into independently scalable pools. That split left the earlier pipeline stages — chat templating, CPU tokenization, image resizing and normalization, and vision encoding — inside the same pod as prefill, where a single tokenizer worker (the default in engines such as vLLM) can queue large requests behind small ones and where encoder weights and activations consume GPU memory otherwise available for the KV cache."
+      },
+      {
+       "title": "Why it matters for serving",
+       "content": "Because image processor and vision encoder caches were local to individual pods while KV cache was shared across prefill pods via Mooncake, a request routed to a different pod could repeat preprocessing and encoding even when its conversation history was cached, inflating time to first token for image-heavy requests. Isolating encoding also reduces blast radius: the post notes that a fatal encoder failure, observed when deploying new implementations for newly released model architectures, can take an entire prefill pod out of service and that restarting such a pod takes several minutes to reload weights and initialize the engine."
+      }
+     ],
+     "tags": [
+      "LLM inference",
+      "disaggregation",
+      "serverless AI",
+      "multimodal LLMs",
+      "performance optimization"
+     ],
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/en/item-tech-news-8.html"
+    },
+    {
+     "id": "item-tech-news-9",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Anthropic Drops Guaranteed JSON Schema Output for Claude 5.6, Still Bills Failures",
+     "url": "https://www.notebookcheck.net/Anthropic-announced-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+     "summary": "According to a secondary report on Notebookcheck, Anthropic updated its structured-output documentation to state that models with version numbers above Claude 5.5 — including Claude 5.6 — may fail to produce JSON matching a requested schema, and that failed responses are billed as normal. Claude 5.5 and earlier models are described as unaffected. When schema matching fails on a direct API call, the response still returns HTTP 200 and signals the problem only through a `schema_enforcement_failed` flag, and the official SDKs do not retry automatically; some output tokens that are never returned to the user are also billed. Anthropic reportedly advises setting `max_tokens` to roughly twice the expected output token count, thinking tokens included, to reduce truncation risk. The item is a summary of vendor documentation rather than the documentation itself, so the exact scope and wording of the policy could not be verified here.",
+     "source": "telegram",
+     "author": "zaihuapd",
+     "published": "Dec 23, 06:15",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Structured outputs previously carried a schema-match guarantee for supported Claude models; Anthropic's changelog now says Claude Opus 5.6 and Sonnet 5.6 can instead end with a `schema_enforcement_failed` stop reason. Horizon's December 22 digest reported that Anthropic had released Opus 5.6 and Sonnet 5.6 at the same prices as their predecessors, so the change applies to developers adopting models that had just arrived."
+      },
+      {
+       "title": "What developers need to do",
+       "content": "Applications that relied on the API guaranteeing schema-conformant JSON now need their own validation of every response and their own retry or fallback path, since a 200 status no longer implies success and the SDKs will not handle it. Budgeting also changes: failed and non-returned output tokens are still charged, and the suggested `max_tokens` headroom of about twice the expected output — including thinking tokens — raises the ceiling on what a truncated or failed call can cost."
+      }
+     ],
+     "tags": [
+      "Anthropic",
+      "Claude API",
+      "structured outputs",
+      "JSON schema",
+      "API billing"
+     ],
+     "refs": [
+      {
+       "title": "Structured outputs change on Claude Opus... | Claude by Anthropic",
+       "url": "https://claude.com/changelog/structured-outputs-v2"
+      },
+      {
+       "title": "2026-12-22 — Anthropic releases Claude Opus 5.6 and Sonnet 5.6 under tighter guardrails",
+       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/en/item-tech-news-9.html"
+    },
+    {
+     "id": "item-tech-news-10",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "China mandates physical controls for turn signals and gear selection from July 2027",
+     "url": "https://mp.weixin.qq.com/s/cPX_HswsICoI9qaVDc4TRQ",
+     "summary": "China's State Administration for Market Regulation (SAMR) has approved and published a mandatory national automotive standard requiring physical controls for a defined set of critical functions, to take effect on July 1, 2027 for M- and N-category vehicles. The covered functions include turn signals, hazard warning lights, the horn, gear selection, wipers, defrost/defog, rear fog lights, the automotive emergency call system (AECS), and the emergency power cut-off for electric drive systems. The rule targets failure modes of large in-car displays such as lag and black screens; it also requires fault and warning information to remain on the top layer of the display at all times and adds unified telltale symbols for traction-battery state of charge and for automatic emergency braking being switched off or faulty. The source is a brief aggregator item attributed to Southern Metropolis Daily and does not give the standard's number, the full technical test procedures, or whether a transition period applies to existing vehicle models.",
+     "source": "telegram",
+     "author": "zaihuapd",
+     "published": "Dec 23, 10:35",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "China's national vehicle standards are issued as GB (mandatory) or GB/T (recommended) documents; a mandatory standard sets binding requirements that new vehicle types must meet before sale. This rule applies to M- and N-category vehicles — the classes covering passenger-carrying and goods-carrying motor vehicles. The requirement responds to a design trend in which functions such as gear selection, turn signals and hazard lights were moved onto central touchscreens, making them dependent on the display working; the standard cites screen lag and black-screen failures as the failure mode it targets."
+      },
+      {
+       "title": "Design implications",
+       "content": "Automakers and their HMI suppliers selling M- and N-category vehicles in China will need to restore or retain dedicated physical actuators for the listed functions rather than routing them exclusively through touchscreens, and to redesign warning presentation so faults and alerts cannot be pushed off the display's first layer. The added telltales for battery state of charge and AEB status also require corresponding indicator designs and, where relevant, software updates to instrument clusters and center displays before the July 1, 2027 effective date."
+      }
+     ],
+     "tags": [
+      "automotive",
+      "regulation",
+      "human-machine-interface",
+      "safety",
+      "embedded-systems"
+     ],
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/en/item-tech-news-10.html"
+    },
+    {
+     "id": "item-tech-news-11",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Zhipu open-sources GLM-5.4, its first Loop Transformer flagship",
+     "url": "http://z.ai/",
+     "summary": "Zhipu has released GLM-5.4 on Hugging Face, describing it as its first flagship open-source model built on a Loop Transformer architecture. The company claims its intelligence matches models with 2 trillion to 3 trillion parameters, but the Telegram report provides no benchmarks or independent verification. GLM-5.4 can be deployed locally with SGLang, vLLM, TokenSpeed, or Transformers, called through Z.ai's API, and used with Hugging Face Jobs for fine-tuning, batch inference, benchmark runs, and generating 4-bit quantized versions.",
+     "source": "telegram",
+     "author": "zaihuapd",
+     "published": "Dec 23, 14:53",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Loop Transformer refers to an architecture that runs a block of existing layers through a second pass rather than only stacking new parameters. Third-party descriptions of Zhipu's work say the company applied it to a 750B flagship and converted its existing GLM-5 base by continuing training with the middle 28 layers running in a two-pass loop, because pretraining a new 750B model from scratch was impractical; those descriptions also cite a 30B comparison experiment and deployment-side cache design."
+      },
+      {
+       "title": "Impact",
+       "content": "Because the 2–3T parity claim is vendor-stated and no benchmarks accompany the release report, teams should benchmark GLM-5.4 on their own workloads before treating it as a replacement for larger models."
+      }
+     ],
+     "tags": [
+      "LLM",
+      "open-source AI",
+      "Zhipu GLM",
+      "Loop Transformer",
+      "model deployment"
+     ],
+     "refs": [
+      {
+       "title": "Zhipu AI releases GLM - 5 . 4 , the first to adopt the Loop Transformer ...",
+       "url": "https://www.starhot.space/items/ut12axkcv1cy63u9rm5ot2krg"
+      },
+      {
+       "title": "Two Labs Built Looping Into LLM Foundations Within 72 Hours...",
+       "url": "https://yage.ai/share/loop-transformer-glm54-inkling2mini-en-20261125.html"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/en/item-tech-news-11.html"
+    },
+    {
+     "id": "item-tech-news-12",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Apple fixes pre-27.3.1 iOS/macOS certificate-validation flaw enabling traffic interception",
+     "url": "https://support.apple.com/en-mide/150287",
+     "summary": "Apple released system updates on December 21 for iOS and macOS versions before 27.3.1 to fix certificate-validation vulnerability CVE-2026-114015. Apple says an attacker in a privileged network position could exploit the flaw to intercept network traffic, and that the update addresses it by improving certificate validation. The next day, a GitHub user opened mitmproxy pull request #8731 proposing support for the vulnerability; the post says tooling exploitation attempts have appeared, but it provides no independent confirmation or technical detail.",
+     "source": "telegram",
+     "author": "zaihuapd",
+     "published": "Dec 23, 15:58",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Why certificate validation matters here",
+       "content": "Certificate validation is the step in which an operating system checks that a server's certificate chains to a trusted root before allowing a TLS connection; if that check can be defeated, anyone positioned in the network path can present their own certificate and read or alter the traffic. Apple's advisory describes that class of bug in CVE-2026-114015, stating that an attacker in a privileged network position could intercept traffic and that the update improves how certificates are validated. The supplied item is a brief secondary report and does not identify the specific vulnerable code path or how reliably the flaw can be triggered."
+      },
+      {
+       "title": "Who should act",
+       "content": "The practical exposure falls on devices below the fixed releases — the mitmproxy pull request #8731 lists iOS/iPadOS 18.7.13 and 27.3.1, iPadOS 17.7.12 and 26.7.5, and macOS 14.x among the versions described as vulnerable to certificate-free interception. Because a mainstream proxy tool is preparing built-in support for the flaw, attackers who already hold a privileged network position (a hostile Wi-Fi access point, for example) face a lower bar to capturing traffic, so users on those builds should move to the latest security update rather than rely on certificate pinning alone. The tooling claim comes from a contributor's pull request, not from Apple's advisory or independent testing."
+      }
+     ],
+     "tags": [
+      "Apple",
+      "iOS/macOS security",
+      "CVE-2026-114015",
+      "MitM",
+      "mitmproxy"
+     ],
+     "refs": [
+      {
+       "title": "苹果用户需要注意CVE-2026-114015 - 搞七捻三 - LINUX DO",
+       "url": ""
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/en/item-tech-news-12.html"
+    },
+    {
+     "id": "item-tech-news-13",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Nature warns LLM use distorts scientific record with hallucinated citations",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5UQWNEcVJDVmstcm9WaXpvNGp0dUdBNmtxQjlEdzhMR3JLZ3RlbklPQ25OYU9rZTNrQlBlZHZoMmp5ZC1tdkZoTjEzRXdJVVFYajk3ZWsyVVRjYmUzSDFR?oc=5",
+     "summary": "Nature has published a report warning that the use of large language models is distorting the scientific record by introducing hallucinated citations—references that appear plausible but do not correspond to real published work. The item identifies scholarly publishing and research integrity as the affected area, with the concern aimed at researchers, reviewers, and publishers who rely on citation trails. The supplied item is a headline and link only: it contains no study data, named cases, affected journals, measured error rates, or described remedies, so the scale and specifics of the problem cannot be assessed from this material. Whether the report presents original findings or summarizes existing evidence is likewise not established here.",
+     "source": "",
+     "author": "",
+     "published": "",
+     "discussion": "",
+     "blocks": [
+      {
+       "title": "Why fabricated references slip through",
+       "content": "A hallucinated citation is a reference an LLM produces in correct-looking scholarly form — plausible title, author list, journal abbreviation and publication date — for a paper that does not exist or does not say what the model claims. Because that bibliographic formatting is easy for models to imitate, fabricated entries can survive a casual read and then spread when authors, reviewers or automated screening tools copy them onward. Coverage aggregated around the Nature report cited an experiment in which an AI model produced 52 citations and only two were real, illustrating how quickly invented references can accumulate."
+      },
+      {
+       "title": "Reference-checking burden",
+       "content": "For researchers, reviewers, and publishers, the concrete consequence is a heavier verification burden: an analysis of 5.5 million papers reports a sharp rise in AI-hallucinated citations, disproportionately from smaller teams and less-experienced authors, and a conservative estimate puts 146,932 non-existent references in 2025 alone. Reference lists therefore need to be checked against the published record before they are relied on as evidence."
+      }
+     ],
+     "tags": [
+      "LLM hallucination",
+      "scientific publishing",
+      "AI reliability",
+      "research integrity",
+      "citations"
+     ],
+     "refs": [
+      {
+       "title": "Google News - News about AI • citations - Overview",
+       "url": "https://news.google.com/stories/CAAqNggKIjBDQklTSGpvSmMzUnZjbmt0TXpZd1NoRUtEd2poOXVUVEVoSDRjbHN3VTZuaTBDZ0FQAQ?hl=en-US&amp;gl=US&amp;ceid=US:en"
+      },
+      {
+       "title": "AI-made citations are polluting published research by...",
+       "url": "https://vibegraveyard.ai/story/hallucinated-citations-scientific-literature-ghostcite/"
+      },
+      {
+       "title": "Large language model use distorts the scientific record with ...",
+       "url": "https://www.nature.com/articles/s41586-026-11457-9"
+      },
+      {
+       "title": "[2605.07723] LLM hallucinations in the wild: Large-scale ...",
+       "url": "https://arxiv.org/abs/2605.07723"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/en/item-tech-news-13.html"
+    },
+    {
+     "id": "item-tech-news-14",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 6.0,
+     "title": "Show HN dashboard charts HN sentiment on AI labs and models",
+     "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+     "summary": "A Show HN project hosted at adriankrebs.ch tracks and charts Hacker News comment sentiment toward AI labs and their models over time, and its submission drew 324 points and 158 comments. As presented, it is a sentiment-visualization side project rather than a rigorous study: the available description provides no methodology, validation, or model details. HN readers used it to compare perceived standing, especially OpenAI versus Anthropic, while commenters asked for period filtering and questioned whether mention volume has fallen for every model except DeepSeek since 2023.",
+     "source": "hackernews",
+     "author": "hubraumhugo",
+     "published": "Dec 23, 17:46",
+     "discussion": "https://news.ycombinator.com/item?id=51026332",
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "The project behind the Show HN post charts Hacker News discussion volume and sentiment for AI labs over time, with a separate view for sentiment by model. Its dashboard notes that model scores reflect how good commenters say a model is, not what they think of the company behind it, which helps explain why most models score positive even as most labs score negative."
+      },
+      {
+       "title": "Impact",
+       "content": "Anyone using the charts to compare labs should treat them as aggregates of comment tone, not as a controlled benchmark; the thread's requests for time-period filters and refusal-rate benchmarks point to missing controls that would be needed before drawing model-quality conclusions."
+      },
+      {
+       "title": "Community discussion",
+       "content": "Commenters disagreed over the OpenAI–Anthropic gap: one said OpenAI's businesslike posture feels more honest than Anthropic's morally superior persona, while another argued HN should spend its energy on viable open-model alternatives instead of repeating that the big labs \"suck.\" Others asked for period filters and a model-refusal benchmark, and one questioned whether the apparent drop in mentions for all models except DeepSeek since 2023 reflects less AI discussion rather than sentiment."
+      }
+     ],
+     "tags": [
+      "sentiment-analysis",
+      "AI-labs",
+      "data-visualization",
+      "community-analysis",
+      "show-hn"
+     ],
+     "refs": [
+      {
+       "title": "Hacker News sentiment towards AI labs",
+       "url": "https://www.adriankrebs.ch/hn-lab-sentiment/"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/en/item-tech-news-14.html"
+    },
+    {
+     "id": "item-tech-news-15",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 6.0,
+     "title": "SkyMall's IPv4 addresses and the afterlife of legacy IP blocks",
+     "url": "https://quin.fyi/posts/skymall.html",
+     "summary": "A historical post examines what became of SkyMall's IPv4 addresses and uses the case to explain how legacy address blocks can outlive the companies they were assigned to. It frames old IPv4 allocations as potential bankruptcy assets that can persist beyond the original holder. The available account is historical and does not present a new transfer or registry update.",
+     "source": "hackernews",
+     "author": "Lobsters",
+     "published": "Dec 23, 17:58",
+     "discussion": "https://news.ycombinator.com/item?id=51026488",
+     "blocks": [
+      {
+       "title": "Why an address block is an asset",
+       "content": "IPv4 addresses are assigned in registered blocks rather than per-device, so the organization named on a block holds it independently of whatever hardware or business used it. Because the space is finite, those registrations can be transferred or sold, and a secondary market exists — brokers such as IPv4Mall match buyers and sellers of address ranges. That registry-based ownership is what lets an address block stay a saleable item long after the organization it was issued to has stopped operating."
+      },
+      {
+       "title": "Impact",
+       "content": "For network operators and bankruptcy creditors, legacy IPv4 blocks may need to be treated as saleable estate assets, so checking who actually controls an address block is more reliable than assuming it lapses with the company."
+      },
+      {
+       "title": "Community discussion",
+       "content": "Commenters compared the case with Dylex, a Canadian retailer whose bankruptcy was reopened around 2019 to sell roughly 65,000 still-assigned addresses to Equinix for about CAN$1m, yielding a small extra dividend for creditors. Another commenter argued that a modern retailer would rely on a cloud provider rather than acquiring its own IP block, while others recalled large corporate allocations such as HP's two Class A ranges."
+      }
+     ],
+     "tags": [
+      "IPv4",
+      "internet infrastructure",
+      "IP address allocation",
+      "bankruptcy",
+      "networking history"
+     ],
+     "refs": [
+      {
+       "title": "IPv 4 Mall | LinkedIn",
+       "url": "https://www.linkedin.com/company/ipv4mall"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/en/item-tech-news-15.html"
+    },
+    {
+     "id": "item-tech-news-16",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 6.0,
+     "title": "Tesla claims first driverless Cybercab delivery to a private buyer",
+     "url": "https://www.theverge.com/transportation/1062349/tesla-first-autonomous-cybercab-private-delivery-austin-mkbhd-bet",
+     "summary": "Tesla says a fully driverless, steering-wheel-less Cybercab drove itself from its Gigafactory to the Austin, Texas, home of private buyer Matt Holm, which the company calls the first delivery of such a vehicle to an individual owner. The Verge reports that the trip makes the Cybercab only the second vehicle to deliver itself autonomously. The delivery came as Tesla raced to win a bet with YouTuber Marques \"MKBHD\" Brownlee, who said he would shave his head if Tesla delivered a Cybercab to a private owner for less than $30,000 before 2027. The available account does not include regulatory approval, operating limits, the sale price, or independent confirmation of the driverless run.",
+     "source": "rss",
+     "author": "The Verge",
+     "published": "Dec 23, 21:09",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Tesla had previously promised that cars delivering themselves to owners would be common practice by now, so the factory-to-driveway handover is arriving later than that stated plan. The Verge's earlier reporting on personal Cybercab orders also flagged a $299 subscription and notable fine print attached to the purchase terms, which matters for judging what a sub-$30,000 private delivery actually includes."
+      }
+     ],
+     "tags": [
+      "autonomous driving",
+      "Tesla",
+      "Cybercab",
+      "driverless vehicles",
+      "tech industry"
+     ],
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/en/item-tech-news-16.html"
+    },
+    {
+     "id": "item-tech-news-17",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 6.0,
+     "title": "Anthropic's Claude Opus 5.6 and Sonnet 5.6 ship with math and pretraining limits",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+     "summary": "Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on Monday and simultaneously blocked the models from helping pretrain new AI models, according to The Verge. The company also applied what it describes as \"conservative\" safeguards in fields it considers risky, including biology and mathematics; math is of particular concern because it underpins modern cryptography, and Anthropic fears its models could be used to break the encryption that helps keep the internet secure. The report does not specify the exact restrictions or supply benchmark results, and the supplied text is truncated, so the scope of what the models will refuse is not established. The excerpt also contains a truncated quoted complaint that the restrictions render Opus 5.6 \"useless\" for some work, but it cuts off before the use case is named.",
+     "source": "rss",
+     "author": "The Verge",
+     "published": "Dec 23, 15:13",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Prior safeguards announcement",
+       "content": "Anthropic had signaled the pretraining restriction before the launch: Horizon's December 19 digest reported the company saying that starting with its next-generation Opus model it would block research into pretraining data, tokenizers, model architecture, optimizers, and scaling, with the app falling back to earlier Claude models and API developers able to opt in. Horizon's December 22 digest then covered the Opus 5.6 and Sonnet 5.6 release itself, noting the models shipped at the same prices as their predecessors and that Artificial Analysis scored Opus 5.6 at 65 on its Intelligence Index. The current report describes how those announced limits are surfacing in practice for users of the new models."
+      },
+      {
+       "title": "Queries get rerouted to the older model",
+       "content": "Anthropic says it has implemented classifiers on Opus 5.6 and Sonnet 5.6 that redirect some queries to Opus 5.5, so users working on math, biology, or AI-pretraining tasks may receive answers generated by the older model rather than the new one. The company had also said on December 8 that it was barring use of Claude to develop more sophisticated methods for breaking encryption, the concern cited for the math restrictions. Teams benchmarking or building on 5.6 should therefore check which model actually served a given response before attributing capability or regression to the new release."
+      }
+     ],
+     "tags": [
+      "Anthropic",
+      "Claude",
+      "AI safety",
+      "model release",
+      "AI policy"
+     ],
+     "refs": [
+      {
+       "title": "2026-12-22 — Anthropic releases Claude Opus 5.6 and Sonnet 5.6 under tighter guardrails",
+       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      },
+      {
+       "title": "2026-12-19 — Anthropic Reportedly to Block Pretraining Research on Next-Gen Claude Opus",
+       "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-24/en/item-tech-news-17.html"
+    }
+   ],
+   "source_counts": [
+    {
+     "name": "hackernews",
+     "count": 7
+    },
+    {
+     "name": "rss",
+     "count": 5
+    },
+    {
+     "name": "telegram",
+     "count": 4
+    },
+    {
+     "name": "other",
+     "count": 1
+    }
+   ]
+  },
   {
    "date": "2026-12-23",
    "lang": "zh",
