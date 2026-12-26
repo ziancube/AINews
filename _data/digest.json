@@ -1,6 +1,950 @@
 {
- "generated_at": "2026-12-25T00:36:57+00:00",
+ "generated_at": "2026-12-26T00:34:32+00:00",
  "days": [
+  {
+   "date": "2026-12-26",
+   "lang": "zh",
+   "url": "https://ziancube.github.io/AINews/p/2026-12-26/zh/",
+   "legacy_url": "/2026/12/26/summary-zh.html",
+   "total": 83,
+   "selected": 11,
+   "items": [
+    {
+     "id": "item-tech-news-1",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 8.0,
+     "title": "vLLM v0.36.0 发布：Qwen4 MoE、FP8-KV 注意力与 Rust 前端",
+     "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+     "summary": "vLLM 发布 v0.36.0，发布说明称该版本包含 1,055 个提交、427 名贡献者（其中 107 名新贡献者）。该版本新增 Qwen4 MoE 对 NVIDIA、AMD ROCm 和 Intel XPU 的支持，并在 Hopper SM90 上通过 FlashAttention 4 提供原生 FP8-KV 注意力，同时加入 NVFP4 KV cache、CAKE 注意力后端以及 Rust 前端的 Anthropic `/v1/messages` 接口。默认 PyPI 安装包和默认 Docker 镜像使用 CUDA 13.2（Python 3.14），ROCm 镜像为 ROCm 10.1（Python 3.14），CUDA wheel 采用 `cp311-abi3` 标签。",
+     "source": "github",
+     "author": "khluu",
+     "published": "12月25日 10:21",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "vLLM 是开源的 LLM 推理与服务引擎，用户主要通过 PyPI 上的 Python wheel 或预构建的 Docker 镜像（CUDA、ROCm、XPU、CPU 等平台）部署。它的注意力后端与 KV cache 决定解码阶段如何复用已算出的 key/value 张量，因此本次发布中列出的 FlashAttention 4 FP8-KV 注意力、新的 `--attention-backend CAKE` 以及 NVFP4 KV cache，都落在这一层：这些改动只有在部署侧更换镜像或 wheel、并显式选择对应后端或 KV cache 数据类型时才会生效。"
+      },
+      {
+       "title": "升级影响",
+       "content": "升级方需按新默认环境调整部署：PyPI 与默认 Docker 镜像基于 CUDA 13.2 和 Python 3.14，ROCm 镜像基于 ROCm 10.1 和 Python 3.14，CUDA wheel 为 `cp311-abi3`；仍依赖旧 CUDA 或 Python ABI 的环境应先验证镜像和 wheel 兼容性，再切换生产服务。"
+      }
+     ],
+     "tags": [
+      "vLLM",
+      "LLM inference",
+      "attention",
+      "KV cache",
+      "release"
+     ],
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-26/zh/item-tech-news-1.html"
+    },
+    {
+     "id": "item-tech-news-2",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "Freenet 1.0 发布：Ian Clarke 项目的 Rust 重写版",
+     "url": "https://freenet.org/about/news/freenet-1-0/",
+     "summary": "去中心化网络项目 Freenet 发布了 1.0 版本，官方公告页面标注日期为 2026 年 12 月 25 日。由于提供的材料仅有公告标题和社区讨论，具体的功能清单、性能数据与支持平台未获独立核实。评论者指出，这并不是 2000 年代初的那套 Freenet：旧代码库数年前已更名为 Hyphanet，另一项目 Locutus 则接手了 Freenet 这个名字，而新的 1.0 是同一起始人 Ian Clarke 麾下用 Rust 重写的实现，旧版则用 Java。有用户查看后表示该平台基于 WebAssembly 构建。",
+     "source": "hackernews",
+     "author": "theanonymousone",
+     "published": "12月25日 18:01",
+     "discussion": "https://news.ycombinator.com/item?id=51052051",
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "Freenet 最初由 Ian Clarke 于 1999 年在爱丁堡大学开发，目标是在匿名的前提下实现信息的发布与检索；据维基百科记载，该项目以 Hyphanet 之名自 2000 年起持续开发，2008 年的 0.7 版引入了 darknet 模式。社区评论进一步指出，旧项目数年前改名为 Hyphanet，Locutus 项目则改用 Freenet 这一名称，Freenet 1.0 是同一作者主导的 Rust 重写版本——这一名称与代码谱系说明来自评论者，而非本次发布的官方表述。"
+      },
+      {
+       "title": "实际影响",
+       "content": "一位 macOS 用户报告了具体的卸载困扰：执行 `freenet service uninstall` 后服务仍在运行，关闭 Mac 应用也无法停止，最终需要手动清理 Freenet 留下的 root 权限符号链接。对于在个人机器上试装的用户，这意味着安装前应确认自己能否接受后台服务与提权文件的存在。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "争论最集中的一点是匿名性是否仍是这类项目的立身之本：一位评论者认为，如果 Freenet 不能提供强匿名，它在所依托的“真实互联网”面前几乎没有独特价值，同时强调匿名既滋生违法内容，也是真正言论自由的前提，两者无法分割。另有评论者从首页设计判断其界面带有明显的 Claude 风格，因而质疑项目中有多少内容由 AI 生成、人类审查又有多少。"
+      }
+     ],
+     "tags": [
+      "freenet",
+      "peer-to-peer",
+      "decentralized networks",
+      "anonymity",
+      "open source"
+     ],
+     "refs": [
+      {
+       "title": "Hyphanet - Wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Hyphanet"
+      },
+      {
+       "title": "Freenet 1 . 0 : Freenet is a decentralized replacement for... | Hacker News",
+       "url": "https://news.ycombinator.com/item?id=51052051"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-26/zh/item-tech-news-2.html"
+    },
+    {
+     "id": "item-tech-news-3",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "《Grug Brained Developer》再获 Hacker News 讨论",
+     "url": "https://grugbrain.dev/",
+     "summary": "《The Grug Brained Developer》是一篇以幽默口吻讨论软件复杂度和工程判断的编程哲学文章，核心主张是保持软件简单、控制复杂度。它在 Hacker News 上引发讨论，评论者多持肯定态度；此次条目没有提供新版本、工具或可独立验证的新技术结果。",
+     "source": "hackernews",
+     "author": "tosh",
+     "published": "12月25日 13:35",
+     "discussion": "https://news.ycombinator.com/item?id=51049398",
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "《The Grug Brained Developer》是一篇 2022 年发布在 grugbrain.dev 的编程随笔，全文以“洞穴人程序员”的蹩脚口吻写作，核心论点是复杂度是软件开发的头号敌人，主张简单、直白、慎用抽象，并把“complexity very, very bad”之类的说法当作反复出现的口头禅。据一段访谈介绍，作者是 htmx 的创造者 Carson Gross；该书后来还出版了纸质版。因此这次登上 Hacker News 属于旧文被重新翻出讨论，并非新的发布或版本更新。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "有评论者认同“复杂度非常糟糕”，并建议初级开发者设想代码五年后由他人维护，从而写得更简单、更显式；也有人提出反向观点，认为许多意大利面式代码库源于抽象和架构不足，而非抽象过多。另有评论称，这篇文章应是初级程序员入职时首先阅读的材料。"
+      }
+     ],
+     "tags": [
+      "software engineering",
+      "complexity",
+      "software design",
+      "programming philosophy",
+      "developer culture"
+     ],
+     "refs": [
+      {
+       "title": "The Grug Brained Developer",
+       "url": "https://grugbrain.dev/"
+      },
+      {
+       "title": "The Grug Brained Developer (the book) - YouTube",
+       "url": "https://www.youtube.com/watch?v=V_RL9CN02WU"
+      },
+      {
+       "title": "Consumed | The Grug Brained Developer | Isaac Adjei",
+       "url": "https://isaacadjei.me/consumed/articles/the-grug-brained-developer"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-26/zh/item-tech-news-3.html"
+    },
+    {
+     "id": "item-tech-news-4",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 7.0,
+     "title": "日本数字厅系统遭非法访问，约 30 万人信息或外泄",
+     "url": "https://www.digital.go.jp/press/20261225_01",
+     "summary": "日本数字厅 12 月 25 日表示，其运营的 Mynaportal 电子申请系统和法人设立一站式服务遭到外部非法访问，约 30 万人的姓名、住址等信息可能外泄。其中涉及约 9000 人的个人编号和 1.1 万人的账户号码。数字厅 12 月 19 日检测到异常并当天停用相关服务，目前尚未确认二次损害，目标是最早明年 1 月恢复服务，并称上述数字可能随调查变动。",
+     "source": "telegram",
+     "author": "zaihuapd",
+     "published": "12月25日 09:10",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景：Mynaportal 与个人编号",
+       "content": "个人编号（My Number）是日本用于关联税务、社会保障等行政手续的居民标识，Mynaportal 则是数字厅运营的线上门户，用户以个人编号登录办理各类电子申请；法人设立一站式服务同样依托该厅的政务系统运行。正因这些服务以个人编号和账户为登录与身份关联基础，一旦发生外部非法访问，可能外泄的不只是联系方式，还包括个人编号本身和账户号码，这也解释了本次通报中为何单列这两类数据。"
+      },
+      {
+       "title": "对用户的实际影响",
+       "content": "受影响最直接的是可能被泄露个人编号（约 9000 人）和账户号码（约 1.1 万人）的约 30 万用户：泄露的信息可能被用于冒充身份或实施诈骗，数字厅表示，目前尚未确认出现二次损害，这意味着风险仍处于“可能外泄”的状态，因此这些用户需要留意官方通知，并对以数字厅或 My Number 名义索要信息、验证账户的可疑联系保持警惕。与此同时，自 12 月 19 日起，依赖 Mynaportal 的电子申请和法人设立一站式服务已经停用，个人行政手续和公司注册申请在这段时间内都无法在线办理；数字厅计划在明年 1 月尽早恢复服务。"
+      }
+     ],
+     "tags": [
+      "cybersecurity",
+      "data breach",
+      "Japan digital government",
+      "Mynaportal",
+      "personal information"
+     ],
+     "refs": [
+      {
+       "title": "マイナポータル関连システムに不正アクセス、约30万人分漏えいか 中断...",
+       "url": "https://www.itmedia.co.jp/enterprise/articles/2612/25/news090.html"
+      },
+      {
+       "title": "マイナポータル不正アクセス 约30万人分 情报漏えいか | NHKニュース",
+       "url": "https://news.web.nhk/newsweb/na/nd-20261225de97443"
+      },
+      {
+       "title": "マイナポータル（デジタル庁）の情报漏えい（2026年・约30万人）原因...",
+       "url": "https://security-karte.jp/incidents/digital-agency-mynaportal-2026/"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-26/zh/item-tech-news-4.html"
+    },
+    {
+     "id": "item-tech-news-5",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 6.0,
+     "title": "Inference Cooperative 的合作社式 AI 推理服务",
+     "url": "https://docs.inference.coop/",
+     "summary": "根据其文档站点，Inference Cooperative 以合作社模式提供 AI 推理服务，面向希望减少对集中式推理提供商依赖的开发者和组织；创始人在 Hacker News 讨论中以 AMA 形式出现。当前公开材料没有给出模型清单、定价、算力来源或正式可用性，因此它更像是已公开文档的服务，而非可独立验证的技术发布。讨论中的关键疑问是：如果服务依赖外部供应商，合作社如何让成员掌握基础设施，而不是只做转售中介。",
+     "source": "hackernews",
+     "author": "ntnsndr",
+     "published": "12月25日 15:49",
+     "discussion": "https://news.ycombinator.com/item?id=51050669",
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "“合作社”在这里指由成员共同拥有并按成员投票治理的组织，而非由外部股东控制的公司。根据 Inference Cooperative 的网站和文档，成员按滑动费率缴纳会费，获得统一的聊天界面和开发者 API，并可就选用哪些模型与供应商、如何调整价格等事项投票；其架构是由服务器聚合多家供应商，再向成员提供聊天和 API 服务。"
+      },
+      {
+       "title": "影响",
+       "content": "有评论者提到服务涉及三家外部提供商；对考虑采用的团队来说，最直接的评估点是供应商锁定：在合作社未说明是否自购硬件、上游供应商身份和退出条款前，需把断供、涨价和迁移成本纳入架构选择，而不能只依据合作社治理承诺。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "讨论的核心分歧是合作社是否真正掌握生产资料：gonzalohm 质疑若依赖三家外部提供商，用户仍会受断供或涨价牵制，并追问合作社是否自购硬件；另一位评论者则希望出现类似 OpenRouter 的分布式模式，让个人硬件在优先自用前提下获得收益。成员 kookster 和 NickNaraghi 对治理推进和创始人背景给出正面评价，但这些属于支持者意见，并非独立验证。"
+      }
+     ],
+     "tags": [
+      "AI inference",
+      "cooperatives",
+      "AI infrastructure",
+      "governance",
+      "community discussion"
+     ],
+     "refs": [
+      {
+       "title": "Inference Cooperative — AI , governed together",
+       "url": "https://inference.coop/"
+      },
+      {
+       "title": "Inference Cooperative docs",
+       "url": "https://docs.inference.coop/"
+      },
+      {
+       "title": "Inference Cooperative : Features & Alternatives | AIUseFlow",
+       "url": "https://aiuseflow.com/t/inference-cooperative.html"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-26/zh/item-tech-news-5.html"
+    },
+    {
+     "id": "item-tech-news-6",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 6.0,
+     "title": "Austin Henley 编程挑战项目清单再引讨论",
+     "url": "https://austinhenley.com/blog/challengingprojects.html",
+     "summary": "Austin Henley 2019 年的文章《Challenging projects every programmer should try》再次出现在 Hacker News，引发围绕编译器、解释器和 CPU 模拟器等练手项目的讨论。它是项目建议清单，并非新版本或技术发布；当前材料未提供文章正文，讨论主要来自 Hacker News 评论。",
+     "source": "hackernews",
+     "author": "azhenley",
+     "published": "12月25日 18:26",
+     "discussion": "https://news.ycombinator.com/item?id=51052301",
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "这是 Austin Henley 于 2019 年发布的一份清单，列举了值得程序员挑战的自选项目，其中常被提及的类型包括编写解释器、编译器以及 CPU/游戏机模拟器；这类练习的价值在于把词法语法解析、寄存器与寻址模式、内存与指令执行等平时被抽象掉的机制拆开来看。此次在 Hacker News 上出现的是这篇旧文的重新流传，而非新发布的项目或工具，因此相关讨论集中在用它做项目式学习、以及如何把它当作求职时的作品证明。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "多位评论者把解释器、编译器和 CPU 模拟器视为高价值的练手项目：有人建议从 6502 模拟器入手理解操作码、寄存器和寻址模式，也有人用约 3,000 行的解释器作为求职作品，并称这帮助自己进入软件工程行业。入门语言上存在分歧，一位评论者认为 BASIC 很难解析、建议改用 Scheme，另一位则说自己对词法/语法解析不感兴趣，真正投入的是闭包、垃圾回收和类型检查。"
+      }
+     ],
+     "tags": [
+      "programming education",
+      "side projects",
+      "compilers",
+      "emulators",
+      "software engineering careers"
+     ],
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-26/zh/item-tech-news-6.html"
+    },
+    {
+     "id": "item-tech-news-7",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 6.0,
+     "title": "NixOS 用户报告发现伪装成更新服务的后门",
+     "url": "https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793",
+     "summary": "NixOS 论坛上一位用户称，其笔记本电脑上发现了一个伪装成 Nix 更新服务的后门。目前公开信息只有这一则用户报告，未说明受影响系统的数量，也没有证据表明攻击来自 NixOS 官方渠道。有评论者判断，相关程序可能是静态链接的 Go 二进制文件；如果由用户自行安装，它同样可以运行在其他 Linux 发行版上，因此讨论焦点落在“curl | sh”等不安全安装脚本，以及随意执行外部二进制的风险上。",
+     "source": "hackernews",
+     "author": "aendruk",
+     "published": "12月25日 14:59",
+     "discussion": "https://news.ycombinator.com/item?id=51050196",
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "NixOS 以声明式配置和 `/nix/store` 包管理著称，但这并不阻止用户从系统外运行第三方二进制或安装脚本；评论者因此质疑该事件是否真与 NixOS 官方渠道有关。原帖后续更新称，涉事的 `fwupd.service` 本身就是恶意程序，并未出现在原帖作者的配置中，也不应是用户级服务，这指向本机非 Nix 组件的感染，而非已证实的 NixOS 供应链被攻破。"
+      },
+      {
+       "title": "社区讨论",
+       "content": "评论者质疑此事是否应归咎于 NixOS 本身：wint3rmute 和 tiffanyh 认为后门可能来自用户安装的恶意软件，不能据此推断 NixOS 不安全；cromka 则把责任指向广泛流行的“curl | sh”安装方式。另有 y-c-o-m-b 提到，ClamAV 似乎未检出该恶意程序，并对从官方仓库之外安装软件表示担忧。"
+      }
+     ],
+     "tags": [
+      "Linux security",
+      "supply chain security",
+      "NixOS",
+      "malware",
+      "install scripts"
+     ],
+     "refs": [
+      {
+       "title": "Found a backdoor on my NixOS laptop disguised as a \" nix - update ...\"",
+       "url": "https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-26/zh/item-tech-news-7.html"
+    },
+    {
+     "id": "item-tech-news-8",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 6.0,
+     "title": "大众季度亏损 65 亿美元，The Verge 称其为西方车企的预警",
+     "url": "https://www.theverge.com/transportation/1058612/vw-china-ev-crisis-western-automakers-warning",
+     "summary": "大众汽车集团正陷入严重危机：The Verge 的这篇分析文章称其录得 65 亿美元季度亏损，并面临“光靠钱解决不了”的生存威胁；文章还提到，有人甚至质疑它能否在明年迎来 90 周年。文章将当前局面与 2015 年“柴油门”对比：那起排放检测作弊丑闻带来 333 亿美元罚款，却没有击垮其核心业务。The Verge 的核心论点是，大众是中国电动车产业冲击下西方车企处境的“煤矿里的金丝雀”，但所给摘录在此处被截断，文章关于技术竞争和行业影响的具体论证未能完整呈现。",
+     "source": "rss",
+     "author": "The Verge",
+     "published": "12月25日 12:00",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "大众并非第一次遭遇足以动摇公司的监管危机：2015 年美国环保署发现大众柴油发动机能识别排放测试并切换至更清洁的运行模式，随后大众为此承担了约 333 亿美元罚款。据 The Verge 的这篇分析，那次「柴油门」虽然代价高昂，却始终没有击穿大众的核心业务，而当前的 65 亿美元季度亏损被描述为性质不同的生存性威胁。"
+      },
+      {
+       "title": "影响",
+       "content": "对大众集团而言，最直接的后果是重组压力上升：路透称，保时捷股份减记和中国市场疲软令其第三季度亏损加深，并加大了重组的压力。公司还需同时应对美国关税和电动车利润偏低的问题，这使其成本削减与业务调整更难回避。"
+      }
+     ],
+     "tags": [
+      "electric vehicles",
+      "Volkswagen",
+      "China",
+      "automotive industry",
+      "industry analysis"
+     ],
+     "refs": [
+      {
+       "title": "Volkswagen reports $6.5 billion loss for third quarter | AP News",
+       "url": "https://apnews.com/article/volkswagen-germany-earns-loss-379b30141c099afffec03b6a972091f7"
+      },
+      {
+       "title": "Volkswagen Posts $6.5 Billion Quarterly Loss as China Slump ...",
+       "url": "https://www.usnews.com/news/business/articles/2026-10-29/volkswagen-posts-6-5-billion-quarterly-loss-as-china-slump-porsche-writedown-weigh-on-bottom-line"
+      },
+      {
+       "title": "Volkswagen posts deepest loss since Dieselgate on Porsche ...",
+       "url": "https://www.reuters.com/world/china/volkswagen-loss-widens-more-than-expected-q3-raising-restructuring-stakes-2026-10-29/"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-26/zh/item-tech-news-8.html"
+    },
+    {
+     "id": "item-tech-news-9",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 6.0,
+     "title": "Ruby 4.1.0 正式发布，官方公告暂未提供发行说明",
+     "url": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/",
+     "summary": "Ruby 官方站点 ruby-lang.org 于 2026 年 12 月 25 日发布公告，宣布 Ruby 4.1.0 发布。该公告目前只包含指向讨论页的链接，没有附带发行说明、新特性清单、性能数据或兼容性说明。因此，本次发布的具体变更内容、升级要求和适用范围在现有信息中无法确认。该消息来自官方渠道，属于已宣布的发布，但公告本身尚未提供可供评估的技术细节。",
+     "source": "rss",
+     "author": "Lobsters",
+     "published": "12月25日 13:56",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "发布公告的惯例",
+       "content": "Ruby 的正式版本发布公告通常会一并说明新特性，例如 Ruby 3.1.0 的公告就把实验性的进程内 JIT 编译器 YJIT 列为主要变化。此次 4.1.0 的条目只包含一个指向 Lobste.rs 评论页的链接，没有附带发布说明，因此仅凭现有材料无法判断它相对 4.0 系列改动了什么、是否涉及兼容性或弃用变化。"
+      }
+     ],
+     "tags": [
+      "Ruby",
+      "programming languages",
+      "software releases",
+      "open source"
+     ],
+     "refs": [
+      {
+       "title": "Ruby 3. 1 . 0 リリース | Ruby",
+       "url": "https://www.ruby-lang.org/ja/news/2021/12/25/ruby-3-1-0-released/"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-26/zh/item-tech-news-9.html"
+    },
+    {
+     "id": "item-tech-news-10",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 6.0,
+     "title": "Distrobox 2.0.0 发布：据称改用 Go 重写",
+     "url": "https://www.phoronix.com/news/Distrobox-2.0-Released",
+     "summary": "Distrobox 2.0.0 已发布，Phoronix 的报道标题称该版本已改用 Go 重写。除版本号和重写语言外，目前提供的源内容只有标题与链接，尚未给出兼容性要求、迁移说明或具体功能变更，因此这些细节仍待项目文档确认。对使用 Distrobox 管理容器化 Linux 环境的用户来说，这是一次需要核实的重大版本更新。",
+     "source": "rss",
+     "author": "Lobsters",
+     "published": "12月25日 12:41",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "Distrobox 让用户能在终端里通过容器运行任意 Linux 发行版，并与宿主系统共享家目录与硬件设备，此前它的全部功能由 POSIX shell 脚本实现。据 2.0.0 发布说明，这次改成了单一的 Go 二进制文件，配套正式测试套件；在经历五个候选版本、与 shell 实现对照测试数月后，v2 才成为稳定版。"
+      },
+      {
+       "title": "升级前需注意的参数解析回归",
+       "content": "在 2.0 系列的候选版本测试中，`distrobox enter` 若把 `--additional-flags` 放在容器名之后就会报错，属于参数解析不一致的回归；这直接破坏了 Ptyxis 通过 `agent/ptyxis-distrobox-container.c` 传入该标志做 TTY 重定向的集成。依赖“容器名后接附加参数”写法的脚本或桌面集成，在升级到 2.0.0 前应改用前置参数顺序或先做验证。"
+      }
+     ],
+     "tags": [
+      "distrobox",
+      "go",
+      "open-source",
+      "containers",
+      "release"
+     ],
+     "refs": [
+      {
+       "title": "Distrobox 2.0.0 release notes · What's New",
+       "url": "https://whatsnew.fyi/product/distrobox/releases/2.0.0"
+      },
+      {
+       "title": "Distrobox Kali Linux: Run Kali in a container on any... - LinuxForDevices",
+       "url": "https://www.linuxfordevices.com/tutorials/linux/install-use-distrobox"
+      },
+      {
+       "title": "[Error] Inconsistent argument parsing for ` distrobox enter` in...",
+       "url": "https://github.com/89luca89/distrobox/issues/2160"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-26/zh/item-tech-news-10.html"
+    },
+    {
+     "id": "item-tech-news-11",
+     "profile": "tech-news",
+     "profile_name": "科技新闻",
+     "score": 6.0,
+     "title": "八家 AI 开发商承诺年底前接受外部安全评估，逾期无罚则",
+     "url": "https://www.siliconreport.com/trump-asked-frontier-model-forum-to-hire-lawyers-the-information-reports",
+     "summary": "OpenAI、谷歌、Meta、英伟达等八家 AI 开发商承诺在 12 月 31 日前让外部机构评估其安全控制，但前沿模型论坛周三发布的更新没有为逾期设定任何罚则。该协议由特朗普于 9 月发起，属自愿性质。据 The Information 报道，特朗普政府还要求该论坛聘请外部律师协调合规。",
+     "source": "telegram",
+     "author": "zaihuapd",
+     "published": "12月25日 16:00",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "背景",
+       "content": "前沿模型论坛（Frontier Model Forum）是主要 AI 开发商共同参与的安全协作组织，其官网称已设立专门委员会，负责召集白宫相关超智能协议与前沿责任联合承诺的签署方。本次承诺由特朗普于 9 月发起的自愿性安全协议延续而来，论坛在周三的更新中公布了进展情况。此前类似的多公司 AI 协议同样只规定审计安排，未设置罚则、监管机构或公开报告时间表，因此其实际效果取决于企业是否自愿履行。"
+      },
+      {
+       "title": "影响",
+       "content": "由于承诺属自愿且逾期没有罚则，错过 12 月 31 日不会触发协议层面的处罚；这几家开发商仍需安排外部机构审查安全控制，而论坛还需按报道所述聘请外部律师协调合规。"
+      }
+     ],
+     "tags": [
+      "AI safety",
+      "AI regulation",
+      "Frontier Model Forum",
+      "voluntary commitments",
+      "tech policy"
+     ],
+     "refs": [
+      {
+       "title": "Frontier Model Forum",
+       "url": "https://www.frontiermodelforum.org/"
+      },
+      {
+       "title": "theamericanquorum.com/six-firm-ai-accord-audits- no - penalties .md",
+       "url": "https://www.theamericanquorum.com/six-firm-ai-accord-audits-no-penalties.md"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-26/zh/item-tech-news-11.html"
+    }
+   ],
+   "source_counts": [
+    {
+     "name": "hackernews",
+     "count": 5
+    },
+    {
+     "name": "rss",
+     "count": 3
+    },
+    {
+     "name": "telegram",
+     "count": 2
+    },
+    {
+     "name": "github",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "lang": "en",
+   "url": "https://ziancube.github.io/AINews/p/2026-12-26/en/",
+   "legacy_url": "/2026/12/26/summary-en.html",
+   "total": null,
+   "selected": 11,
+   "items": [
+    {
+     "id": "item-tech-news-1",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 8.0,
+     "title": "vLLM v0.36.0 adds Qwen4 MoE, FP8-KV attention, Rust API",
+     "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+     "summary": "vLLM released v0.36.0, a 1,055-commit update from 427 contributors that adds Qwen4 MoE support across NVIDIA CUDA, AMD ROCm, and Intel XPU, plus new multimodal and audio model integrations. The release introduces native FP8-KV attention on Hopper SM90 through FlashAttention 4, a new CAKE attention backend, NVFP4 KV-cache options, and several speculative-decoding additions. It also expands the Rust frontend with Anthropic `/v1/messages` and `/v1/messages/render` endpoints, and publishes CUDA 13.2 wheels and Docker images by default alongside ROCm 10.1, XPU, and CPU artifacts.",
+     "source": "github",
+     "author": "khluu",
+     "published": "Dec 25, 10:21",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Why the release scope matters",
+       "content": "vLLM is an open-source LLM inference and serving engine, and its releases are cumulative bundles: each one adds support for new model architectures, quantization and KV-cache formats (here including FP8 and NVFP4 KV cache), and attention or speculative-decoding kernels, shipped as prebuilt wheels and Docker images for specific stacks — CUDA 13.2 by default in this release, plus ROCm 10.1, XPU, and CPU. An upgrade therefore changes both which models and accelerators are covered and which Python and PyTorch combinations the published artifacts assume."
+      },
+      {
+       "title": "Impact",
+       "content": "Teams deploying the default CUDA artifacts need to validate their environment against CUDA 13.2 and Python 3.14, while ROCm users get a ROCm 10.1/Python 3.14 image; those on older stacks should not assume drop-in compatibility."
+      }
+     ],
+     "tags": [
+      "vLLM",
+      "LLM inference",
+      "attention",
+      "KV cache",
+      "release"
+     ],
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-26/en/item-tech-news-1.html"
+    },
+    {
+     "id": "item-tech-news-2",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Freenet 1.0 announced for the decentralized networking project",
+     "url": "https://freenet.org/about/news/freenet-1-0/",
+     "summary": "The Freenet project has posted a Freenet 1.0 release announcement on freenet.org, dated December 25, 2026 in the Hacker News submission. The announcement text itself was not available for this digest, so specifics such as download options, supported platforms, protocol changes, and what exactly the 1.0 milestone covers remain unverified. Commenters identify the release as the Rust rewrite formerly called Locutus, distinct from the original Java Freenet that was renamed Hyphanet, with both tracing back to Ian Clarke. Those naming and lineage details are community-reported rather than confirmed by the release post.",
+     "source": "hackernews",
+     "author": "theanonymousone",
+     "published": "Dec 25, 18:01",
+     "discussion": "https://news.ycombinator.com/item?id=51052051",
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "The Freenet name dates to Ian Clarke's 1999 anonymous, decentralized storage and retrieval system, and the original codebase has been under continuous development since 2000; it is now maintained as Hyphanet. Commenters clarified that the 1.0 release discussed here is a separate Rust implementation, while the older Freenet software was renamed Hyphanet."
+      },
+      {
+       "title": "Impact",
+       "content": "One commenter reported that stopping a local node was not straightforward: `freenet service uninstall` left it running, quitting the macOS app did not stop it either, and root-owned symlinks had to be removed by hand. Anyone planning to run a node should check how to fully stop and remove the service before installing it on a machine they care about."
+      },
+      {
+       "title": "Community Discussion",
+       "content": "Commenters debated the core value proposition, with one arguing that without strong anonymity Freenet has essentially no unique selling point compared with the internet it runs on, while others clarified the project's history so readers would not confuse it with the earlier Java codebase now called Hyphanet. Separate threads raised skepticism about how much of the project is AI-generated given the site's design, and a WebAssembly developer noted that platforms like this each define bespoke ABIs, which makes toolchain support harder."
+      }
+     ],
+     "tags": [
+      "freenet",
+      "peer-to-peer",
+      "decentralized networks",
+      "anonymity",
+      "open source"
+     ],
+     "refs": [
+      {
+       "title": "Hyphanet - Wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Hyphanet"
+      },
+      {
+       "title": "Freenet 1 . 0 : Freenet is a decentralized replacement for... | Hacker News",
+       "url": "https://news.ycombinator.com/item?id=51052051"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-26/en/item-tech-news-2.html"
+    },
+    {
+     "id": "item-tech-news-3",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Hacker News Revisits 'The Grug Brained Developer' Essay",
+     "url": "https://grugbrain.dev/",
+     "summary": "A Hacker News discussion revisits The Grug Brained Developer, a 2022 humorous programming-philosophy essay arguing that complexity is \"very, very bad\" and that developers should keep software design simple and explicit. The item contains no new release or technical change; the discussion centers on the essay's enduring advice about managing complexity.",
+     "source": "hackernews",
+     "author": "tosh",
+     "published": "Dec 25, 13:35",
+     "discussion": "https://news.ycombinator.com/item?id=51049398",
+     "blocks": [
+      {
+       "title": "What the essay is",
+       "content": "The Grug Brained Developer is a 2022 essay by Carson Gross, the creator of htmx, written in the voice of a caveman programmer who has \"program many long year\" and collects the lessons into a short, funny page aimed at younger developers (tool-1-1, tool-1-2). Its running theme is that complexity is the enemy of software and that simple, explicit code is easier for whoever inherits it. The essay has since been expanded into a published book of the same name (tool-1-2)."
+      },
+      {
+       "title": "Community discussion",
+       "content": "Commenters largely endorsed the essay's anti-complexity message; one advised juniors to imagine someone maintaining their code five years later, while another argued that spaghetti code often comes from too little abstraction and architecture, not too much."
+      }
+     ],
+     "tags": [
+      "software engineering",
+      "complexity",
+      "software design",
+      "programming philosophy",
+      "developer culture"
+     ],
+     "refs": [
+      {
+       "title": "The Grug Brained Developer",
+       "url": "https://grugbrain.dev/"
+      },
+      {
+       "title": "The Grug Brained Developer (the book) - YouTube",
+       "url": "https://www.youtube.com/watch?v=V_RL9CN02WU"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-26/en/item-tech-news-3.html"
+    },
+    {
+     "id": "item-tech-news-4",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 7.0,
+     "title": "Japan Digital Agency Reports Breach Affecting Mynaportal, Corporate Registration Service",
+     "url": "https://www.digital.go.jp/press/20261225_01",
+     "summary": "Japan's Digital Agency said on December 25 that its Mynaportal electronic application system and a one-stop corporate registration service were subject to unauthorized external access, with the names and addresses of roughly 300,000 people potentially exposed. The agency said the data at risk includes My Number identifiers for about 9,000 people and account numbers for about 11,000. It detected the anomaly on December 19 and suspended the affected services that day, has not confirmed any secondary damage, and is aiming to restore service as early as January. The agency cautioned that the figures may change as the investigation continues, and no technical root cause has been disclosed.",
+     "source": "telegram",
+     "author": "zaihuapd",
+     "published": "Dec 25, 09:10",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Mynaportal is the Japanese government's central online window for administrative filings, where users sign in with a My Number card and link accounts to submit applications and receive notices; the corporate one-stop service plays a similar role for company-incorporation paperwork. Because both services sit in front of identity-linked records, the agency's disclosure centers on which categories of identifiers — names and addresses, My Number digits, and account numbers — outside access may have reached."
+      },
+      {
+       "title": "Service and privacy fallout",
+       "content": "The shutdown leaves individuals and companies unable to complete Mynaportal-linked applications or the corporate-registration one-stop process until the Digital Agency restores them, with restoration targeted for early January. Because the potentially exposed data includes about 9,000 My Number identifiers and 11,000 account numbers, affected users face heightened identity-theft and fraudulent-account risk, although the agency says no secondary damage has been confirmed."
+      }
+     ],
+     "tags": [
+      "cybersecurity",
+      "data breach",
+      "Japan digital government",
+      "Mynaportal",
+      "personal information"
+     ],
+     "refs": [
+      {
+       "title": "マイナポータル関連システムに不正アクセス、約30万人分漏えいか 中断...",
+       "url": "https://www.itmedia.co.jp/enterprise/articles/2612/25/news090.html"
+      },
+      {
+       "title": "マイナポータル不正アクセス 約30万人分 情報漏えいか | NHKニュース",
+       "url": "https://news.web.nhk/newsweb/na/nd-20261225de97443"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-26/en/item-tech-news-4.html"
+    },
+    {
+     "id": "item-tech-news-5",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 6.0,
+     "title": "Inference Cooperative: a cooperative-model AI inference service",
+     "url": "https://docs.inference.coop/",
+     "summary": "Inference Cooperative is an AI inference service organized as a cooperative, documented at docs.inference.coop and discussed on Hacker News. Founder ntnsndr — identified in the thread as Nathan of MetaGov — opened the thread for questions, and commenters who describe themselves as members said the group moves quickly and fairly. The supplied material contains no pricing, model list, throughput figures, or launch date, and it does not establish whether the coop owns compute hardware or resells capacity: one commenter asserts it relies on three external providers.",
+     "source": "hackernews",
+     "author": "ntnsndr",
+     "published": "Dec 25, 15:49",
+     "discussion": "https://news.ycombinator.com/item?id=51050669",
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "A cooperative is member-governed, so members typically hold voting rights over major decisions rather than acting only as customers of a conventional provider. Inference Cooperative's site and docs apply that structure to AI inference: members pay sliding-scale dues and receive chat and API access through shared infrastructure, with a say over which models and providers the service offers and how pricing changes."
+      },
+      {
+       "title": "What to check before joining",
+       "content": "For anyone weighing membership, the concrete question is whether the coop owns the machines that serve inference or brokers capacity from upstream providers. As one commenter noted, if it brokers, then price increases or cutoffs at those providers reach members regardless of the cooperative's governance structure — so hardware ownership, not voting rules, determines how much control members actually hold."
+      },
+      {
+       "title": "From the thread",
+       "content": "The main disagreement is whether a cooperative structure delivers real user power: one commenter argued that coops derive strength from owning the means of production, and that an intermediary reselling three external providers leaves users at those providers' mercy. Another commenter preferred a distributed model in which individuals rent out their own GPUs with routing that prioritizes personal use and pays contributors, arguing predictable returns would encourage more hardware ownership; self-identified members instead vouched for the project's governance and stewards."
+      }
+     ],
+     "tags": [
+      "AI inference",
+      "cooperatives",
+      "AI infrastructure",
+      "governance",
+      "community discussion"
+     ],
+     "refs": [
+      {
+       "title": "Inference Cooperative — AI , governed together",
+       "url": "https://inference.coop/"
+      },
+      {
+       "title": "Inference Cooperative docs",
+       "url": "https://docs.inference.coop/"
+      },
+      {
+       "title": "Inference Cooperative : Features & Alternatives | AIUseFlow",
+       "url": "https://aiuseflow.com/t/inference-cooperative.html"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-26/en/item-tech-news-5.html"
+    },
+    {
+     "id": "item-tech-news-6",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 6.0,
+     "title": "Austin Henley's 2019 'Challenging Projects' List Resurfaces on Hacker News",
+     "url": "https://austinhenley.com/blog/challengingprojects.html",
+     "summary": "Austin Henley's 2019 article \"Challenging projects every programmer should try\" is circulating again on Hacker News. The article is a curated list of challenging programming projects rather than a new release or technical result; no update or new version was announced. The Hacker News thread focuses on how such projects—interpreters, CPU emulators, and compilers—function as learning exercises and proof of work for developers.",
+     "source": "hackernews",
+     "author": "azhenley",
+     "published": "Dec 25, 18:26",
+     "discussion": "https://news.ycombinator.com/item?id=51052301",
+     "blocks": [
+      {
+       "title": "Context",
+       "content": "Austin Henley's post dates from 2019 and has circulated since as a reference list for self-directed programming practice; its appearance on Hacker News is a re-surfacing rather than a new publication. The list recommends large, from-scratch builds — compilers, interpreters, and CPU or console emulators among them — as a way to confront the low-level mechanics that tutorials and coursework often abstract away."
+      },
+      {
+       "title": "Community discussion",
+       "content": "Commenters traded practical routes into the material: one credited a roughly 3,000-line interpreter, written in a language other than the tutorial's, with helping them land a software engineering career and asked what the modern equivalent is; another recommended starting with a 6502 CPU emulator to learn opcodes, registers, flags, and addressing modes. Others pushed back on the usual interpreter path—one said parsing held little interest compared with closures, garbage collection, and type checking, while another advised choosing Scheme over Basic as a learning language."
+      }
+     ],
+     "tags": [
+      "programming education",
+      "side projects",
+      "compilers",
+      "emulators",
+      "software engineering careers"
+     ],
+     "refs": [],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-26/en/item-tech-news-6.html"
+    },
+    {
+     "id": "item-tech-news-7",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 6.0,
+     "title": "NixOS user reports backdoor disguised as a Nix update service",
+     "url": "https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793",
+     "summary": "A user on the official NixOS Discourse forum reported finding a backdoor on their NixOS laptop disguised as a Nix update service, according to the forum thread. No technical write-up, indicators of compromise, or confirmation from the NixOS project is available in the supplied material, so the scope and infection vector remain unestablished. Commenters in the Hacker News discussion argue the compromise is likely not NixOS-specific, noting that a statically linked Go binary could run on any Linux distribution and that an install script or a malicious package from another ecosystem could equally be the source. One commenter also reported that ClamAV did not detect the sample.",
+     "source": "hackernews",
+     "author": "aendruk",
+     "published": "Dec 25, 14:59",
+     "discussion": "https://news.ycombinator.com/item?id=51050196",
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "NixOS builds its system services and packages from a declarative configuration rather than from ad-hoc installs dropped into system paths, so a running service that does not appear in that configuration stands out as anomalous. The poster's own update in the thread states that the process masqueraded as `fwupd.service`, that it was not part of their configuration, and that it should not have been a user-level service — which is the basis for the backdoor claim and for commenters questioning whether NixOS itself was the vector."
+      },
+      {
+       "title": "What it means for NixOS users",
+       "content": "Nothing in the thread as described establishes that official Nix channels or the Nix store were compromised, so the incident does not by itself indicate a defect in NixOS package distribution. The practical concern raised is the opposite: binaries installed outside the Nix store bypass the provenance that Nix normally provides, and one commenter's suggestion was to restrict execution of any binary not sourced from the Nix store, allowing exceptions only for self-built programs."
+      },
+      {
+       "title": "Disagreement over blame",
+       "content": "Several commenters pushed back on the framing, with one asking whether anyone had explicitly claimed the backdoor is unique to NixOS and asserting that the user may simply have installed malicious software independent of the distribution; another said the post's presence on the official forum does not make the attack Nix-related. Others pointed to the broader normalization of piping remote install scripts into a shell, and one commenter questioned whether compromises are also rising through conventional package repositories."
+      }
+     ],
+     "tags": [
+      "Linux security",
+      "supply chain security",
+      "NixOS",
+      "malware",
+      "install scripts"
+     ],
+     "refs": [
+      {
+       "title": "Found a backdoor on my NixOS laptop disguised as a \" nix - update ...\"",
+       "url": "https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-26/en/item-tech-news-7.html"
+    },
+    {
+     "id": "item-tech-news-8",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 6.0,
+     "title": "Verge: Volkswagen's $6.5B quarterly loss is a warning for Western automakers",
+     "url": "https://www.theverge.com/transportation/1058612/vw-china-ev-crisis-western-automakers-warning",
+     "summary": "A Verge analysis published December 25 argues that Volkswagen Group's crisis — a $6.5 billion quarterly loss and what the piece calls an existential threat that money alone cannot fix — is an early signal of the disruption facing Western automakers from China's electric-vehicle industry. The article notes that some observers have questioned whether VW will reach its 90th anniversary next year, and contrasts the current situation with Dieselgate, the 2015 EPA emissions-test defeat-device scandal that cost $33.3 billion in penalties without breaking the company's core business. This is an analytical, opinion-framed piece rather than a report of a new corporate announcement, and the supplied excerpt is truncated, so the specific remedies VW or other automakers are pursuing are not detailed here.",
+     "source": "rss",
+     "author": "The Verge",
+     "published": "Dec 25, 12:00",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Volkswagen has weathered serious shocks before. The 2015 Dieselgate scandal began when the EPA found that VW's diesel engines could detect regulatory emissions tests and run cleaner to pass them, and it ultimately cost the company $33.3 billion in penalties without breaking its core business. That precedent is the baseline The Verge uses to frame why the current financial damage is being read differently."
+      },
+      {
+       "title": "Restructuring pressure",
+       "content": "Volkswagen’s €5.8 billion ($6.5 billion) after-tax loss for July–September, compounded by weak China demand and a Porsche stake writedown, raises the urgency of its restructuring. The immediate consequence is that VW’s own turnaround effort becomes the near-term constraint on how it responds to continued weakness in China."
+      }
+     ],
+     "tags": [
+      "electric vehicles",
+      "Volkswagen",
+      "China",
+      "automotive industry",
+      "industry analysis"
+     ],
+     "refs": [
+      {
+       "title": "Volkswagen Posts $6.5 Billion Quarterly Loss as China Slump ...",
+       "url": "https://www.usnews.com/news/business/articles/2026-10-29/volkswagen-posts-6-5-billion-quarterly-loss-as-china-slump-porsche-writedown-weigh-on-bottom-line"
+      },
+      {
+       "title": "Volkswagen posts deepest loss since Dieselgate on Porsche ...",
+       "url": "https://www.reuters.com/world/china/volkswagen-loss-widens-more-than-expected-q3-raising-restructuring-stakes-2026-10-29/"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-26/en/item-tech-news-8.html"
+    },
+    {
+     "id": "item-tech-news-9",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 6.0,
+     "title": "Ruby 4.1.0 released, but announcement lacks release details",
+     "url": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/",
+     "summary": "The official ruby-lang.org site announced the release of Ruby 4.1.0 for Ruby developers. The supplied item contains only a link to comments, however, with no release notes, feature list, compatibility information, or measured results, so the scope and significance of the release cannot be assessed from the available evidence.",
+     "source": "rss",
+     "author": "Lobsters",
+     "published": "Dec 25, 13:56",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "Ruby is a general-purpose, dynamically typed programming language, and ruby-lang.org is the channel its core team uses for official release announcements; the site announced Ruby 3.1.0 the same way on December 25, 2021. Because the item itself contains only a link to a comments page, it does not establish which features, performance changes, or compatibility notes distinguish 4.1.0 from earlier versions."
+      }
+     ],
+     "tags": [
+      "Ruby",
+      "programming languages",
+      "software releases",
+      "open source"
+     ],
+     "refs": [
+      {
+       "title": "Ruby 3. 1 . 0 リリース | Ruby",
+       "url": "https://www.ruby-lang.org/ja/news/2021/12/25/ruby-3-1-0-released/"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-26/en/item-tech-news-9.html"
+    },
+    {
+     "id": "item-tech-news-10",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 6.0,
+     "title": "Distrobox 2.0.0 Released, Reportedly Rewritten in Go",
+     "url": "https://www.phoronix.com/news/Distrobox-2.0-Released",
+     "summary": "Distrobox 2.0.0 has been released, and the supplied headline and analysis say the tool has been rewritten in Go. That would affect users of Distrobox’s containerized Linux environments, but the source item contains only a link to comments—no release notes, compatibility details, version requirements, or explanation of what the rewrite changes. The scope and practical impact of the Go rewrite therefore remain unconfirmed.",
+     "source": "rss",
+     "author": "Lobsters",
+     "published": "Dec 25, 12:41",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "What changed under the hood",
+       "content": "Distrobox lets users run other Linux distributions' environments in containers from their terminal; until now the tool was implemented entirely as POSIX shell scripts. The 2.0 release replaces that script collection with a single Go binary and adds a proper test suite, following five release candidates and months of testing against the shell implementation."
+      },
+      {
+       "title": "Compatibility check for terminal integrations",
+       "content": "Users who drive Distrobox from terminal tooling should verify argument ordering after upgrading: an issue filed against 2.0.0-rc.3 reports that `distrobox enter --additional-flags` placed after the container name returns an error, which breaks the Distrobox integration in Ptyxis where that flag form is used for TTY redirection. The 2.0.0-rc.5 changelog lists follow-up fixes to `enter` TTY allocation and to `init`/`rm` handling of user volumes, so integrations relying on those paths warrant retesting rather than assuming the final 2.0.0 carries the pre-release behavior."
+      }
+     ],
+     "tags": [
+      "distrobox",
+      "go",
+      "open-source",
+      "containers",
+      "release"
+     ],
+     "refs": [
+      {
+       "title": "Distrobox 2.0.0 release notes · What's New",
+       "url": "https://whatsnew.fyi/product/distrobox/releases/2.0.0"
+      },
+      {
+       "title": "[Error] Inconsistent argument parsing for ` distrobox enter` in...",
+       "url": "https://github.com/89luca89/distrobox/issues/2160"
+      },
+      {
+       "title": "89luca89/ distrobox 2 . 0 .0-rc.5 on GitHub",
+       "url": "https://newreleases.io/project/github/89luca89/distrobox/release/2.0.0-rc.5"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-26/en/item-tech-news-10.html"
+    },
+    {
+     "id": "item-tech-news-11",
+     "profile": "tech-news",
+     "profile_name": "Technology News",
+     "score": 6.0,
+     "title": "Eight AI firms pledge external safety reviews by year-end, no penalties",
+     "url": "https://www.siliconreport.com/trump-asked-frontier-model-forum-to-hire-lawyers-the-information-reports",
+     "summary": "Eight AI developers, including OpenAI, Google, Meta and Nvidia, committed to having outside organizations assess their safety controls by December 31, according to an update the Frontier Model Forum published on Wednesday. The update sets no penalty for missing the deadline. The arrangement is voluntary and was initiated by President Trump in September; The Information reported that the administration also asked the Forum to hire outside lawyers to coordinate compliance.",
+     "source": "telegram",
+     "author": "zaihuapd",
+     "published": "Dec 25, 16:00",
+     "discussion": null,
+     "blocks": [
+      {
+       "title": "Background",
+       "content": "The deadline is being coordinated through the Frontier Model Forum, the industry body that says it has established a committee to convene signatories of the White House Accord on Super Intelligence and a Joint Commitment on Frontier Responsibilities. Commentary on a comparable six-firm AI accord made the same point now raised about this one: it called for audits but supplied no penalty, regulator, or public reporting schedule, leaving its practical effect dependent on voluntary corporate conduct."
+      },
+      {
+       "title": "Impact",
+       "content": "Because the commitment carries no penalty, companies that miss December 31 face no formal consequence, so any signal about whether external assessments actually occurred depends on voluntary disclosure through the Forum rather than an enforcement mechanism."
+      }
+     ],
+     "tags": [
+      "AI safety",
+      "AI regulation",
+      "Frontier Model Forum",
+      "voluntary commitments",
+      "tech policy"
+     ],
+     "refs": [
+      {
+       "title": "Frontier Model Forum",
+       "url": "https://www.frontiermodelforum.org/"
+      },
+      {
+       "title": "theamericanquorum.com/six-firm-ai-accord-audits- no - penalties .md",
+       "url": "https://www.theamericanquorum.com/six-firm-ai-accord-audits-no-penalties.md"
+      }
+     ],
+     "detail": "https://ziancube.github.io/AINews/p/2026-12-26/en/item-tech-news-11.html"
+    }
+   ],
+   "source_counts": [
+    {
+     "name": "hackernews",
+     "count": 5
+    },
+    {
+     "name": "rss",
+     "count": 3
+    },
+    {
+     "name": "telegram",
+     "count": 2
+    },
+    {
+     "name": "github",
+     "count": 1
+    }
+   ]
+  },
   {
    "date": "2026-12-25",
    "lang": "zh",
